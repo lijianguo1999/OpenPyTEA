@@ -1,0 +1,26 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.419455+00:00",
+        "n_equipment": 1
+    },
+    "equipment": [
+        {
+            "name": "Aggregate FCI proxy",
+            "category": "Other",
+            "type": "Installed plant",
+            "material": "Carbon steel",
+            "process_type": "Solids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2024,
+            "target_year": 2024,
+            "purchased_cost": 16975226.86890399,
+            "direct_cost": 16975226.86890399
+        }
+    ],
+    "totals": {
+        "total_purchased_cost": 16975226.86890399,
+        "total_direct_cost": 16975226.86890399
+    }
+}

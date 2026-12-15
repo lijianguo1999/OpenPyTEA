@@ -1,0 +1,31 @@
+/home/lijianguo/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-oenv0z1m because there was an issue with the default path (/home/lijianguo/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+pre_base_base: ran levelized_cost, variable_opex
+hydro_base_base: ran levelized_cost, variable_opex
+pyro_base_base: ran levelized_cost, variable_opex
+pre_xinjiang_main: ran levelized_cost, variable_opex
+hydro_xinjiang_main: ran levelized_cost, variable_opex
+hydro_xinjiang_expanded: ran levelized_cost, variable_opex
+pyro_xinjiang_main: ran levelized_cost, variable_opex
+pyro_xinjiang_expanded: ran levelized_cost, variable_opex
+pre_jiangsu_main: ran levelized_cost, variable_opex
+hydro_jiangsu_main: ran levelized_cost, variable_opex
+hydro_jiangsu_expanded: ran levelized_cost, variable_opex
+pyro_jiangsu_main: ran levelized_cost, variable_opex
+pyro_jiangsu_expanded: ran levelized_cost, variable_opex
+pre_henan_main: ran levelized_cost, variable_opex
+hydro_henan_main: ran levelized_cost, variable_opex
+hydro_henan_expanded: ran levelized_cost, variable_opex
+pyro_henan_main: ran levelized_cost, variable_opex
+pyro_henan_expanded: ran levelized_cost, variable_opex
+pre_tianjin_main: ran levelized_cost, variable_opex
+hydro_tianjin_main: ran levelized_cost, variable_opex
+hydro_tianjin_expanded: ran levelized_cost, variable_opex
+pyro_tianjin_main: ran levelized_cost, variable_opex
+pyro_tianjin_expanded: ran levelized_cost, variable_opex
+pre_shandong_main: ran levelized_cost, variable_opex
+hydro_shandong_main: ran levelized_cost, variable_opex
+hydro_shandong_expanded: ran levelized_cost, variable_opex
+pyro_shandong_main: ran levelized_cost, variable_opex
+pyro_shandong_expanded: ran levelized_cost, variable_opex
+Results written to: /home/lijianguo/SSE/OpenPyTEA/examples/input_configs/case_brex/results/run (one folder per plant)

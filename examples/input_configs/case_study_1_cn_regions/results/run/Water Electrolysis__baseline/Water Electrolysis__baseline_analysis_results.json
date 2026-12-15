@@ -1,0 +1,67 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:09.025725+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Electricity": 40777800.0,
+                    "Water": 393214.5
+                }
+            ],
+            "labels": [
+                [
+                    "Electricity",
+                    "Water"
+                ]
+            ],
+            "values": [
+                [
+                    40777800.0,
+                    393214.5
+                ]
+            ],
+            "xlabels": [
+                "Water Electrolysis__baseline"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Electricity": "Electricity",
+                "Water": "Water"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 2.6073586297599873,
+                    "OPEX": 4.185859038361938,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    2.6073586297599873,
+                    4.185859038361938,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "Water Electrolysis__baseline"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

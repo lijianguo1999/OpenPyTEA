@@ -1,0 +1,79 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:12.329284+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Electricity": 2952757.0328775938,
+                    "Methane feed": 39809119.199999996,
+                    "Cooling water": 48243.3777737568,
+                    "CO$_2$ tax": 6464321.549999999,
+                    "Carbon disposal fee": 12691050.0
+                }
+            ],
+            "labels": [
+                [
+                    "CO$_2$ tax",
+                    "Carbon disposal fee",
+                    "Cooling water",
+                    "Electricity",
+                    "Methane feed"
+                ]
+            ],
+            "values": [
+                [
+                    6464321.549999999,
+                    12691050.0,
+                    48243.3777737568,
+                    2952757.0328775938,
+                    39809119.199999996
+                ]
+            ],
+            "xlabels": [
+                "Methane Pyrolysis__jiangsu_2024"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Electricity": "Electricity",
+                "Methane feed": "Methane feed",
+                "Cooling water": "Cooling water",
+                "CO$_2$ tax": "CO$_2$ tax",
+                "Carbon disposal fee": "Carbon disposal fee"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.5818772077294062,
+                    "OPEX": 5.027182740416122,
+                    "Side revenue": -1.4640000000000004
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.5818772077294062,
+                    5.027182740416122,
+                    -1.4640000000000004
+                ]
+            ],
+            "xlabels": [
+                "Methane Pyrolysis__jiangsu_2024"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

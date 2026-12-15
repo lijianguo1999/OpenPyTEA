@@ -1,0 +1,286 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:12.708718+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "Steam Reforming__jiangsu_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.09,
+        "project_lifetime": 30,
+        "plant_utilization": 0.95,
+        "tax_rate": 0.25,
+        "operator_hourly_rate": {
+            "rate": 38.11,
+            "rate_uncertainty": {
+                "std": 10,
+                "max": 50,
+                "min": 25
+            }
+        },
+        "operators_per_shift": null,
+        "operators_hired": null,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "hydrogen": {
+                "production": 50000,
+                "price": 5
+            }
+        },
+        "variable_opex_inputs": {
+            "electricity": {
+                "consumption": 38293.333333333336,
+                "price": 0.08967482480773126,
+                "price_uncertainty": {
+                    "std": 0.03,
+                    "max": 3,
+                    "min": 0.01
+                }
+            },
+            "methane_feed": {
+                "consumption": 219936,
+                "price": 0.4,
+                "price_uncertainty": {
+                    "std": 0.25,
+                    "max": 5,
+                    "min": 0
+                }
+            },
+            "cooling_water": {
+                "consumption": 485344.07999999996,
+                "price": 0.00024592,
+                "price_uncertainty": {
+                    "std": 0.0001,
+                    "max": 0.0004,
+                    "min": 1e-05
+                }
+            },
+            "CO$_2$_tax": {
+                "consumption": 602991.36,
+                "price": 0.075,
+                "price_uncertainty": {
+                    "std": 0.02,
+                    "max": 0.15,
+                    "min": 0
+                }
+            }
+        },
+        "working_capital": 7954328.678718944,
+        "additional_capex_cost": null,
+        "additional_capex_years": null,
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 14,
+        "items": [
+            {
+                "name": "COMP-1",
+                "category": "Compressors, fans, & blowers",
+                "type": "Compressor, centrifugal",
+                "num_units": 1,
+                "purchased_cost": 2614090.4412808088,
+                "direct_cost": 8365089.412098588
+            },
+            {
+                "name": "MTR-1",
+                "category": "Motors & generators",
+                "type": "Totally enclosed motor",
+                "num_units": 1,
+                "purchased_cost": 139943.48924210345,
+                "direct_cost": 461813.5144989414
+            },
+            {
+                "name": "COMP-2",
+                "category": "Compressors, fans, & blowers",
+                "type": "Compressor, centrifugal",
+                "num_units": 1,
+                "purchased_cost": 2038531.5732970382,
+                "direct_cost": 6523301.034550522
+            },
+            {
+                "name": "MTR-2",
+                "category": "Motors & generators",
+                "type": "Totally enclosed motor",
+                "num_units": 1,
+                "purchased_cost": 76577.22441411599,
+                "direct_cost": 252704.84056658277
+            },
+            {
+                "name": "HX-1",
+                "category": "Heat exchangers",
+                "type": "U-tube shell & tube",
+                "num_units": 1,
+                "purchased_cost": 45663.26630635942,
+                "direct_cost": 170780.61598578424
+            },
+            {
+                "name": "HX-2",
+                "category": "Heat exchangers",
+                "type": "U-tube shell & tube",
+                "num_units": 1,
+                "purchased_cost": 43999.60797683765,
+                "direct_cost": 164558.5338333728
+            },
+            {
+                "name": "HX-3",
+                "category": "Heat exchangers",
+                "type": "U-tube shell & tube",
+                "num_units": 1,
+                "purchased_cost": 62080.99205687355,
+                "direct_cost": 232182.9102927071
+            },
+            {
+                "name": "COOLER",
+                "category": "Heat exchangers",
+                "type": "U-tube shell & tube",
+                "num_units": 1,
+                "purchased_cost": 83622.8200636163,
+                "direct_cost": 267593.02420357213
+            },
+            {
+                "name": "SMR-REACTOR",
+                "category": "Reactors",
+                "type": "Tubular fixed bed",
+                "num_units": 1,
+                "purchased_cost": 22592.515712674554,
+                "direct_cost": 84496.00876540283
+            },
+            {
+                "name": "WGS-HT-REACTOR",
+                "category": "Reactors",
+                "type": "Tubular fixed bed",
+                "num_units": 1,
+                "purchased_cost": 26935.51550874747,
+                "direct_cost": 100738.82800271554
+            },
+            {
+                "name": "WGS-LT-REACTOR",
+                "category": "Reactors",
+                "type": "Tubular fixed bed",
+                "num_units": 1,
+                "purchased_cost": 78789.49899573447,
+                "direct_cost": 294672.72624404693
+            },
+            {
+                "name": "FURNACE",
+                "category": "Boilers, heaters, & furnaces",
+                "type": "Furnace, cylindrical",
+                "num_units": 1,
+                "purchased_cost": 2728718.9897158784,
+                "direct_cost": 10205409.021537386
+            },
+            {
+                "name": "PUMP",
+                "category": "Pumps",
+                "type": "Single-stage centrifugal",
+                "num_units": 1,
+                "purchased_cost": 13145.94579856254,
+                "direct_cost": 42067.02655540013
+            },
+            {
+                "name": "PSA",
+                "category": "Absorption, adsorption, & membrane separation",
+                "type": "Pressure-swing adsorber",
+                "num_units": 1,
+                "purchased_cost": 616039.8717961125,
+                "direct_cost": 1971327.5897475602
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 29136735.086882584,
+        "osbl": 8741020.526064774,
+        "design_and_engineering": 11363326.683884207,
+        "contingency": 3787775.5612947363,
+        "fixed_capital": 53028857.8581263,
+        "working_capital": 7954328.678718944,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+    },
+    "variable_opex": {
+        "breakdown": {
+            "electricity": 1190721.454426348,
+            "methane_feed": 30505123.200000003,
+            "cooling_water": 41386.62925126079,
+            "CO$_2$_tax": 15681544.056
+        },
+        "total": 47418775.33967761
+    },
+    "fixed_opex": {
+        "operating_labor": 1045738.4,
+        "supervision": 261434.6,
+        "direct_salary_overhead": 653586.5,
+        "laboratory_charges": 104573.84000000001,
+        "maintenance": 1456836.7543441292,
+        "taxes_insurance": 437051.02630323876,
+        "rent_of_land": 568166.3341942104,
+        "environmental_charges": 378777.5561294736,
+        "operating_supplies": 262230.61578194326,
+        "general_plant_overhead": 1274493.675,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 1158315.3686329161,
+        "distribution_selling": 1158315.3686329161,
+        "rnd": 1737473.0529493743,
+        "total": 10496993.091968201
+    },
+    "revenue": {
+        "main_product": "hydrogen",
+        "breakdown": {
+            "hydrogen": 86687500.0
+        },
+        "total": 86687500.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -15908657.357437888,
+                -31817314.714875776,
+                -8046717.692370821,
+                20499176.74088496,
+                24426049.2069172,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                22462612.973901078,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                21578798.676265642,
+                29533127.354984585
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 3.7587984435745043,
+        "npv": 125468006.21132897,
+        "roi": 32.85579242581837,
+        "payback_time": 5.48291193146077,
+        "simple_payback_time": 2.4921567406225718,
+        "irr": 0.2942334199312548
+    }
+}

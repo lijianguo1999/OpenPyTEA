@@ -1,0 +1,179 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:54.492239+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "D01 Plasma with carbon bed__henan_2024__electricity_only",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+            "rate": 41.42857142857143,
+            "rate_uncertainty": {
+                "dist_id": 1,
+                "loc": 41.42857142857143
+            }
+        },
+        "operators_per_shift": null,
+        "operators_hired": 10,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "CO": {
+                "production": 100000,
+                "price": 0
+            }
+        },
+        "variable_opex_inputs": {
+            "CO\u2082_feed": {
+                "consumption": 83525.88235294117,
+                "price": 0.04,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.02,
+                    "max": 0.06
+                }
+            },
+            "solid_carbon_feed": {
+                "consumption": 21645.019607843136,
+                "price": 0.45,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.225,
+                    "max": 0.675
+                }
+            },
+            "conversion_electricity": {
+                "consumption": 469338.3333333333,
+                "price": 0.09052263710425208,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.015,
+                    "max": 0.045
+                }
+            },
+            "separation_electricity": {
+                "consumption": 72388.5294117647,
+                "price": 0.09052263710425208,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.015,
+                    "max": 0.045
+                }
+            }
+        },
+        "working_capital": 0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null,
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 2,
+        "items": [
+            {
+                "name": "CO\u2082 conversion system (plasma and carbon bed)",
+                "category": "Reactors",
+                "type": "Plasma conversion system",
+                "num_units": 1,
+                "purchased_cost": 22261965.0,
+                "direct_cost": 38067960.15
+            },
+            {
+                "name": "CO\u2082/CO separation system",
+                "category": "Absorption, adsorption, & membrane separation",
+                "type": "Pressure-swing adsorption system",
+                "num_units": 1,
+                "purchased_cost": 11773647.0,
+                "direct_cost": 20132936.37
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 58200896.519999996,
+        "osbl": 0.0,
+        "design_and_engineering": 7566117.0,
+        "contingency": 3403561.0,
+        "fixed_capital": 69170574.52,
+        "working_capital": 0.0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+    },
+    "variable_opex": {
+        "breakdown": {
+            "CO\u2082_feed": 1135952.0,
+            "solid_carbon_feed": 3311687.9999999995,
+            "conversion_electricity": 14445152.833332261,
+            "separation_electricity": 2227952.1966735623
+        },
+        "total": 21120745.030005824
+    },
+    "fixed_opex": {
+        "operating_labor": 812000.0,
+        "supervision": 0.0,
+        "direct_salary_overhead": 0.0,
+        "laboratory_charges": 81200.0,
+        "maintenance": 1383412.0,
+        "taxes_insurance": 968388.0,
+        "rent_of_land": 0.0,
+        "environmental_charges": 0.0,
+        "operating_supplies": 0.0,
+        "general_plant_overhead": 1479797.0,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 0.0,
+        "distribution_selling": 0.0,
+        "rnd": 0.0,
+        "total": 4724797.0
+    },
+    "revenue": {
+        "main_product": "CO",
+        "breakdown": {
+            "CO": 0.0
+        },
+        "total": 0.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -95016116.55000582,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824,
+                -25845542.030005824
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 0.9774022984338776,
+        "npv": -282920009.41687983,
+        "roi": -37.36493763331811,
+        "payback_time": NaN,
+        "simple_payback_time": NaN,
+        "irr": NaN
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:14.527250+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Electricity": 74024054.33379938,
+                    "Water": 393214.5
+                }
+            ],
+            "labels": [
+                [
+                    "Electricity",
+                    "Water"
+                ]
+            ],
+            "values": [
+                [
+                    74024054.33379938,
+                    393214.5
+                ]
+            ],
+            "xlabels": [
+                "Water Electrolysis__tianjin_2024"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Electricity": "Electricity",
+                "Water": "Water"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 2.6073586297599873,
+                    "OPEX": 6.258826171658912,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    2.6073586297599873,
+                    6.258826171658912,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "Water Electrolysis__tianjin_2024"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

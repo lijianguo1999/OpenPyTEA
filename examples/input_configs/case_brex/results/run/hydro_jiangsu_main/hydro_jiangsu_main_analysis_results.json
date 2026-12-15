@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.444594+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Power": 224187.06201932815,
+                    "Acid": 2160750.0,
+                    "Caustic": 958333.3333333333,
+                    "Lime": 101666.66666666666
+                }
+            ],
+            "labels": [
+                [
+                    "Acid",
+                    "Caustic",
+                    "Lime",
+                    "Power"
+                ]
+            ],
+            "values": [
+                [
+                    2160750.0,
+                    958333.3333333333,
+                    101666.66666666666,
+                    224187.06201932815
+                ]
+            ],
+            "xlabels": [
+                "hydro_jiangsu_main"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Power": "Power",
+                "Acid": "Acid",
+                "Caustic": "Caustic",
+                "Lime": "Lime"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 276.26400000000024,
+                    "OPEX": 872.6838728685993,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    276.26400000000024,
+                    872.6838728685993,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "hydro_jiangsu_main"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

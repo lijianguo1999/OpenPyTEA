@@ -1,0 +1,477 @@
+{
+  "unit": "USD/kg H2",
+  "cny_per_usd": 7.2,
+  "results": [
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05,
+      "plant_name": "Water Electrolysis__baseline",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [],
+      "lcop_usd_kg_h2": 6.793217668121926,
+      "lcop_cny_kg_h2_at_assumed_fx": 48.91116721047787,
+      "delta_lcop_usd_kg_h2": 0.0,
+      "delta_percent_vs_original": 0.0,
+      "independently_predicted_delta": 0.0,
+      "annual_variable_opex_usd": 41171014.5,
+      "annual_fixed_opex_usd": 29170117.09552254,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 2.6073586297599873,
+        "OPEX": 4.185859038361938,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05,
+      "plant_name": "Methane Pyrolysis__baseline",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [],
+      "lcop_usd_kg_h2": 4.0636041718557285,
+      "lcop_cny_kg_h2_at_assumed_fx": 29.257950037361248,
+      "delta_lcop_usd_kg_h2": 0.0,
+      "delta_percent_vs_original": 0.0,
+      "independently_predicted_delta": 0.0,
+      "annual_variable_opex_usd": 60659103.12777375,
+      "annual_fixed_opex_usd": 23304867.028986175,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.5818772077294062,
+        "OPEX": 4.945726964126322,
+        "Side revenue": -1.4640000000000004
+      }
+    },
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05,
+      "plant_name": "Steam Reforming__baseline",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [],
+      "lcop_usd_kg_h2": 3.7259507898951583,
+      "lcop_cny_kg_h2_at_assumed_fx": 26.82684568724514,
+      "delta_lcop_usd_kg_h2": 0.0,
+      "delta_percent_vs_original": 0.0,
+      "independently_predicted_delta": 0.0,
+      "annual_variable_opex_usd": 46891964.55191793,
+      "annual_fixed_opex_usd": 10457340.667083064,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.3719966995095181,
+        "OPEX": 3.35395409038564,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381",
+      "plant_name": "Water Electrolysis__xinjiang_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 6.784470508032079,
+      "lcop_cny_kg_h2_at_assumed_fx": 48.84818765783097,
+      "delta_lcop_usd_kg_h2": -0.008747160089846773,
+      "delta_percent_vs_original": -0.12876313578017645,
+      "independently_predicted_delta": -0.008747160089847019,
+      "annual_variable_opex_usd": 41030727.51504284,
+      "annual_fixed_opex_usd": 29159557.860095657,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 2.6073586297599873,
+        "OPEX": 4.1771118782720915,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381",
+      "plant_name": "Methane Pyrolysis__xinjiang_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 4.063251012705162,
+      "lcop_cny_kg_h2_at_assumed_fx": 29.25540729147717,
+      "delta_lcop_usd_kg_h2": -0.0003531591505661069,
+      "delta_percent_vs_original": -0.008690786199405576,
+      "independently_predicted_delta": -0.0003531591505662725,
+      "annual_variable_opex_usd": 60653439.160047755,
+      "annual_fixed_opex_usd": 23304440.708834756,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.5818772077294062,
+        "OPEX": 4.945373804975756,
+        "Side revenue": -1.4640000000000004
+      }
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381",
+      "plant_name": "Steam Reforming__xinjiang_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 3.725808375814784,
+      "lcop_cny_kg_h2_at_assumed_fx": 26.825820305866444,
+      "delta_lcop_usd_kg_h2": -0.00014241408037429792,
+      "delta_percent_vs_original": -0.0038222211833963916,
+      "independently_predicted_delta": -0.00014241408037438003,
+      "annual_variable_opex_usd": 46889680.51438507,
+      "annual_fixed_opex_usd": 10457168.750279516,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.3719966995095181,
+        "OPEX": 3.353811676305266,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637",
+      "plant_name": "Water Electrolysis__jiangsu_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 8.810740686588733,
+      "lcop_cny_kg_h2_at_assumed_fx": 63.43733294343888,
+      "delta_lcop_usd_kg_h2": 2.0175230184668074,
+      "delta_percent_vs_original": 29.69907806626455,
+      "independently_predicted_delta": 2.0175230184668096,
+      "annual_variable_opex_usd": 73528055.92089406,
+      "annual_fixed_opex_usd": 31605593.331503816,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 2.6073586297599873,
+        "OPEX": 6.203382056828747,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637",
+      "plant_name": "Methane Pyrolysis__jiangsu_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 4.145059948145528,
+      "lcop_cny_kg_h2_at_assumed_fx": 29.844431626647804,
+      "delta_lcop_usd_kg_h2": 0.08145577628979961,
+      "delta_percent_vs_original": 2.004520441581325,
+      "independently_predicted_delta": 0.08145577628979943,
+      "annual_variable_opex_usd": 61965491.16065134,
+      "annual_fixed_opex_usd": 23403197.311030723,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.5818772077294062,
+        "OPEX": 5.027182740416122,
+        "Side revenue": -1.4640000000000004
+      }
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637",
+      "plant_name": "Steam Reforming__jiangsu_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 3.7587984435745043,
+      "lcop_cny_kg_h2_at_assumed_fx": 27.06334879373643,
+      "delta_lcop_usd_kg_h2": 0.032847653679346056,
+      "delta_percent_vs_original": 0.8815911838779366,
+      "independently_predicted_delta": 0.03284765367934624,
+      "annual_variable_opex_usd": 47418775.33967761,
+      "annual_fixed_opex_usd": 10496993.091968201,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.3719966995095181,
+        "OPEX": 3.3868017440649862,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441",
+      "plant_name": "Water Electrolysis__henan_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 8.853853185052413,
+      "lcop_cny_kg_h2_at_assumed_fx": 63.74774293237738,
+      "delta_lcop_usd_kg_h2": 2.0606355169304873,
+      "delta_percent_vs_original": 30.33371838797824,
+      "independently_predicted_delta": 2.060635516930487,
+      "annual_variable_opex_usd": 74219494.3261954,
+      "annual_fixed_opex_usd": 31657637.082440473,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 2.6073586297599873,
+        "OPEX": 6.246494555292426,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441",
+      "plant_name": "Methane Pyrolysis__henan_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 4.146800578610709,
+      "lcop_cny_kg_h2_at_assumed_fx": 29.85696416599711,
+      "delta_lcop_usd_kg_h2": 0.08319640675498086,
+      "delta_percent_vs_original": 2.0473550876631643,
+      "independently_predicted_delta": 0.08319640675498258,
+      "annual_variable_opex_usd": 61993407.398307554,
+      "annual_fixed_opex_usd": 23405298.5332199,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.5818772077294062,
+        "OPEX": 5.028923370881303,
+        "Side revenue": -1.4640000000000004
+      }
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441",
+      "plant_name": "Steam Reforming__henan_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 3.7595003658850916,
+      "lcop_cny_kg_h2_at_assumed_fx": 27.06840263437266,
+      "delta_lcop_usd_kg_h2": 0.033549575989933356,
+      "delta_percent_vs_original": 0.9004299273334574,
+      "independently_predicted_delta": 0.033549575989934,
+      "annual_variable_opex_usd": 47430032.77221744,
+      "annual_fixed_opex_usd": 10497840.42560023,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.3719966995095181,
+        "OPEX": 3.3875036663755735,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665",
+      "plant_name": "Water Electrolysis__tianjin_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 8.8661848014189,
+      "lcop_cny_kg_h2_at_assumed_fx": 63.83653057021608,
+      "delta_lcop_usd_kg_h2": 2.0729671332969737,
+      "delta_percent_vs_original": 30.51524674418496,
+      "independently_predicted_delta": 2.072967133296972,
+      "annual_variable_opex_usd": 74417268.83379938,
+      "annual_fixed_opex_usd": 31672523.33570099,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 2.6073586297599873,
+        "OPEX": 6.258826171658912,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665",
+      "plant_name": "Methane Pyrolysis__tianjin_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 4.147298457135439,
+      "lcop_cny_kg_h2_at_assumed_fx": 29.86054889137516,
+      "delta_lcop_usd_kg_h2": 0.08369428527971046,
+      "delta_percent_vs_original": 2.059607228956302,
+      "independently_predicted_delta": 0.08369428527971107,
+      "annual_variable_opex_usd": 62001392.375876464,
+      "annual_fixed_opex_usd": 23405899.553036917,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.5818772077294062,
+        "OPEX": 5.029421249406033,
+        "Side revenue": -1.4640000000000004
+      }
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665",
+      "plant_name": "Steam Reforming__tianjin_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 3.7597011391402204,
+      "lcop_cny_kg_h2_at_assumed_fx": 27.069848201809588,
+      "delta_lcop_usd_kg_h2": 0.03375034924506215,
+      "delta_percent_vs_original": 0.9058184379834986,
+      "independently_predicted_delta": 0.03375034924506181,
+      "annual_variable_opex_usd": 47433252.774404734,
+      "annual_fixed_opex_usd": 10498082.791356266,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.3719966995095181,
+        "OPEX": 3.387704439630702,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417",
+      "plant_name": "Water Electrolysis__shandong_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 8.902867191324809,
+      "lcop_cny_kg_h2_at_assumed_fx": 64.10064377753862,
+      "delta_lcop_usd_kg_h2": 2.109649523202883,
+      "delta_percent_vs_original": 31.05523223703979,
+      "independently_predicted_delta": 2.1096495232028833,
+      "annual_variable_opex_usd": 75005581.13494226,
+      "annual_fixed_opex_usd": 31716804.906754754,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 2.6073586297599873,
+        "OPEX": 6.295508561564821,
+        "Side revenue": -0.0
+      }
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417",
+      "plant_name": "Methane Pyrolysis__shandong_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 4.148779477435381,
+      "lcop_cny_kg_h2_at_assumed_fx": 29.871212237534746,
+      "delta_lcop_usd_kg_h2": 0.0851753055796527,
+      "delta_percent_vs_original": 2.096053207385985,
+      "independently_predicted_delta": 0.08517530557965382,
+      "annual_variable_opex_usd": 62025144.984769545,
+      "annual_fixed_opex_usd": 23407687.383813813,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.5818772077294062,
+        "OPEX": 5.030902269705975,
+        "Side revenue": -1.4640000000000004
+      }
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417",
+      "plant_name": "Steam Reforming__shandong_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ],
+      "lcop_usd_kg_h2": 3.760298371701499,
+      "lcop_cny_kg_h2_at_assumed_fx": 27.074148276250792,
+      "delta_lcop_usd_kg_h2": 0.03434758180634079,
+      "delta_percent_vs_original": 0.9218474355456334,
+      "independently_predicted_delta": 0.034347581806341725,
+      "annual_variable_opex_usd": 47442831.19236892,
+      "annual_fixed_opex_usd": 10498803.747547116,
+      "lcop_components_usd_kg_h2": {
+        "CAPEX": 0.3719966995095181,
+        "OPEX": 3.388301672191981,
+        "Side revenue": -0.0
+      }
+    }
+  ]
+}

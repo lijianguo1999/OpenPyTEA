@@ -1,0 +1,136 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.559657+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "hydro_shandong_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "operator_hourly_rate": {},
+        "operators_per_shift": null,
+        "operators_hired": 0,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "black_mass_processed_t": {
+                "production": 33.333333333333336,
+                "price": 0
+            }
+        },
+        "variable_opex_inputs": {
+            "power": {
+                "consumption": 8333.333333333334,
+                "price": 0.09148650323821082
+            },
+            "acid": {
+                "consumption": 30000.000000000004,
+                "price": 0.21204166666666666
+            },
+            "caustic": {
+                "consumption": 10000.0,
+                "price": 0.3194444444444444
+            },
+            "lime": {
+                "consumption": 3333.3333333333335,
+                "price": 0.10166666666666666
+            }
+        },
+        "working_capital": 0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null,
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 1,
+        "items": [
+            {
+                "name": "Aggregate FCI proxy",
+                "category": "Other",
+                "type": "Installed plant",
+                "num_units": 1,
+                "purchased_cost": 16975226.86890399,
+                "direct_cost": 16975226.86890399
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 16975226.86890399,
+        "osbl": 0.0,
+        "design_and_engineering": 0.0,
+        "contingency": 0.0,
+        "fixed_capital": 16975226.86890399,
+        "working_capital": 0.0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+    },
+    "variable_opex": {
+        "breakdown": {
+            "power": 228716.25809552707,
+            "acid": 1908375.0,
+            "caustic": 958333.3333333333,
+            "lime": 101666.66666666666
+        },
+        "total": 3197091.2580955266
+    },
+    "fixed_opex": {
+        "operating_labor": 0.0,
+        "supervision": 0.0,
+        "direct_salary_overhead": 0.0,
+        "laboratory_charges": 0.0,
+        "maintenance": 0.0,
+        "taxes_insurance": 0.0,
+        "rent_of_land": 0.0,
+        "environmental_charges": 0.0,
+        "operating_supplies": 0.0,
+        "general_plant_overhead": 5281901.666666665,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 0.0,
+        "distribution_selling": 0.0,
+        "rnd": 0.0,
+        "total": 5281901.666666665
+    },
+    "revenue": {
+        "main_product": "black_mass_processed_t",
+        "breakdown": {
+            "black_mass_processed_t": 0.0
+        },
+        "total": 0.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -16975226.86890399,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191,
+                -8478992.924762191
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 1124.1632924762193,
+        "npv": -62795425.34900041,
+        "roi": -45.40837919679082,
+        "payback_time": NaN,
+        "simple_payback_time": NaN,
+        "irr": NaN
+    }
+}

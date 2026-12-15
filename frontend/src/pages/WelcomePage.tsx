@@ -1,5 +1,3 @@
-import AnimatedLogo from "../components/AnimatedLogo";
-import AppFooter from "../components/AppFooter";
 
 interface Props {
   onContinue: () => void;
@@ -9,15 +7,12 @@ export default function WelcomePage({ onContinue }: Props) {
   return (
     <div className="welcome">
       <div className="welcome-card">
-        <h1 className="welcome-title">OpenPyTEA</h1>
+        <h1 className="welcome-title">Techno-Economic Analysis</h1>
         <p className="welcome-subtitle">
           Open-source toolkit for techno-economic assessment of chemical and energy systems
         </p>
 
         <div className="welcome-columns">
-          {/* animates until Get Started is clicked */}
-          <AnimatedLogo animating className="welcome-logo" />
-
           <ul className="welcome-features">
             <li>
               <strong>Equipment costing</strong> — estimate purchased and installed costs from
@@ -50,7 +45,6 @@ export default function WelcomePage({ onContinue }: Props) {
           Get Started →
         </button>
       </div>
-      <AppFooter />
     </div>
   );
 }

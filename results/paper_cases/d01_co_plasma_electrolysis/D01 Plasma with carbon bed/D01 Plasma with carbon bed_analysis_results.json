@@ -1,0 +1,255 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-14T14:00:18.454843+00:00"
+    },
+    "results": {
+        "direct_costs": {
+            "components": [
+                {
+                    "CO\u2082 conversion system (plasma and carbon bed)": 38067960.15,
+                    "CO\u2082/CO separation system": 20132936.37
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 conversion system (plasma and carbon bed)",
+                    "CO\u2082/CO separation system"
+                ]
+            ],
+            "values": [
+                [
+                    38067960.15,
+                    20132936.37
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed"
+            ],
+            "ylabel": "Direct costs",
+            "currency": "USD",
+            "pct": false
+        },
+        "fixed_capital": {
+            "components": [
+                {
+                    "ISBL": 58200896.519999996,
+                    "OSBL": 0,
+                    "Design \\& engineering": 7566117,
+                    "Contingency": 3403561
+                }
+            ],
+            "labels": [
+                [
+                    "Contingency",
+                    "Design \\& engineering",
+                    "ISBL",
+                    "OSBL"
+                ]
+            ],
+            "values": [
+                [
+                    3403561,
+                    7566117,
+                    58200896.519999996,
+                    0
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed"
+            ],
+            "ylabel": "Fixed CAPEX",
+            "currency": "USD",
+            "pct": false
+        },
+        "fixed_opex": {
+            "components": [
+                {
+                    "Operating labor": 812000.0,
+                    "Supervision": 0,
+                    "Direct salary overhead": 0,
+                    "Laboratory charges": 81200,
+                    "Maintenance": 1383412,
+                    "Taxes \\& insurance": 968388,
+                    "Rent of land": 0,
+                    "Environmental charges": 0,
+                    "Operating supplies": 0,
+                    "General plant overhead": 1479797,
+                    "Interest on working capital": 0,
+                    "Patents \\& royalties": 0,
+                    "Distribution \\& selling": 0,
+                    "R\\&D": 0
+                }
+            ],
+            "labels": [
+                [
+                    "Direct salary overhead",
+                    "Distribution \\& selling",
+                    "Environmental charges",
+                    "General plant overhead",
+                    "Interest on working capital",
+                    "Laboratory charges",
+                    "Maintenance",
+                    "Operating labor",
+                    "Operating supplies",
+                    "Patents \\& royalties",
+                    "R\\&D",
+                    "Rent of land",
+                    "Supervision",
+                    "Taxes \\& insurance"
+                ]
+            ],
+            "values": [
+                [
+                    0,
+                    0,
+                    0,
+                    1479797,
+                    0,
+                    81200,
+                    1383412,
+                    812000.0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    968388
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed"
+            ],
+            "ylabel": "Annual fixed OPEX",
+            "currency": "USD",
+            "pct": false
+        },
+        "variable_opex": {
+            "components": [
+                {
+                    "CO\u2082 feed": 1135952.0,
+                    "Solid carbon feed": 3311687.9999999995,
+                    "Conversion electricity": 4787251.0,
+                    "Separation electricity": 738362.9999999998
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 feed",
+                    "Conversion electricity",
+                    "Separation electricity",
+                    "Solid carbon feed"
+                ]
+            ],
+            "values": [
+                [
+                    1135952.0,
+                    4787251.0,
+                    738362.9999999998,
+                    3311687.9999999995
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "CO\u2082 feed": "CO\u2082 feed",
+                "Solid carbon feed": "Solid carbon feed",
+                "Conversion electricity": "Conversion electricity",
+                "Separation electricity": "Separation electricity"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.2172392975513535,
+                    "OPEX": 0.4322956176470588,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.2172392975513535,
+                    0.4322956176470588,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        },
+        "cash_flow": {
+            "curves": [
+                {
+                    "plant": "D01 Plasma with carbon bed",
+                    "years": [
+                        0.0,
+                        1.0,
+                        2.0,
+                        3.0,
+                        4.0,
+                        5.0,
+                        6.0,
+                        7.0,
+                        8.0,
+                        9.0,
+                        10.0,
+                        11.0,
+                        12.0,
+                        13.0,
+                        14.0,
+                        15.0,
+                        16.0,
+                        17.0,
+                        18.0,
+                        19.0,
+                        20.0
+                    ],
+                    "cumulative": [
+                        0.0,
+                        -83868625.52,
+                        -98566676.52,
+                        -113264727.52,
+                        -127962778.52,
+                        -142660829.51999998,
+                        -157358880.51999998,
+                        -172056931.51999998,
+                        -186754982.51999998,
+                        -201453033.51999998,
+                        -216151084.51999998,
+                        -230849135.51999998,
+                        -245547186.51999998,
+                        -260245237.51999998,
+                        -274943288.52,
+                        -289641339.52,
+                        -304339390.52,
+                        -319037441.52,
+                        -333735492.52,
+                        -348433543.52,
+                        -363131594.52
+                    ],
+                    "max_investment": 363131594.52,
+                    "max_investment_year": 20.0,
+                    "breakeven_year": null,
+                    "project_life": 20.0
+                }
+            ],
+            "xlabel": "Time / [years]",
+            "ylabel": "Cumulative cash flow",
+            "currency": "USD"
+        }
+    }
+}

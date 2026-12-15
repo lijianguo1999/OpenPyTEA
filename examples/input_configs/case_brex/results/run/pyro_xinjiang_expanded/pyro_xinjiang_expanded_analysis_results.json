@@ -1,0 +1,79 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.434755+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Power": 597935.8329538549,
+                    "Acid": 854826.3888888889,
+                    "Caustic": 479166.6666666666,
+                    "Lime": 81333.33333333333,
+                    "Gas": 227701.38888888888
+                }
+            ],
+            "labels": [
+                [
+                    "Acid",
+                    "Caustic",
+                    "Gas",
+                    "Lime",
+                    "Power"
+                ]
+            ],
+            "values": [
+                [
+                    854826.3888888889,
+                    479166.6666666666,
+                    227701.38888888888,
+                    81333.33333333333,
+                    597935.8329538549
+                ]
+            ],
+            "xlabels": [
+                "pyro_xinjiang_expanded"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Power": "Power",
+                "Acid": "Acid",
+                "Caustic": "Caustic",
+                "Lime": "Lime",
+                "Gas": "Gas"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 836.5220000000008,
+                    "OPEX": 1068.6715832953857,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    836.5220000000008,
+                    1068.6715832953857,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "pyro_xinjiang_expanded"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

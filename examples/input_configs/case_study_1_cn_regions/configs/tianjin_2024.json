@@ -1,0 +1,574 @@
+{
+  "project": {
+    "name": "Case study 1 / tianjin_2024",
+    "description": "Electricity-price-only test; original capital, labor, land, feedstock and financial assumptions retained. See README.zh-CN.md."
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "Water Electrolysis__tianjin_2024",
+      "equipment": [
+        {
+          "name": "Stack",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Stack",
+          "material": "Carbon steel",
+          "purchased_cost": 17194000,
+          "cost_year": 2020,
+          "target_year": 2024
+        },
+        {
+          "name": "Mechanical BOP",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Mechanical",
+          "material": "Carbon steel",
+          "purchased_cost": 11019000,
+          "cost_year": 2020,
+          "target_year": 2024
+        },
+        {
+          "name": "Electrical BOP",
+          "param": 0,
+          "process_type": "Electrical",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Electrical",
+          "material": "Carbon steel",
+          "purchased_cost": 16974000,
+          "cost_year": 2020,
+          "target_year": 2024
+        }
+      ],
+      "plant": {
+        "plant_name": "Water Electrolysis__tianjin_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "interest_rate": 0.09,
+        "project_lifetime": 30,
+        "plant_utilization": 0.95,
+        "tax_rate": 0.25,
+        "operator_hourly_rate": {
+          "rate": 38.11,
+          "rate_uncertainty": {
+            "std": 10,
+            "max": 50,
+            "min": 25
+          }
+        },
+        "plant_products": {
+          "hydrogen": {
+            "production": 50000,
+            "price": 5
+          }
+        },
+        "variable_opex_inputs": {
+          "electricity": {
+            "consumption": 2352000,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "std": 0.03,
+              "max": 3,
+              "min": 0.01
+            }
+          },
+          "water": {
+            "consumption": 378000.0,
+            "price": 0.003,
+            "price_uncertainty": {
+              "std": 0.001,
+              "max": 0.005,
+              "min": 0
+            }
+          }
+        },
+        "operators_hired": 14,
+        "additional_capex_cost": {
+          "first_stack_replacement": 23071452.532707144,
+          "second_stack_replacement": 23071452.532707144
+        },
+        "additional_capex_years": {
+          "first_stack_replacement": 10,
+          "second_stack_replacement": 20
+        }
+      }
+    },
+    {
+      "name": "Methane Pyrolysis__tianjin_2024",
+      "equipment": [
+        {
+          "name": "COMP-1",
+          "param": 205,
+          "process_type": "Fluids",
+          "category": "Compressors, fans, & blowers",
+          "type": "Compressor, centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "MTR-1",
+          "param": 227.77777777777777,
+          "process_type": "Electrical",
+          "category": "Motors & generators",
+          "type": "Totally enclosed motor",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COMP-2",
+          "param": 2993,
+          "process_type": "Fluids",
+          "category": "Compressors, fans, & blowers",
+          "type": "Compressor, centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "MTR-2",
+          "param": 3325.5555555555557,
+          "process_type": "Electrical",
+          "category": "Motors & generators",
+          "type": "Totally enclosed motor",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COMP-3",
+          "param": 363,
+          "process_type": "Fluids",
+          "category": "Compressors, fans, & blowers",
+          "type": "Compressor, centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "MTR-3",
+          "param": 403.3333333333333,
+          "process_type": "Electrical",
+          "category": "Motors & generators",
+          "type": "Totally enclosed motor",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "HX-1",
+          "param": 28.37,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "316 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COOLER-1",
+          "param": 41.85,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COOLER-2",
+          "param": 26.21,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "REACTOR",
+          "param": 147.26,
+          "process_type": "Mixed",
+          "category": "Reactors",
+          "type": "Indirect fluidized-bed",
+          "material": "316 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "FURNACE",
+          "param": 22608,
+          "process_type": "Fluids",
+          "category": "Boilers, heaters, & furnaces",
+          "type": "Pyrolysis furnace",
+          "material": "316 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "CYCLONE",
+          "param": 36.7,
+          "process_type": "Mixed",
+          "category": "Dust collectors",
+          "type": "Gas multi-cyclone",
+          "material": "316 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "PSA",
+          "process_type": "Fluids",
+          "components": [
+            {
+              "name": "VESSEL",
+              "param": 30,
+              "process_type": "Fluids",
+              "category": "Pressure vessels",
+              "type": "Vertical",
+              "material": "Carbon steel",
+              "num_units": 4,
+              "target_year": 2024
+            },
+            {
+              "name": "ZEOLITE",
+              "param": 2400,
+              "process_type": "Solids",
+              "category": "Packings & adsorbents",
+              "type": "Molecular sieves",
+              "target_year": 2024
+            },
+            {
+              "name": "CARBON",
+              "param": 2200,
+              "process_type": "Solids",
+              "category": "Packings & adsorbents",
+              "type": "Activated carbon",
+              "target_year": 2024
+            }
+          ],
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorber",
+          "installation": "composite",
+          "target_year": 2024
+        }
+      ],
+      "plant": {
+        "plant_name": "Methane Pyrolysis__tianjin_2024",
+        "process_type": "Mixed",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "interest_rate": 0.09,
+        "project_lifetime": 30,
+        "plant_utilization": 0.95,
+        "tax_rate": 0.25,
+        "operator_hourly_rate": {
+          "rate": 38.11,
+          "rate_uncertainty": {
+            "std": 10,
+            "max": 50,
+            "min": 25
+          }
+        },
+        "plant_products": {
+          "hydrogen": {
+            "production": 50000,
+            "price": 5
+          },
+          "solid_carbon": {
+            "production": 73200.0,
+            "price": 1,
+            "price_uncertainty": {
+              "std": 0.4,
+              "max": 3,
+              "min": 0
+            }
+          }
+        },
+        "variable_opex_inputs": {
+          "electricity": {
+            "consumption": 94960.0,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "std": 0.03,
+              "max": 3,
+              "min": 0.01
+            }
+          },
+          "methane_feed": {
+            "consumption": 287016,
+            "price": 0.4,
+            "price_uncertainty": {
+              "std": 0.25,
+              "max": 5,
+              "min": 0
+            }
+          },
+          "cooling_water": {
+            "consumption": 565753.6799999999,
+            "price": 0.00024592,
+            "price_uncertainty": {
+              "std": 0.0001,
+              "max": 0.0004,
+              "min": 1e-05
+            }
+          },
+          "CO$_2$_tax": {
+            "consumption": 248568,
+            "price": 0.075,
+            "price_uncertainty": {
+              "std": 0.02,
+              "max": 0.15,
+              "min": 0
+            }
+          },
+          "carbon_disposal_fee": {
+            "consumption": 73200.0,
+            "price": 0.5,
+            "price_uncertainty": {
+              "std": 0.4,
+              "max": 1,
+              "min": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Steam Reforming__tianjin_2024",
+      "equipment": [
+        {
+          "name": "COMP-1",
+          "param": 945,
+          "process_type": "Fluids",
+          "category": "Compressors, fans, & blowers",
+          "type": "Compressor, centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "MTR-1",
+          "param": 1050.0,
+          "process_type": "Electrical",
+          "category": "Motors & generators",
+          "type": "Totally enclosed motor",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COMP-2",
+          "param": 491,
+          "process_type": "Fluids",
+          "category": "Compressors, fans, & blowers",
+          "type": "Compressor, centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "MTR-2",
+          "param": 545.5555555555555,
+          "process_type": "Electrical",
+          "category": "Motors & generators",
+          "type": "Totally enclosed motor",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "HX-1",
+          "param": 31.87,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "HX-2",
+          "param": 22.74,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "HX-3",
+          "param": 107.19,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COOLER",
+          "param": 191.47,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "U-tube shell & tube",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "SMR-REACTOR",
+          "param": 160,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Tubular fixed bed",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "WGS-HT-REACTOR",
+          "param": 376.54,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Tubular fixed bed",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "WGS-LT-REACTOR",
+          "param": 3822.92,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Tubular fixed bed",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "FURNACE",
+          "param": 33.26,
+          "process_type": "Fluids",
+          "category": "Boilers, heaters, & furnaces",
+          "type": "Furnace, cylindrical",
+          "material": "304 stainless steel",
+          "target_year": 2024
+        },
+        {
+          "name": "PUMP",
+          "param": 5.16,
+          "process_type": "Fluids",
+          "category": "Pumps",
+          "type": "Single-stage centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "PSA",
+          "process_type": "Fluids",
+          "components": [
+            {
+              "name": "VESSEL",
+              "param": 30,
+              "process_type": "Fluids",
+              "category": "Pressure vessels",
+              "type": "Vertical",
+              "material": "Carbon steel",
+              "num_units": 4,
+              "target_year": 2024
+            },
+            {
+              "name": "ZEOLITE",
+              "param": 2400,
+              "process_type": "Solids",
+              "category": "Packings & adsorbents",
+              "type": "Molecular sieves",
+              "target_year": 2024
+            },
+            {
+              "name": "CARBON",
+              "param": 2200,
+              "process_type": "Solids",
+              "category": "Packings & adsorbents",
+              "type": "Activated carbon",
+              "target_year": 2024
+            }
+          ],
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorber",
+          "installation": "composite",
+          "target_year": 2024
+        }
+      ],
+      "plant": {
+        "plant_name": "Steam Reforming__tianjin_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "interest_rate": 0.09,
+        "project_lifetime": 30,
+        "plant_utilization": 0.95,
+        "tax_rate": 0.25,
+        "operator_hourly_rate": {
+          "rate": 38.11,
+          "rate_uncertainty": {
+            "std": 10,
+            "max": 50,
+            "min": 25
+          }
+        },
+        "plant_products": {
+          "hydrogen": {
+            "production": 50000,
+            "price": 5
+          }
+        },
+        "variable_opex_inputs": {
+          "electricity": {
+            "consumption": 38293.333333333336,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "std": 0.03,
+              "max": 3,
+              "min": 0.01
+            }
+          },
+          "methane_feed": {
+            "consumption": 219936,
+            "price": 0.4,
+            "price_uncertainty": {
+              "std": 0.25,
+              "max": 5,
+              "min": 0
+            }
+          },
+          "cooling_water": {
+            "consumption": 485344.07999999996,
+            "price": 0.00024592,
+            "price_uncertainty": {
+              "std": 0.0001,
+              "max": 0.0004,
+              "min": 1e-05
+            }
+          },
+          "CO$_2$_tax": {
+            "consumption": 602991.36,
+            "price": 0.075,
+            "price_uncertainty": {
+              "std": 0.02,
+              "max": 0.15,
+              "min": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "levelized_cost": {
+      "run": true
+    },
+    "variable_opex": {
+      "run": true
+    },
+    "sensitivity": {
+      "run": false
+    },
+    "tornado": {
+      "run": false
+    },
+    "monte_carlo": {
+      "run": false
+    }
+  },
+  "output": {
+    "directory": "examples/input_configs/case_study_1_cn_regions/results/tianjin_2024",
+    "save_json": true,
+    "save_plots": true,
+    "plot_format": "png",
+    "dpi": 160
+  }
+}

@@ -1,0 +1,192 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:13.185014+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "Water Electrolysis__henan_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.09,
+        "project_lifetime": 30,
+        "plant_utilization": 0.95,
+        "tax_rate": 0.25,
+        "operator_hourly_rate": {
+            "rate": 38.11,
+            "rate_uncertainty": {
+                "std": 10,
+                "max": 50,
+                "min": 25
+            }
+        },
+        "operators_per_shift": null,
+        "operators_hired": 14,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "hydrogen": {
+                "production": 50000,
+                "price": 5
+            }
+        },
+        "variable_opex_inputs": {
+            "electricity": {
+                "consumption": 2352000,
+                "price": 0.09052263710425208,
+                "price_uncertainty": {
+                    "std": 0.03,
+                    "max": 3,
+                    "min": 0.01
+                }
+            },
+            "water": {
+                "consumption": 378000.0,
+                "price": 0.003,
+                "price_uncertainty": {
+                    "std": 0.001,
+                    "max": 0.005,
+                    "min": 0
+                }
+            }
+        },
+        "working_capital": 53591081.382086545,
+        "additional_capex_cost": {
+            "first_stack_replacement": 23071452.532707144,
+            "second_stack_replacement": 23071452.532707144
+        },
+        "additional_capex_years": {
+            "first_stack_replacement": 10,
+            "second_stack_replacement": 20
+        },
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 3,
+        "items": [
+            {
+                "name": "Stack",
+                "category": "Electrolyzers & fuel cells",
+                "type": "Stack",
+                "num_units": 1,
+                "purchased_cost": 23071452.532707144,
+                "direct_cost": 73828648.10466287
+            },
+            {
+                "name": "Mechanical BOP",
+                "category": "Electrolyzers & fuel cells",
+                "type": "Mechanical",
+                "num_units": 1,
+                "purchased_cost": 14785642.401878562,
+                "direct_cost": 47314055.686011404
+            },
+            {
+                "name": "Electrical BOP",
+                "category": "Electrolyzers & fuel cells",
+                "type": "Electrical",
+                "num_units": 1,
+                "purchased_cost": 22776249.58067762,
+                "direct_cost": 75161623.61623615
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 196304327.40691042,
+        "osbl": 58891298.22207312,
+        "design_and_engineering": 76558687.68869506,
+        "contingency": 25519562.562898356,
+        "fixed_capital": 357273875.88057697,
+        "working_capital": 53591081.382086545,
+        "additional_capex_cost": {
+            "first_stack_replacement": 23071452.532707144,
+            "second_stack_replacement": 23071452.532707144
+        },
+        "additional_capex_years": {
+            "first_stack_replacement": 10,
+            "second_stack_replacement": 20
+        }
+    },
+    "variable_opex": {
+        "breakdown": {
+            "electricity": 73826279.8261954,
+            "water": 393214.5
+        },
+        "total": 74219494.3261954
+    },
+    "fixed_opex": {
+        "operating_labor": 1045738.4,
+        "supervision": 261434.6,
+        "direct_salary_overhead": 653586.5,
+        "laboratory_charges": 104573.84000000001,
+        "maintenance": 9815216.370345522,
+        "taxes_insurance": 2944564.911103656,
+        "rent_of_land": 3827934.384434753,
+        "environmental_charges": 2551956.2562898356,
+        "operating_supplies": 1766738.9466621936,
+        "general_plant_overhead": 1274493.675,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 2117542.6281727175,
+        "distribution_selling": 2117542.6281727175,
+        "rnd": 3176313.9422590765,
+        "total": 31657637.082440473
+    },
+    "revenue": {
+        "main_product": "hydrogen",
+        "breakdown": {
+            "hydrogen": 86687500.0
+        },
+        "total": 86687500.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -107182162.76417309,
+                -214364325.52834618,
+                -115988903.78306288,
+                -21683232.5433968,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -42261083.941343024,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -42261083.941343024,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                -19189631.408635885,
+                34401449.97345066
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 8.853853185052413,
+        "npv": -528485761.4387885,
+        "roi": -4.440097038428882,
+        "payback_time": NaN,
+        "simple_payback_time": NaN,
+        "irr": -0.3598947751880711,
+        "roi_with_additional_capex": -3.991791893126212,
+        "simple_payback_time_with_additional_capex": NaN
+    }
+}

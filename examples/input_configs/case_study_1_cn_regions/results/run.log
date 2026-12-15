@@ -1,0 +1,21 @@
+/home/lijianguo/.config/matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /tmp/matplotlib-ootlme1o because there was an issue with the default path (/home/lijianguo/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Water Electrolysis__baseline: ran levelized_cost, variable_opex
+Methane Pyrolysis__baseline: ran levelized_cost, variable_opex
+Steam Reforming__baseline: ran levelized_cost, variable_opex
+Water Electrolysis__xinjiang_2024: ran levelized_cost, variable_opex
+Methane Pyrolysis__xinjiang_2024: ran levelized_cost, variable_opex
+Steam Reforming__xinjiang_2024: ran levelized_cost, variable_opex
+Water Electrolysis__jiangsu_2024: ran levelized_cost, variable_opex
+Methane Pyrolysis__jiangsu_2024: ran levelized_cost, variable_opex
+Steam Reforming__jiangsu_2024: ran levelized_cost, variable_opex
+Water Electrolysis__henan_2024: ran levelized_cost, variable_opex
+Methane Pyrolysis__henan_2024: ran levelized_cost, variable_opex
+Steam Reforming__henan_2024: ran levelized_cost, variable_opex
+Water Electrolysis__tianjin_2024: ran levelized_cost, variable_opex
+Methane Pyrolysis__tianjin_2024: ran levelized_cost, variable_opex
+Steam Reforming__tianjin_2024: ran levelized_cost, variable_opex
+Water Electrolysis__shandong_2024: ran levelized_cost, variable_opex
+Methane Pyrolysis__shandong_2024: ran levelized_cost, variable_opex
+Steam Reforming__shandong_2024: ran levelized_cost, variable_opex
+Results written to: /home/lijianguo/SSE/OpenPyTEA/examples/input_configs/case_study_1_cn_regions/results/run (one folder per plant)

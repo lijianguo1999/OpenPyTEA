@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   setProjectMeta, addPlant, activatePlant, duplicatePlant, renamePlant,
-  deletePlant, setPlantPfd,
+  deletePlant, setPlantPfd, extractPaper, confirmPaperDraft,
 } from "../api/client";
 import type { ProjectMeta, ProjectOverview } from "../types";
 import HelpTip from "../components/HelpTip";
@@ -51,6 +51,8 @@ export default function ProjectPage({
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [busy, setBusy] = useState(false);
+  const [paperDraft, setPaperDraft] = useState("");
+  const [paperFileName, setPaperFileName] = useState("");
 
   // The description box grows with its text (CSS field-sizing isn't in
   // the macOS webview), never below its 3 rows
@@ -91,6 +93,36 @@ export default function ProjectPage({
     const p = project.meta;
     if (meta.name === p.name && meta.description === p.description && meta.user === p.user) return;
     run(() => setProjectMeta(meta));
+  };
+
+  const handlePaperUpload = async (file?: File) => {
+    if (!file) return;
+    setBusy(true);
+    setError(null);
+    setPaperFileName(file.name);
+    try {
+      const result = await extractPaper(file);
+      setPaperDraft(JSON.stringify(result.draft, null, 2));
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Paper extraction failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handlePaperConfirm = async () => {
+    let draft: Record<string, unknown>;
+    try {
+      draft = JSON.parse(paperDraft);
+    } catch {
+      setError("Draft is not valid JSON. Correct it before confirming.");
+      return;
+    }
+    const overview = await run(() => confirmPaperDraft(draft));
+    if (overview) {
+      setPaperDraft("");
+      setPaperFileName("");
+    }
   };
 
   const commitRename = async (id: string) => {
@@ -161,6 +193,49 @@ export default function ProjectPage({
             onBlur={saveMeta}
           />
         </div>
+      </div>
+
+      <div className="card">
+        <h2>Import a case from a paper</h2>
+        <p className="project-hint">
+          Upload a text-based PDF to extract candidate routes and TEA inputs. The PDF text is sent to the configured LLM API.
+          Review and edit the draft below; only “Confirm and add to project” runs validation and adds the cases.
+          Scanned PDFs need OCR first.
+        </p>
+        <div className="project-plants-actions" style={{ justifyContent: "flex-start", marginBottom: 12 }}>
+          <label className="btn-secondary" style={{ display: "inline-flex", alignItems: "center", cursor: busy ? "not-allowed" : "pointer" }}>
+            {busy ? "Working…" : "Choose paper PDF"}
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              disabled={busy}
+              onChange={(e) => { void handlePaperUpload(e.target.files?.[0]); e.currentTarget.value = ""; }}
+              style={{ display: "none" }}
+            />
+          </label>
+          {paperFileName && <span className="project-hint">{paperFileName}</span>}
+        </div>
+        {paperDraft && <>
+          <div className="form-group">
+            <label htmlFor="paper-draft">Extracted draft (editable JSON)</label>
+            <textarea
+              id="paper-draft"
+              value={paperDraft}
+              onChange={(e) => setPaperDraft(e.target.value)}
+              rows={18}
+              spellCheck={false}
+              style={{ fontFamily: "monospace", resize: "vertical", overflow: "auto" }}
+            />
+          </div>
+          <div className="project-plants-actions" style={{ justifyContent: "flex-start", marginTop: 12 }}>
+            <button className="btn-primary" disabled={busy} onClick={() => void handlePaperConfirm()}>
+              Confirm and add to project
+            </button>
+            <button className="btn-secondary" disabled={busy} onClick={() => { setPaperDraft(""); setPaperFileName(""); }}>
+              Discard draft
+            </button>
+          </div>
+        </>}
       </div>
 
       <div className="card">

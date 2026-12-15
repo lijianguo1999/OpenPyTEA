@@ -144,6 +144,28 @@ export const deletePlant = (id: string) =>
 export const getPlantSnapshot = (id: string) =>
   request<PlantSnapshot>(`/project/plants/${id}/snapshot`);
 
+// Paper import. PDF text is sent by the backend to the configured LLM API.
+export interface PaperExtraction {
+  draft: Record<string, unknown>;
+  model: string;
+  notice: string;
+}
+export const extractPaper = async (file: File): Promise<PaperExtraction> => {
+  const base = await getBase();
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch(`${base}/paper/extract`, { method: "POST", body: form });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.detail || `HTTP ${res.status}`);
+  }
+  return res.json();
+};
+export const confirmPaperDraft = (draft: Record<string, unknown>) =>
+  request<ProjectOverview & { results?: unknown }>("/paper/confirm", {
+    method: "POST", body: JSON.stringify({ draft }),
+  });
+
 // Project I/O
 export const newProject = () =>
   request<{ ok: boolean }>("/project/new", { method: "POST" });

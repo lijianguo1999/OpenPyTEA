@@ -1,0 +1,285 @@
+[
+  {
+    "group_id": "G1",
+    "group_title": "Complete-route investment and profitability distributions across compatible technology combinations",
+    "comparison_basis": {
+      "feedstock": "Battery packs for all complete routes",
+      "chemistry": null,
+      "capacity": null,
+      "functional_unit": null
+    },
+    "routes": [
+      {
+        "route_id": null,
+        "route_name": null,
+        "route_family": "Pretreatment followed by hydrometallurgy",
+        "configuration_status": "members_not_identifiable_from_text",
+        "full_sequence": [],
+        "feed": "Battery packs",
+        "intermediates": [
+          "Black mass is an intermediate without separate sales revenue when pretreatment is coupled with downstream processing."
+        ],
+        "saleable_products": [],
+        "waste_treatment": [
+          "System boundary includes associated waste-gas and waste-water treatment; route-specific treatment details are not identified."
+        ],
+        "reported_metrics": {
+          "reported_configuration_count": 24,
+          "metric_scope": "Complete-route total capital investment and annual net profit are assessed across configurations and scenario conditions; no route-specific values are given in the excerpts."
+        },
+        "equipment_inputs": {},
+        "variable_inputs": {},
+        "capital_inputs": {},
+        "operating_inputs": {
+          "annual_operating_time_hours": 7200,
+          "interest_rate": 0.1,
+          "project_lifetime_years": 10
+        },
+        "missing_fields": [
+          "Named compatible technology configurations and their full sequences",
+          "Selected pretreatment combination and component technologies",
+          "Chemistry and capacity for a controlled comparison",
+          "Functional unit",
+          "Route-specific saleable products, waste-treatment details, equipment, variable inputs, capital inputs, operating inputs, and metric values"
+        ],
+        "evidence": [
+          {
+            "paragraph_id": "P0069",
+            "lines": [
+              201,
+              202
+            ],
+            "claim": "Hydrometallurgy comprises pretreatment followed by hydrometallurgical processing; all routes use battery packs as common feedstock, and route-level total capital investment and annual net profit are calculated."
+          },
+          {
+            "paragraph_id": "P0095",
+            "lines": [
+              282,
+              283
+            ],
+            "claim": "The system boundary encompasses feedstock processing, product recovery, and associated waste-gas and waste-water treatment."
+          },
+          {
+            "paragraph_id": "P0096",
+            "lines": [
+              284,
+              285
+            ],
+            "claim": "In coupled routes, black mass is an intermediate without separate revenue contribution."
+          },
+          {
+            "paragraph_id": "P0097",
+            "lines": [
+              286,
+              287
+            ],
+            "claim": "The study spans seven chemistries, three regions, and capacities from 1 to 20 kt/yr; reference capacity is 10 kt/yr."
+          },
+          {
+            "paragraph_id": "P0101",
+            "lines": [
+              298,
+              299
+            ],
+            "claim": "Interest rate is 10% and project lifetime is 10 years."
+          },
+          {
+            "paragraph_id": "P0108",
+            "lines": [
+              316,
+              317
+            ],
+            "claim": "The assessed set contains 24 pretreatment–hydrometallurgy combinations; the selected pretreatment combination and individual member identities are not enumerated."
+          }
+        ]
+      },
+      {
+        "route_id": null,
+        "route_name": null,
+        "route_family": "Direct pyrometallurgy of battery packs",
+        "configuration_status": "members_not_identifiable_from_text",
+        "full_sequence": [],
+        "feed": "Battery packs",
+        "intermediates": [],
+        "saleable_products": [],
+        "waste_treatment": [
+          "System boundary includes associated waste-gas and waste-water treatment; route-specific treatment details are not identified."
+        ],
+        "reported_metrics": {
+          "reported_configuration_count": 8,
+          "metric_scope": "Complete-route total capital investment and annual net profit are assessed across configurations and scenario conditions; no route-specific values are given."
+        },
+        "equipment_inputs": {},
+        "variable_inputs": {},
+        "capital_inputs": {},
+        "operating_inputs": {
+          "annual_operating_time_hours": 7200,
+          "interest_rate": 0.1,
+          "project_lifetime_years": 10
+        },
+        "missing_fields": [
+          "Named compatible technology configurations and their full sequences",
+          "Chemistry and capacity for a controlled comparison",
+          "Functional unit",
+          "Route-specific saleable products, waste-treatment details, equipment, variable inputs, capital inputs, operating inputs, and metric values"
+        ],
+        "evidence": [
+          {
+            "paragraph_id": "P0069",
+            "lines": [
+              201,
+              202
+            ],
+            "claim": "Pyrometallurgy includes direct processing of battery packs as well as processing black mass after pretreatment."
+          },
+          {
+            "paragraph_id": "P0084",
+            "lines": [
+              246,
+              247
+            ],
+            "claim": "Pyro includes direct and pretreatment-based routes."
+          },
+          {
+            "paragraph_id": "P0095",
+            "lines": [
+              282,
+              283
+            ],
+            "claim": "The system boundary encompasses feedstock processing, product recovery, and associated waste-gas and waste-water treatment."
+          },
+          {
+            "paragraph_id": "P0097",
+            "lines": [
+              286,
+              287
+            ],
+            "claim": "The study spans seven chemistries, three regions, and capacities from 1 to 20 kt/yr; reference capacity is 10 kt/yr."
+          },
+          {
+            "paragraph_id": "P0101",
+            "lines": [
+              298,
+              299
+            ],
+            "claim": "Interest rate is 10% and project lifetime is 10 years."
+          },
+          {
+            "paragraph_id": "P0108",
+            "lines": [
+              316,
+              317
+            ],
+            "claim": "The assessed set contains 8 direct pyrometallurgy combinations; individual member identities are not enumerated."
+          }
+        ]
+      },
+      {
+        "route_id": null,
+        "route_name": null,
+        "route_family": "Pretreatment followed by pyrometallurgy of black mass",
+        "configuration_status": "members_not_identifiable_from_text",
+        "full_sequence": [],
+        "feed": "Battery packs",
+        "intermediates": [
+          "Black mass is an intermediate without separate sales revenue when pretreatment is coupled with downstream processing."
+        ],
+        "saleable_products": [],
+        "waste_treatment": [
+          "System boundary includes associated waste-gas and waste-water treatment; route-specific treatment details are not identified."
+        ],
+        "reported_metrics": {
+          "reported_configuration_count": 56,
+          "metric_scope": "Complete-route total capital investment and annual net profit are assessed across configurations and scenario conditions; no route-specific values are given."
+        },
+        "equipment_inputs": {},
+        "variable_inputs": {},
+        "capital_inputs": {},
+        "operating_inputs": {
+          "annual_operating_time_hours": 7200,
+          "interest_rate": 0.1,
+          "project_lifetime_years": 10
+        },
+        "missing_fields": [
+          "Named compatible technology configurations and their full sequences",
+          "Selected pretreatment combination and component technologies",
+          "Chemistry and capacity for a controlled comparison",
+          "Functional unit",
+          "Route-specific saleable products, waste-treatment details, equipment, variable inputs, capital inputs, operating inputs, and metric values"
+        ],
+        "evidence": [
+          {
+            "paragraph_id": "P0069",
+            "lines": [
+              201,
+              202
+            ],
+            "claim": "Pyrometallurgy includes processing black mass after pretreatment, with battery packs as common feedstock."
+          },
+          {
+            "paragraph_id": "P0095",
+            "lines": [
+              282,
+              283
+            ],
+            "claim": "The system boundary encompasses feedstock processing, product recovery, and associated waste-gas and waste-water treatment."
+          },
+          {
+            "paragraph_id": "P0096",
+            "lines": [
+              284,
+              285
+            ],
+            "claim": "In coupled routes, black mass is an intermediate without separate revenue contribution."
+          },
+          {
+            "paragraph_id": "P0097",
+            "lines": [
+              286,
+              287
+            ],
+            "claim": "The study spans seven chemistries, three regions, and capacities from 1 to 20 kt/yr; reference capacity is 10 kt/yr."
+          },
+          {
+            "paragraph_id": "P0101",
+            "lines": [
+              298,
+              299
+            ],
+            "claim": "Interest rate is 10% and project lifetime is 10 years."
+          },
+          {
+            "paragraph_id": "P0108",
+            "lines": [
+              316,
+              317
+            ],
+            "claim": "The assessed set contains 56 pretreatment–pyrometallurgy combinations; individual member identities are not enumerated."
+          }
+        ]
+      }
+    ],
+    "unresolved_questions": [
+      "The text provides route-family counts but does not identify named complete-route configurations or their technology sequences; configuration identities cannot be recovered from text.",
+      "The pretreatment combination selected for downstream metallurgical assessments and its component technologies are not specified.",
+      "The comparison distributions span region, chemistry, and capacity scenarios, so they do not represent one fixed controlled comparison.",
+      "The excerpts do not enumerate route-specific products, detailed waste-treatment configurations, or investment and profit values for individual routes."
+    ],
+    "_paragraphs_sent": [
+      "P0012",
+      "P0051",
+      "P0053",
+      "P0069",
+      "P0083",
+      "P0084",
+      "P0091",
+      "P0092",
+      "P0095",
+      "P0096",
+      "P0097",
+      "P0101",
+      "P0107",
+      "P0108"
+    ]
+  }
+]

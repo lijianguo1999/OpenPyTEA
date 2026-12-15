@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:46.422276+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "CO\u2082 feed": 1104397.7777777778,
+                    "Solid carbon feed": 6643818.518518519,
+                    "Conversion electricity": 14309863.157854542,
+                    "Separation electricity": 2207085.755650362
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 feed",
+                    "Conversion electricity",
+                    "Separation electricity",
+                    "Solid carbon feed"
+                ]
+            ],
+            "values": [
+                [
+                    1104397.7777777778,
+                    14309863.157854542,
+                    2207085.755650362,
+                    6643818.518518519
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed__jiangsu_2024"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "CO\u2082 feed": "CO\u2082 feed",
+                "Solid carbon feed": "Solid carbon feed",
+                "Conversion electricity": "Conversion electricity",
+                "Separation electricity": "Separation electricity"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.2172392975513535,
+                    "OPEX": 0.8526459473470943,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.2172392975513535,
+                    0.8526459473470943,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed__jiangsu_2024"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

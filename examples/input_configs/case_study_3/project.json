@@ -1,0 +1,550 @@
+{
+  "project": {
+    "name": "Case Study 3 — Geothermal heat and power",
+    "description": "Surface geothermal heat pump and subsurface geothermal power plant from examples/case_study_3.ipynb."
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "Heat pump",
+      "equipment": [
+        {
+          "name": "HEX",
+          "param": 60,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "Plate & frame",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "EVAP",
+          "param": 286.7,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "Plate & frame",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COND",
+          "param": 383.4,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "Plate & frame",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COMP",
+          "param": 2640.6,
+          "process_type": "Fluids",
+          "category": "Compressors, fans, & blowers",
+          "type": "Compressor, reciprocating",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "MIX_SPLIT",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Mixers & splitters",
+          "type": "Static",
+          "material": "Carbon steel",
+          "num_units": 10,
+          "purchased_cost": 46839.78,
+          "target_year": 2024
+        },
+        {
+          "name": "ESP",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Pumps",
+          "type": "Submersible",
+          "material": "Carbon steel",
+          "purchased_cost": 1499118.66,
+          "target_year": 2024
+        },
+        {
+          "name": "Separator",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Separators",
+          "type": "Two-phase separator",
+          "material": "Carbon steel",
+          "purchased_cost": 15443.999999999998,
+          "target_year": 2024
+        },
+        {
+          "name": "Filter",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Filters",
+          "type": "Sand filter",
+          "material": "Carbon steel",
+          "purchased_cost": 724428.8999999999,
+          "target_year": 2024
+        }
+      ],
+      "plant": {
+        "plant_name": "Heat pump",
+        "process_type": "Fluids",
+        "country": "Netherlands",
+        "region": null,
+        "interest_rate": 0.05,
+        "project_lifetime": 30,
+        "plant_utilization": 0.83,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+          "rate": 31,
+          "rate_uncertainty": {
+            "std": 10,
+            "max": 50,
+            "min": 20
+          }
+        },
+        "operators_hired": 3,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "plant_products": {
+          "heat": {
+            "production": 601440.0,
+            "price": 0.06,
+            "price_uncertainty": {
+              "std": 0.02,
+              "max": 0.08,
+              "min": 0.04
+            }
+          }
+        },
+        "variable_opex_inputs": {
+          "electricity": {
+            "consumption": 89157.59999999999,
+            "price": 0.083,
+            "price_uncertainty": {
+              "std": 0.025,
+              "max": 3,
+              "min": 0.01
+            }
+          }
+        },
+        "working_capital": 4428621.847255293,
+        "additional_capex_cost": {
+          "drilling_and_wells": 9576726,
+          "field_gathering": 2546841,
+          "exploration": 3706741
+        },
+        "additional_capex_years": {
+          "drilling_and_wells": 1,
+          "field_gathering": 1,
+          "exploration": 1
+        },
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null,
+        "equipment": [
+          {
+            "name": "HEX",
+            "param": 60,
+            "process_type": "Fluids",
+            "category": "Heat exchangers",
+            "type": "Plate & frame",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "EVAP",
+            "param": 286.7,
+            "process_type": "Fluids",
+            "category": "Heat exchangers",
+            "type": "Plate & frame",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "COND",
+            "param": 383.4,
+            "process_type": "Fluids",
+            "category": "Heat exchangers",
+            "type": "Plate & frame",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "COMP",
+            "param": 2640.6,
+            "process_type": "Fluids",
+            "category": "Compressors, fans, & blowers",
+            "type": "Compressor, reciprocating",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "MIX_SPLIT",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Mixers & splitters",
+            "type": "Static",
+            "material": "Carbon steel",
+            "num_units": 10,
+            "purchased_cost": 46839.78,
+            "target_year": 2024
+          },
+          {
+            "name": "ESP",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Pumps",
+            "type": "Submersible",
+            "material": "Carbon steel",
+            "purchased_cost": 1499118.66,
+            "target_year": 2024
+          },
+          {
+            "name": "Separator",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Separators",
+            "type": "Two-phase separator",
+            "material": "Carbon steel",
+            "purchased_cost": 15443.999999999998,
+            "target_year": 2024
+          },
+          {
+            "name": "Filter",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Filters",
+            "type": "Sand filter",
+            "material": "Carbon steel",
+            "purchased_cost": 724428.8999999999,
+            "target_year": 2024
+          }
+        ]
+      }
+    },
+    {
+      "name": "Power plant",
+      "equipment": [
+        {
+          "name": "EVAP",
+          "param": 150.1,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "Plate & frame",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "COND",
+          "param": 625.3,
+          "process_type": "Fluids",
+          "category": "Heat exchangers",
+          "type": "Plate & frame",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "PUMP",
+          "param": 15.8,
+          "process_type": "Fluids",
+          "category": "Pumps",
+          "type": "Centrifugal",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "TURB",
+          "param": 952.9,
+          "process_type": "Fluids",
+          "category": "Turbines",
+          "type": "Radial expander",
+          "material": "Carbon steel",
+          "target_year": 2024
+        },
+        {
+          "name": "ESP",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Pumps",
+          "type": "Submersible",
+          "material": "Carbon steel",
+          "purchased_cost": 1520207.91,
+          "target_year": 2024
+        },
+        {
+          "name": "Separator",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Separators",
+          "type": "Two-phase separator",
+          "material": "Carbon steel",
+          "purchased_cost": 15443.999999999998,
+          "target_year": 2024
+        },
+        {
+          "name": "Filter",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Filters",
+          "type": "Sand filter",
+          "material": "Carbon steel",
+          "purchased_cost": 724428.8999999999,
+          "target_year": 2024
+        }
+      ],
+      "plant": {
+        "plant_name": "Power plant",
+        "process_type": "Fluids",
+        "country": "Netherlands",
+        "region": null,
+        "interest_rate": 0.05,
+        "project_lifetime": 30,
+        "plant_utilization": 0.83,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+          "rate": 31,
+          "rate_uncertainty": {
+            "std": 10,
+            "max": 50,
+            "min": 20
+          }
+        },
+        "operators_hired": 3,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "plant_products": {
+          "power": {
+            "production": 22869.6,
+            "price": 0.083,
+            "price_uncertainty": {
+              "std": 0.025,
+              "max": 3,
+              "min": 0.01
+            }
+          }
+        },
+        "variable_opex_inputs": {
+          "electricity": {
+            "consumption": 26769.6,
+            "price": 0.083,
+            "price_uncertainty": {
+              "std": 0.025,
+              "max": 3,
+              "min": 0.01
+            }
+          }
+        },
+        "working_capital": null,
+        "additional_capex_cost": {
+          "drilling_and_wells": 9576733,
+          "field_gathering": 2639527,
+          "exploration": 3700451,
+          "grid_connection": 1500000
+        },
+        "additional_capex_years": {
+          "drilling_and_wells": 1,
+          "field_gathering": 1,
+          "exploration": 1,
+          "grid_connection": 1
+        },
+        "fc": null,
+        "fp": null,
+        "depreciation": null,
+        "equipment": [
+          {
+            "name": "EVAP",
+            "param": 150.1,
+            "process_type": "Fluids",
+            "category": "Heat exchangers",
+            "type": "Plate & frame",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "COND",
+            "param": 625.3,
+            "process_type": "Fluids",
+            "category": "Heat exchangers",
+            "type": "Plate & frame",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "PUMP",
+            "param": 15.8,
+            "process_type": "Fluids",
+            "category": "Pumps",
+            "type": "Centrifugal",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "TURB",
+            "param": 952.9,
+            "process_type": "Fluids",
+            "category": "Turbines",
+            "type": "Radial expander",
+            "material": "Carbon steel",
+            "target_year": 2024
+          },
+          {
+            "name": "ESP",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Pumps",
+            "type": "Submersible",
+            "material": "Carbon steel",
+            "purchased_cost": 1520207.91,
+            "target_year": 2024
+          },
+          {
+            "name": "Separator",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Separators",
+            "type": "Two-phase separator",
+            "material": "Carbon steel",
+            "purchased_cost": 15443.999999999998,
+            "target_year": 2024
+          },
+          {
+            "name": "Filter",
+            "param": 0,
+            "process_type": "Fluids",
+            "category": "Filters",
+            "type": "Sand filter",
+            "material": "Carbon steel",
+            "purchased_cost": 724428.8999999999,
+            "target_year": 2024
+          }
+        ]
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "fixed_capital": {
+      "run": true,
+      "args": {
+        "additional_capex": true
+      }
+    },
+    "cash_flow": {
+      "run": true
+    },
+    "levelized_cost": {
+      "run": true
+    },
+    "sensitivity": {
+      "run": true,
+      "cases": [
+        {
+          "name": "heat_price_pbt",
+          "args": {
+            "parameter": "heat",
+            "plus_minus_value": 0.2,
+            "metric": "PBT"
+          },
+          "plot_args": {
+            "x_axis": "value"
+          },
+          "plants": [
+            "Heat pump"
+          ]
+        },
+        {
+          "name": "heat_price_roi",
+          "args": {
+            "parameter": "heat",
+            "plus_minus_value": 0.2,
+            "metric": "ROI",
+            "additional_capex": true
+          },
+          "plot_args": {
+            "x_axis": "value"
+          },
+          "plants": [
+            "Heat pump"
+          ]
+        },
+        {
+          "name": "heat_price_irr",
+          "args": {
+            "parameter": "heat",
+            "plus_minus_value": 0.2,
+            "metric": "IRR"
+          },
+          "plot_args": {
+            "x_axis": "value"
+          },
+          "plants": [
+            "Heat pump"
+          ]
+        },
+        {
+          "name": "heat_price_npv",
+          "args": {
+            "parameter": "heat",
+            "plus_minus_value": 0.2,
+            "metric": "NPV"
+          },
+          "plot_args": {
+            "x_axis": "value"
+          },
+          "plants": [
+            "Heat pump"
+          ]
+        },
+        {
+          "name": "power_price_npv",
+          "args": {
+            "parameter": "power",
+            "plus_minus_value": 12,
+            "metric": "NPV"
+          },
+          "plot_args": {
+            "x_axis": "value"
+          },
+          "plants": [
+            "Power plant"
+          ]
+        }
+      ]
+    },
+    "tornado": {
+      "run": true,
+      "args": {
+        "plus_minus_value": 0.2,
+        "metric": "npv"
+      },
+      "plants": [
+        "Heat pump"
+      ]
+    },
+    "monte_carlo": {
+      "run": true,
+      "args": {
+        "num_samples": 100000,
+        "batch_size": 10000,
+        "random_seed": 42
+      },
+      "metric": [
+        "LCOP",
+        "NPV"
+      ],
+      "plot_args": {
+        "bins": 30
+      },
+      "plants": [
+        "Heat pump"
+      ]
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": true,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

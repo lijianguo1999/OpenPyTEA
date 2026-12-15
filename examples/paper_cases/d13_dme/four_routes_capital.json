@@ -1,0 +1,33 @@
+{
+  "project": {
+    "name": "D13 four-route capital-cost pilot",
+    "description": "Deterministic equipment and fixed-capital cost comparison using paper-reported 2022 EUR equipment cost subtotals."
+  },
+  "plants": [
+    {
+      "name": "Route D-1",
+      "equipment": [{"name": "Paper-reported equipment subtotal", "process_type": "Fluids", "category": "Paper-reported equipment subtotal", "type": "Route D-1", "purchased_cost": 11628458.664, "cost_year": 2022, "target_year": 2022, "erection_factor": 0, "piping_factor": 0, "instrumentation_factor": 0, "electrical_factor": 0, "civil_factor": 0, "structural_factor": 0, "lagging_factor": 0, "material_factor": 1}],
+      "plant": {"plant_name": "D13 Route D-1", "process_type": "Fluids", "currency": "EUR", "exchange_rate": 1, "country": "United States", "region": "Gulf Coast", "loc_factor": 1, "fc": 3.6, "fixed_capital_factors": {"osbl": 0, "de": 1, "contingency": 0.44}, "interest_rate": 0.05, "project_lifetime": 20, "plant_utilization": 1, "tax_rate": 0, "operators_hired": 0, "plant_products": {"DME": {"production": 27385.114484, "price": 0}}, "variable_opex_inputs": {}}
+    },
+    {
+      "name": "Route D-2",
+      "equipment": [{"name": "Paper-reported equipment subtotal", "process_type": "Fluids", "category": "Paper-reported equipment subtotal", "type": "Route D-2", "purchased_cost": 9588990.469, "cost_year": 2022, "target_year": 2022, "erection_factor": 0, "piping_factor": 0, "instrumentation_factor": 0, "electrical_factor": 0, "civil_factor": 0, "structural_factor": 0, "lagging_factor": 0, "material_factor": 1}],
+      "plant": {"plant_name": "D13 Route D-2", "process_type": "Fluids", "currency": "EUR", "exchange_rate": 1, "country": "United States", "region": "Gulf Coast", "loc_factor": 1, "fc": 3.6, "fixed_capital_factors": {"osbl": 0, "de": 1, "contingency": 0.44}, "interest_rate": 0.05, "project_lifetime": 20, "plant_utilization": 1, "tax_rate": 0, "operators_hired": 0, "plant_products": {"DME": {"production": 27385.282241, "price": 0}}, "variable_opex_inputs": {}}
+    },
+    {
+      "name": "Route I-1",
+      "equipment": [{"name": "Paper-reported equipment subtotal", "process_type": "Fluids", "category": "Paper-reported equipment subtotal", "type": "Route I-1", "purchased_cost": 15794863.434, "cost_year": 2022, "target_year": 2022, "erection_factor": 0, "piping_factor": 0, "instrumentation_factor": 0, "electrical_factor": 0, "civil_factor": 0, "structural_factor": 0, "lagging_factor": 0, "material_factor": 1}],
+      "plant": {"plant_name": "D13 Route I-1", "process_type": "Fluids", "currency": "EUR", "exchange_rate": 1, "country": "United States", "region": "Gulf Coast", "loc_factor": 1, "fc": 3.6, "fixed_capital_factors": {"osbl": 0, "de": 1, "contingency": 0.44}, "interest_rate": 0.05, "project_lifetime": 20, "plant_utilization": 1, "tax_rate": 0, "operators_hired": 0, "plant_products": {"DME": {"production": 27404.822537, "price": 0}}, "variable_opex_inputs": {}}
+    },
+    {
+      "name": "Route I-2",
+      "equipment": [{"name": "Paper-reported equipment subtotal", "process_type": "Fluids", "category": "Paper-reported equipment subtotal", "type": "Route I-2", "purchased_cost": 13156658.650, "cost_year": 2022, "target_year": 2022, "erection_factor": 0, "piping_factor": 0, "instrumentation_factor": 0, "electrical_factor": 0, "civil_factor": 0, "structural_factor": 0, "lagging_factor": 0, "material_factor": 1}],
+      "plant": {"plant_name": "D13 Route I-2", "process_type": "Fluids", "currency": "EUR", "exchange_rate": 1, "country": "United States", "region": "Gulf Coast", "loc_factor": 1, "fc": 3.6, "fixed_capital_factors": {"osbl": 0, "de": 1, "contingency": 0.44}, "interest_rate": 0.05, "project_lifetime": 20, "plant_utilization": 1, "tax_rate": 0, "operators_hired": 0, "plant_products": {"DME": {"production": 27464.548675, "price": 0}}, "variable_opex_inputs": {}}
+    }
+  ],
+  "analysis": {
+    "direct_costs": {"run": true, "args": {"pct": false}},
+    "fixed_capital": {"run": true, "args": {"pct": false}}
+  },
+  "output": {"directory": "results/paper_cases/d13_dme/four_routes", "save_json": true, "save_plots": true, "plot_format": "png", "dpi": 180}
+}

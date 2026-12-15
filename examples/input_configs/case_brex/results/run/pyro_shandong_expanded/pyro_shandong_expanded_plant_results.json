@@ -1,0 +1,141 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.573624+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "pyro_shandong_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "operator_hourly_rate": {},
+        "operators_per_shift": null,
+        "operators_hired": 0,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "battery_processed_t": {
+                "production": 33.333333333333336,
+                "price": 0
+            }
+        },
+        "variable_opex_inputs": {
+            "power": {
+                "consumption": 40000.0,
+                "price": 0.09148650323821082
+            },
+            "acid": {
+                "consumption": 11666.666666666668,
+                "price": 0.21204166666666666
+            },
+            "caustic": {
+                "consumption": 5000.0,
+                "price": 0.3194444444444444
+            },
+            "lime": {
+                "consumption": 2666.666666666667,
+                "price": 0.10166666666666666
+            },
+            "gas": {
+                "consumption": 833.3333333333334,
+                "price": 0.9108055555555555
+            }
+        },
+        "working_capital": 0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null,
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 1,
+        "items": [
+            {
+                "name": "Aggregate FCI proxy",
+                "category": "Other",
+                "type": "Installed plant",
+                "num_units": 1,
+                "purchased_cost": 51400655.643982954,
+                "direct_cost": 51400655.643982954
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 51400655.643982954,
+        "osbl": 0.0,
+        "design_and_engineering": 0.0,
+        "contingency": 0.0,
+        "fixed_capital": 51400655.643982954,
+        "working_capital": 0.0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+    },
+    "variable_opex": {
+        "breakdown": {
+            "power": 1097838.0388585296,
+            "acid": 742145.8333333334,
+            "caustic": 479166.6666666666,
+            "lime": 81333.33333333333,
+            "gas": 227701.38888888888
+        },
+        "total": 2628185.261080752
+    },
+    "fixed_opex": {
+        "operating_labor": 0.0,
+        "supervision": 0.0,
+        "direct_salary_overhead": 0.0,
+        "laboratory_charges": 0.0,
+        "maintenance": 0.0,
+        "taxes_insurance": 0.0,
+        "rent_of_land": 0.0,
+        "environmental_charges": 0.0,
+        "operating_supplies": 0.0,
+        "general_plant_overhead": 8445752.222222224,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 0.0,
+        "distribution_selling": 0.0,
+        "rnd": 0.0,
+        "total": 8445752.222222224
+    },
+    "revenue": {
+        "main_product": "battery_processed_t",
+        "breakdown": {
+            "battery_processed_t": 0.0
+        },
+        "total": 0.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -51400655.643982954,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977,
+                -11073937.483302977
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 1943.9157483302986,
+        "npv": -108586552.39501502,
+        "roi": -19.58577330927545,
+        "payback_time": NaN,
+        "simple_payback_time": NaN,
+        "irr": NaN
+    }
+}

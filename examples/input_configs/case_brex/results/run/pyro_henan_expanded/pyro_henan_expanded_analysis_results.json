@@ -1,0 +1,79 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.499141+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Power": 1086271.645251025,
+                    "Acid": 854826.3888888889,
+                    "Caustic": 479166.6666666666,
+                    "Lime": 70244.44444444445,
+                    "Gas": 227701.38888888888
+                }
+            ],
+            "labels": [
+                [
+                    "Acid",
+                    "Caustic",
+                    "Gas",
+                    "Lime",
+                    "Power"
+                ]
+            ],
+            "values": [
+                [
+                    854826.3888888889,
+                    479166.6666666666,
+                    227701.38888888888,
+                    70244.44444444445,
+                    1086271.645251025
+                ]
+            ],
+            "xlabels": [
+                "pyro_henan_expanded"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Power": "Power",
+                "Acid": "Acid",
+                "Caustic": "Caustic",
+                "Lime": "Lime",
+                "Gas": "Gas"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 836.5220000000008,
+                    "OPEX": 1116.3962756362139,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    836.5220000000008,
+                    1116.3962756362139,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "pyro_henan_expanded"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

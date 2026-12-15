@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:48.302557+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "CO\u2082 feed": 1104397.7777777778,
+                    "Solid carbon feed": 5446500.208888888,
+                    "Conversion electricity": 14483850.204994522,
+                    "Separation electricity": 2233920.6966399653
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 feed",
+                    "Conversion electricity",
+                    "Separation electricity",
+                    "Solid carbon feed"
+                ]
+            ],
+            "values": [
+                [
+                    1104397.7777777778,
+                    14483850.204994522,
+                    2233920.6966399653,
+                    5446500.208888888
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed__tianjin_2024"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "CO\u2082 feed": "CO\u2082 feed",
+                "Solid carbon feed": "Solid carbon feed",
+                "Conversion electricity": "Conversion electricity",
+                "Separation electricity": "Separation electricity"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.2172392975513535,
+                    "OPEX": 0.8233372320088573,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.2172392975513535,
+                    0.8233372320088573,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Plasma with carbon bed__tianjin_2024"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

@@ -1,0 +1,2037 @@
+{
+  "project": {
+    "name": "D01 — CN electricity and feedstock price scenarios",
+    "description": "D01 conditional price substitution. Original 2020 USD capital/fixed-cost basis retained; 2024-labelled regional electricity and chemical-price proxies applied. See README.zh-CN.md."
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "D01 Plasma with carbon bed__baseline",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (plasma and carbon bed)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Plasma conversion system",
+          "material": "Carbon steel",
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Plasma with carbon bed__baseline",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.04,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.45,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.225,
+              "max": 0.675
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333333333,
+            "price": 0.03,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.03,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Low-temperature electrolysis__baseline",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (electrolyser)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Low-temperature CO₂ electrolyser",
+          "material": "Carbon steel",
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Low-temperature electrolysis__baseline",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.04,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "deionised_water": {
+            "consumption": 46.68403361344538,
+            "price": 14,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 7,
+              "max": 21
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.03,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549019608,
+            "price": 0.03,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Plasma with carbon bed__xinjiang_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (plasma and carbon bed)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Plasma conversion system",
+          "material": "Carbon steel",
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Plasma with carbon bed__xinjiang_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.7400833333333333,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.225,
+              "max": 0.675
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333333333,
+            "price": 0.049827986079487914,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.049827986079487914,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Low-temperature electrolysis__xinjiang_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (electrolyser)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Low-temperature CO₂ electrolyser",
+          "material": "Carbon steel",
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Low-temperature electrolysis__xinjiang_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "deionised_water": {
+            "consumption": 46.68403361344538,
+            "price": 14,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 7,
+              "max": 21
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.049827986079487914,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549019608,
+            "price": 0.049827986079487914,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Plasma with carbon bed__jiangsu_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (plasma and carbon bed)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Plasma conversion system",
+          "material": "Carbon steel",
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Plasma with carbon bed__jiangsu_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.9027777777777778,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.225,
+              "max": 0.675
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333333333,
+            "price": 0.08967482480773126,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.08967482480773126,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Low-temperature electrolysis__jiangsu_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (electrolyser)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Low-temperature CO₂ electrolyser",
+          "material": "Carbon steel",
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Low-temperature electrolysis__jiangsu_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "deionised_water": {
+            "consumption": 46.68403361344538,
+            "price": 14,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 7,
+              "max": 21
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.08967482480773126,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549019608,
+            "price": 0.08967482480773126,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Plasma with carbon bed__henan_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (plasma and carbon bed)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Plasma conversion system",
+          "material": "Carbon steel",
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Plasma with carbon bed__henan_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.7390694444444444,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.225,
+              "max": 0.675
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333333333,
+            "price": 0.09052263710425208,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.09052263710425208,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Low-temperature electrolysis__henan_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (electrolyser)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Low-temperature CO₂ electrolyser",
+          "material": "Carbon steel",
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Low-temperature electrolysis__henan_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "deionised_water": {
+            "consumption": 46.68403361344538,
+            "price": 14,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 7,
+              "max": 21
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.09052263710425208,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549019608,
+            "price": 0.09052263710425208,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Plasma with carbon bed__tianjin_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (plasma and carbon bed)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Plasma conversion system",
+          "material": "Carbon steel",
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Plasma with carbon bed__tianjin_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.7400833333333333,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.225,
+              "max": 0.675
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333333333,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Low-temperature electrolysis__tianjin_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (electrolyser)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Low-temperature CO₂ electrolyser",
+          "material": "Carbon steel",
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Low-temperature electrolysis__tianjin_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "deionised_water": {
+            "consumption": 46.68403361344538,
+            "price": 14,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 7,
+              "max": 21
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549019608,
+            "price": 0.09076513977433723,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Plasma with carbon bed__shandong_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (plasma and carbon bed)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Reactors",
+          "type": "Plasma conversion system",
+          "material": "Carbon steel",
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Plasma with carbon bed__shandong_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.625,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.225,
+              "max": 0.675
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333333333,
+            "price": 0.09148650323821082,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.09148650323821082,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "D01 Low-temperature electrolysis__shandong_2024",
+      "equipment": [
+        {
+          "name": "CO₂ conversion system (electrolyser)",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Electrolyzers & fuel cells",
+          "type": "Low-temperature CO₂ electrolyser",
+          "material": "Carbon steel",
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO₂/CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Absorption, adsorption, & membrane separation",
+          "type": "Pressure-swing adsorption system",
+          "material": "Carbon steel",
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "D01 Low-temperature electrolysis__shandong_2024",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "plant_products": {
+          "CO": {
+            "production": 100000,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.03888888888888889,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.02,
+              "max": 0.06
+            }
+          },
+          "deionised_water": {
+            "consumption": 46.68403361344538,
+            "price": 14,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 7,
+              "max": 21
+            }
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.09148650323821082,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549019608,
+            "price": 0.09148650323821082,
+            "price_uncertainty": {
+              "dist_id": 5,
+              "min": 0.015,
+              "max": 0.045
+            }
+          }
+        },
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "project_uncertainties": {
+          "fixed_capital_factor": {
+            "dist_id": 5,
+            "loc": 1,
+            "min": 0.5,
+            "max": 1.5
+          },
+          "fixed_opex_factor": {
+            "dist_id": 1,
+            "loc": 1
+          },
+          "project_lifetime": {
+            "dist_id": 1,
+            "loc": 20
+          },
+          "interest_rate": {
+            "dist_id": 1,
+            "loc": 0.1
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143,
+          "rate_uncertainty": {
+            "dist_id": 1,
+            "loc": 41.42857142857143
+          }
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    }
+  ],
+  "analysis": {
+    "levelized_cost": {
+      "run": true
+    },
+    "variable_opex": {
+      "run": true
+    },
+    "sensitivity": {
+      "run": false
+    },
+    "tornado": {
+      "run": false
+    },
+    "monte_carlo": {
+      "run": false
+    }
+  },
+  "output": {
+    "directory": "examples/paper_cases/d01_co_plasma_electrolysis/cn_regions/results/run",
+    "save_json": true,
+    "save_plots": true,
+    "plot_format": "png",
+    "dpi": 160
+  }
+}

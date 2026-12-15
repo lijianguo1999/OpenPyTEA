@@ -1,0 +1,885 @@
+{
+  "base_config": "examples/paper_cases/d01_co_plasma_electrolysis/project.json",
+  "base_sha256": "770328e264931d986823f4553b42ed8d9dbe3ada8b96c0d0e082cd2c191a3467",
+  "source_sha256": "c5592b60f5356b1857383481230d16d4f3c7fcc5db3ca1ad97a5b0112bc562f8",
+  "cny_per_usd": 7.2,
+  "fx_status": "test assumption, not an observed historical annual exchange rate",
+  "price_year_label": 2024,
+  "base_capital_and_fixed_cost_year": 2020,
+  "interpretation": "Conditional substitution, not a harmonized 2024 investment estimate or historical profitability reconstruction",
+  "regions": [
+    {
+      "id": "baseline",
+      "province": "论文模型基准"
+    },
+    {
+      "id": "xinjiang_2024",
+      "province": "新疆"
+    },
+    {
+      "id": "jiangsu_2024",
+      "province": "江苏"
+    },
+    {
+      "id": "henan_2024",
+      "province": "河南"
+    },
+    {
+      "id": "tianjin_2024",
+      "province": "天津"
+    },
+    {
+      "id": "shandong_2024",
+      "province": "山东"
+    }
+  ],
+  "plants": [
+    {
+      "plant_name": "D01 Plasma with carbon bed__baseline",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "baseline",
+      "province": "论文模型基准",
+      "mode": "baseline",
+      "changes": []
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__baseline",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "baseline",
+      "province": "论文模型基准",
+      "mode": "baseline",
+      "changes": []
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__xinjiang_2024",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H3149",
+          "match_type": "explicit_price_proxy"
+        },
+        {
+          "field": "plant.variable_opex_inputs.solid_carbon_feed.price",
+          "item": "solid_carbon_feed",
+          "source_key": "activated_carbon",
+          "before_usd": 0.45,
+          "after_usd": 0.7400833333333333,
+          "source_cny": 5.3286,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H3261",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__xinjiang_2024",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H3149",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__xinjiang_2024__electricity_only",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__xinjiang_2024__electricity_only",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.049827986079487914,
+          "source_cny": 0.358761499772313,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3381",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__jiangsu_2024",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H3405",
+          "match_type": "explicit_price_proxy"
+        },
+        {
+          "field": "plant.variable_opex_inputs.solid_carbon_feed.price",
+          "item": "solid_carbon_feed",
+          "source_key": "activated_carbon",
+          "before_usd": 0.45,
+          "after_usd": 0.9027777777777778,
+          "source_cny": 6.5,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H3517",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__jiangsu_2024",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H3405",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__jiangsu_2024__electricity_only",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__jiangsu_2024__electricity_only",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.08967482480773126,
+          "source_cny": 0.645658738615665,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H3637",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__henan_2024",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H4117",
+          "match_type": "explicit_price_proxy"
+        },
+        {
+          "field": "plant.variable_opex_inputs.solid_carbon_feed.price",
+          "item": "solid_carbon_feed",
+          "source_key": "activated_carbon",
+          "before_usd": 0.45,
+          "after_usd": 0.7390694444444444,
+          "source_cny": 5.3213,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H4229",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__henan_2024",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H4117",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__henan_2024__electricity_only",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__henan_2024__electricity_only",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09052263710425208,
+          "source_cny": 0.651762987150615,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H7441",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__tianjin_2024",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H1433",
+          "match_type": "explicit_price_proxy"
+        },
+        {
+          "field": "plant.variable_opex_inputs.solid_carbon_feed.price",
+          "item": "solid_carbon_feed",
+          "source_key": "activated_carbon",
+          "before_usd": 0.45,
+          "after_usd": 0.7400833333333333,
+          "source_cny": 5.3286,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H1545",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__tianjin_2024",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H1433",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__tianjin_2024__electricity_only",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__tianjin_2024__electricity_only",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09076513977433723,
+          "source_cny": 0.653509006375228,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H1665",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__shandong_2024",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H2185",
+          "match_type": "explicit_price_proxy"
+        },
+        {
+          "field": "plant.variable_opex_inputs.solid_carbon_feed.price",
+          "item": "solid_carbon_feed",
+          "source_key": "activated_carbon",
+          "before_usd": 0.45,
+          "after_usd": 0.625,
+          "source_cny": 4.5,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H2297",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__shandong_2024",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "mode": "full",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.CO₂_feed.price",
+          "item": "CO₂_feed",
+          "source_key": "CO2",
+          "before_usd": 0.04,
+          "after_usd": 0.03888888888888889,
+          "source_cny": 0.28,
+          "source_unit": "CNY/kg",
+          "source_cell": "价格汇总!H2185",
+          "match_type": "explicit_price_proxy"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Plasma with carbon bed__shandong_2024__electricity_only",
+      "technology": "D01 Plasma with carbon bed",
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        }
+      ]
+    },
+    {
+      "plant_name": "D01 Low-temperature electrolysis__shandong_2024__electricity_only",
+      "technology": "D01 Low-temperature electrolysis",
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "mode": "electricity_only",
+      "changes": [
+        {
+          "field": "plant.variable_opex_inputs.conversion_electricity.price",
+          "item": "conversion_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        },
+        {
+          "field": "plant.variable_opex_inputs.separation_electricity.price",
+          "item": "separation_electricity",
+          "source_key": "electricity",
+          "before_usd": 0.03,
+          "after_usd": 0.09148650323821082,
+          "source_cny": 0.658702823315118,
+          "source_unit": "CNY/kWh",
+          "source_cell": "价格汇总!H2417",
+          "match_type": "tariff"
+        }
+      ]
+    }
+  ],
+  "matching_decisions": [
+    {
+      "item": "conversion_electricity and separation_electricity",
+      "action": "replace both with the same local tariff",
+      "assumption": "constant-load two-part 110 kV tariff, energy charge only, no additional demand/capacity fees or grid connection investment"
+    },
+    {
+      "item": "CO₂_feed",
+      "action": "replace with CO2/liquid carbon dioxide price",
+      "assumption": "liquid CO2 commodity price proxies pure feed gas price per kg; no extra transport, storage, vaporisation, purification losses/costs; equivalence unverified"
+    },
+    {
+      "item": "solid_carbon_feed",
+      "action": "replace with activated carbon price in plasma plant",
+      "evidence": "Main paper line 201 identifies Charcoal, Activated, Norit, 450 USD/t",
+      "assumption": "generic activated carbon price proxies Norit activated charcoal at unchanged consumption/reactivity; grade and carbon purity equivalence unverified"
+    },
+    {
+      "item": "deionised_water",
+      "action": "retain 14 USD/m3",
+      "reason": "no deionised-water anchor; generic water cannot substitute"
+    },
+    {
+      "item": "plant_products.CO.price",
+      "action": "retain original zero placeholder; no profitability interpretation",
+      "reason": "main product price does not enter LCOP; source CO quote has unverified grade/package/scale and is not a production cost"
+    },
+    {
+      "item": "KOH",
+      "action": "do not add net consumption",
+      "evidence": "Main paper line 136 assumes recirculation and no net consumption"
+    },
+    {
+      "item": "equipment, stack refurbishment, wages, land, all fixed OPEX",
+      "action": "retain original common basis",
+      "reason": "no compatible equipment BOM or regional quote; do not double count catalysts already covered by refurbishment"
+    }
+  ],
+  "notes": [
+    "Chemical 2024 prices are 2026 quotes used as normalized anchors, not historical 2024 transactions.",
+    "CO2 prices are the same national fallback in all selected provinces; activated-carbon data contain both province and national fallback anchors.",
+    "All scenario prices remain constant over modeled lifetime; no future price forecast is made.",
+    "Country/region stay United States/Gulf Coast to freeze capital location basis, not to describe scenario geography.",
+    "Original uncertainty fields are retained but not recalibrated; Monte Carlo and sensitivity are off.",
+    "Core source and base input remain unchanged; comparison retains the existing LCOP timing convention, not paper UCOP annualization."
+  ]
+}

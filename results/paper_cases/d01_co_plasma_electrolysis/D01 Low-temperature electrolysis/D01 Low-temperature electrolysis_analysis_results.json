@@ -1,0 +1,255 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-14T14:00:20.815839+00:00"
+    },
+    "results": {
+        "direct_costs": {
+            "components": [
+                {
+                    "CO\u2082 conversion system (electrolyser)": 64833206.76,
+                    "CO\u2082/CO separation system": 23770682.64
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 conversion system (electrolyser)",
+                    "CO\u2082/CO separation system"
+                ]
+            ],
+            "values": [
+                [
+                    64833206.76,
+                    23770682.64
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis"
+            ],
+            "ylabel": "Direct costs",
+            "currency": "USD",
+            "pct": false
+        },
+        "fixed_capital": {
+            "components": [
+                {
+                    "ISBL": 88603889.4,
+                    "OSBL": 0,
+                    "Design \\& engineering": 11518505,
+                    "Contingency": 5181514
+                }
+            ],
+            "labels": [
+                [
+                    "Contingency",
+                    "Design \\& engineering",
+                    "ISBL",
+                    "OSBL"
+                ]
+            ],
+            "values": [
+                [
+                    5181514,
+                    11518505,
+                    88603889.4,
+                    0
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis"
+            ],
+            "ylabel": "Fixed CAPEX",
+            "currency": "USD",
+            "pct": false
+        },
+        "fixed_opex": {
+            "components": [
+                {
+                    "Operating labor": 812000.0,
+                    "Supervision": 0,
+                    "Direct salary overhead": 0,
+                    "Laboratory charges": 81200,
+                    "Maintenance": 4032401,
+                    "Taxes \\& insurance": 1474255,
+                    "Rent of land": 0,
+                    "Environmental charges": 0,
+                    "Operating supplies": 0,
+                    "General plant overhead": 1949531,
+                    "Interest on working capital": 0,
+                    "Patents \\& royalties": 0,
+                    "Distribution \\& selling": 0,
+                    "R\\&D": 0
+                }
+            ],
+            "labels": [
+                [
+                    "Direct salary overhead",
+                    "Distribution \\& selling",
+                    "Environmental charges",
+                    "General plant overhead",
+                    "Interest on working capital",
+                    "Laboratory charges",
+                    "Maintenance",
+                    "Operating labor",
+                    "Operating supplies",
+                    "Patents \\& royalties",
+                    "R\\&D",
+                    "Rent of land",
+                    "Supervision",
+                    "Taxes \\& insurance"
+                ]
+            ],
+            "values": [
+                [
+                    0,
+                    0,
+                    0,
+                    1949531,
+                    0,
+                    81200,
+                    4032401,
+                    812000.0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1474255
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis"
+            ],
+            "ylabel": "Annual fixed OPEX",
+            "currency": "USD",
+            "pct": false
+        },
+        "variable_opex": {
+            "components": [
+                {
+                    "CO\u2082 feed": 2223491.9999999995,
+                    "Deionised water": 222213.6,
+                    "Conversion electricity": 8701298.999999998,
+                    "Separation electricity": 850820.0
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 feed",
+                    "Conversion electricity",
+                    "Deionised water",
+                    "Separation electricity"
+                ]
+            ],
+            "values": [
+                [
+                    2223491.9999999995,
+                    8701298.999999998,
+                    222213.6,
+                    850820.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "CO\u2082 feed": "CO\u2082 feed",
+                "Deionised water": "Deionised water",
+                "Conversion electricity": "Conversion electricity",
+                "Separation electricity": "Separation electricity"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.33072079058145826,
+                    "OPEX": 0.5984474,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.33072079058145826,
+                    0.5984474,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        },
+        "cash_flow": {
+            "curves": [
+                {
+                    "plant": "D01 Low-temperature electrolysis",
+                    "years": [
+                        0.0,
+                        1.0,
+                        2.0,
+                        3.0,
+                        4.0,
+                        5.0,
+                        6.0,
+                        7.0,
+                        8.0,
+                        9.0,
+                        10.0,
+                        11.0,
+                        12.0,
+                        13.0,
+                        14.0,
+                        15.0,
+                        16.0,
+                        17.0,
+                        18.0,
+                        19.0,
+                        20.0
+                    ],
+                    "cumulative": [
+                        0.0,
+                        -125651120.0,
+                        -145998331.6,
+                        -166345543.2,
+                        -186692754.79999998,
+                        -207039966.39999998,
+                        -227387177.99999997,
+                        -247734389.59999996,
+                        -268081601.19999996,
+                        -288428812.79999995,
+                        -308776024.4,
+                        -329123236.0,
+                        -349470447.6,
+                        -369817659.20000005,
+                        -390164870.8000001,
+                        -410512082.4000001,
+                        -430859294.0000001,
+                        -451206505.60000014,
+                        -471553717.20000017,
+                        -491900928.8000002,
+                        -512248140.4000002
+                    ],
+                    "max_investment": 512248140.4000002,
+                    "max_investment_year": 20.0,
+                    "breakeven_year": null,
+                    "project_life": 20.0
+                }
+            ],
+            "xlabel": "Time / [years]",
+            "ylabel": "Cumulative cash flow",
+            "currency": "USD"
+        }
+    }
+}

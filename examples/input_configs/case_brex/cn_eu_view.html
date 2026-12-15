@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BREX 中欧地区处理成本</title>
+<style>
+body{margin:2rem auto;max-width:78rem;padding:0 1rem;font:16px system-ui,sans-serif;color:#153248;background:#f4f7fa}
+select,input{padding:.45rem;font:inherit} label{display:inline-block;margin:.35rem .7rem .35rem 0}
+table{border-collapse:collapse;width:100%;background:white;font-size:.91rem} th,td{text-align:left;padding:.55rem;border-bottom:1px solid #d9e2ea}
+th{background:#1d4561;color:white;position:sticky;top:0}.num{text-align:right;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;background:white} svg text{font:13px system-ui,sans-serif;fill:#153248}
+a{color:#126a83}
+</style>
+<h1>BREX 中欧地区处理成本</h1>
+<p>2021–2024 年 · NMC811 · 年处理 1 万吨。预处理和火法按吨电池包计，湿法按吨黑粉计。横轴和表格单位均为美元/吨进料。</p>
+<p><a href="summary.md">年度汇总</a>　<a href="all_results.csv">全部档位 CSV</a>　<a href="selected_results.csv">指定档位 CSV</a>　<a href="README.md">选档、缺价与换算说明</a></p>
+<div>
+<label>情景库 <select id="lib"><option value="">中欧</option><option>CN</option><option>EU</option></select></label>
+<label>年份 <select id="year"><option value="">全部</option><option selected>2024</option><option>2023</option><option>2022</option><option>2021</option></select></label>
+<label>路线 <select id="route"><option value="pre">预处理</option><option value="hydro" selected>湿法</option><option value="pyro">火法</option></select></label>
+<label>情景 <select id="mode"><option value="expanded" selected>扩展</option><option value="main">主情景</option></select></label>
+<label>地区 <input id="query" placeholder="名称或代码"></label>
+<label><input type="checkbox" id="selected" checked> 仅指定档位</label>
+</div>
+<p id="count" aria-live="polite"></p><svg id="chart" role="img" aria-label="各地区价格情景成本范围图"></svg>
+<p>图中显示当前筛选下成本最低的至多 20 条有电价记录。表格列出当前筛选的全部记录。缺电价时，使用共同参考电价的估算仅供查看。</p>
+<table><thead><tr><th>库</th><th>年份</th><th>地区</th><th>适用范围或代码</th><th>电价档位</th><th class="num">成本</th><th class="num">较基准变化</th><th>缺价及参考估算</th></tr></thead><tbody id="body"></tbody></table>
+<script>
+const rows=__RESULTS__, get=id=>document.getElementById(id), n=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),
+names={power:'电',acid:'硫酸',caustic:'烧碱',lime:'熟石灰',gas:'天然气'}, base={pre:554.2,hydro:1151.1,pyro:1945.4};
+function refresh(){
+ const lib=get('lib').value,year=get('year').value,route=get('route').value;
+ get('mode').disabled=route==='pre';
+ const mode=route==='pre'?'main':get('mode').value, query=get('query').value.trim().toLowerCase();
+ const result=rows.filter(r=>(!lib||r[0]===lib)&&(!year||r[1]===+year)&&r[5]===route&&r[6]===mode&&
+   (!get('selected').checked||r[11])&&([r[2],r[3]].join(' ').toLowerCase().includes(query)));
+ result.sort((a,b)=>(a[7]??Infinity)-(b[7]??Infinity)||b[1]-a[1]);
+ get('count').textContent=result.length+' 条记录，'+result.filter(r=>r[7]!==null).length+' 条有电价。论文中国基准 '+n(base[route])+' 美元/吨。';
+ const body=get('body'); body.replaceChildren();
+ for(const r of result){
+   const tr=body.insertRow(), missing=r[10].map(k=>names[k]).join('、');
+   const vals=[...r.slice(0,5),r[7]===null?'—':n(r[7]),r[7]===null?'—':n(r[9]),r[7]===null?'沿用参考价 '+n(r[8])+'（缺 '+missing+'）':missing?'缺 '+missing+'，沿用参考价':'—'];
+   vals.forEach((x,i)=>{const td=tr.insertCell();td.textContent=x;if(i===5||i===6)td.className='num'});
+ }
+ const svg=get('chart'), points=result.filter(r=>r[7]!==null).slice(0,20);
+ svg.replaceChildren();
+ svg.style.display=points.length?'block':'none';
+ if(!points.length)return;
+ const h=points.length*24+36,b=base[route], v=points.map(r=>r[7]), lo=Math.min(b,...v), hi=Math.max(b,...v);
+ const pad=Math.max((hi-lo)*.06,1), x=c=>208+(c-lo+pad)/(hi-lo+2*pad)*630;
+ svg.setAttribute('viewBox','0 0 970 '+h);
+ function add(tag,attrs,label){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); if(label)el.textContent=label;svg.append(el)}
+ add('line',{x1:x(b),x2:x(b),y1:5,y2:h-24,stroke:'#7b8e9f','stroke-dasharray':'4 4'});
+ add('text',{x:x(b),y:h-6,'text-anchor':'middle'},'中国基准 '+n(b));
+ points.forEach((r,i)=>{const y=17+24*i,color=r[0]==='CN'?'#176c82':'#7650a3';
+ add('text',{x:8,y:y+4},r[1]+' '+r[2]);add('line',{x1:x(b),x2:x(r[7]),y1:y,y2:y,stroke:color,'stroke-width':2});
+ add('circle',{cx:x(r[7]),cy:y,r:4,fill:color});add('text',{x:958,y:y+4,'text-anchor':'end'},n(r[7]));});
+}
+document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',refresh));refresh();
+</script></html>

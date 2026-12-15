@@ -1,17 +1,17 @@
 /* ===== CSS Custom Properties (Theme) ===== */
 :root {
-  --bg: #f5f7fa;
-  --text: #1a1a2e;
-  --text-secondary: #495057;
-  --text-muted: #868e96;
-  --header-bg: #1a1a2e;
+  --bg: #f4f7f5;
+  --text: #182a26;
+  --text-secondary: #50645e;
+  --text-muted: #7d9089;
+  --header-bg: #173b34;
   --card-bg: #fff;
   --card-shadow: 0 1px 4px rgba(0,0,0,.08);
-  --border: #e9ecef;
-  --input-border: #dee2e6;
+  --border: #dce7e1;
+  --input-border: #cbd9d1;
   --input-bg: #fff;
-  --th-bg: #f8f9fa;
-  --hover-bg: #f0f4ff;
+  --th-bg: #edf3ef;
+  --hover-bg: #e7f2ed;
   --error-bg: #fee2e2;
   --error-text: #991b1b;
   --success-bg: #dcfce7;
@@ -21,11 +21,11 @@
   --dropdown-bg: #fff;
   --dropdown-shadow: 0 10px 40px rgba(0,0,0,.2);
   --overlay-bg: rgba(0,0,0,.4);
-  --accent: #4361ee;
-  --accent-hover: #3a56d4;
-  --chart-grid: #dde3ee;
-  --chart-panel-bg: linear-gradient(160deg, #f8faff 0%, #eef2fb 100%);
-  --chart-panel-border: #e3e8f3;
+  --accent: #16836d;
+  --accent-hover: #116a58;
+  --chart-grid: #d5e2da;
+  --chart-panel-bg: linear-gradient(160deg, #f4f8f4 0%, #e8f1eb 100%);
+  --chart-panel-border: #d6e3da;
 }
 
 [data-theme="dark"] {
@@ -33,7 +33,7 @@
   --text: #e1e4e8;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
-  --header-bg: #161822;
+  --header-bg: #102c27;
   --card-bg: #1c1e2a;
   --card-shadow: 0 1px 4px rgba(0,0,0,.3);
   --border: #2d3042;
@@ -50,11 +50,11 @@
   --dropdown-bg: #1c1e2a;
   --dropdown-shadow: 0 10px 40px rgba(0,0,0,.5);
   --overlay-bg: rgba(0,0,0,.6);
-  --accent: #5b7cfa;
-  --accent-hover: #4a6aef;
-  --chart-grid: #39406a;
-  --chart-panel-bg: linear-gradient(160deg, #232a47 0%, #1a1f36 100%);
-  --chart-panel-border: #2c3354;
+  --accent: #53c5a5;
+  --accent-hover: #3eaa8d;
+  --chart-grid: #315149;
+  --chart-panel-bg: linear-gradient(160deg, #203b34 0%, #192f2a 100%);
+  --chart-panel-border: #315149;
 }
 
 /* Panel behind every chart (DownloadableChart) */
@@ -178,7 +178,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: linear-gradient(135deg, #0f1117 0%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #102c27 0%, #24564a 100%);
   color: #fff;
   font-family: system-ui, -apple-system, sans-serif;
 }
@@ -186,8 +186,8 @@
 .welcome-card {
   max-width: 1040px;
   width: 100%;
-  background: #1c1e2a;
-  border: 1px solid #2d3042;
+  background: #193a33;
+  border: 1px solid #31584e;
   border-radius: 16px;
   box-shadow: 0 30px 80px rgba(0,0,0,.5);
   padding: 40px 48px;
@@ -195,13 +195,10 @@
   color: #fff;
 }
 
-/* Logo on the left, feature list on the right; stacked when narrow */
 .welcome-columns {
-  display: grid;
-  grid-template-columns: minmax(220px, 360px) 1fr;
-  gap: 40px;
-  align-items: center;
-  margin: 0 0 24px;
+  max-width: 760px;
+  margin: 0 auto 24px;
+  text-align: left;
 }
 
 .welcome-logo {
@@ -217,13 +214,11 @@
   .welcome-card { padding-top: 28px; padding-bottom: 28px; }
   .welcome-subtitle { margin-bottom: 16px; }
   .welcome-columns { margin-bottom: 16px; }
-  .welcome-logo { max-width: 300px; }
 }
 
 @media (max-width: 760px) {
   .welcome-card { padding: 32px 24px; }
-  .welcome-columns { grid-template-columns: 1fr; gap: 16px; }
-  .welcome-logo { max-width: 200px; }
+  .welcome-columns { max-width: 100%; }
 }
 
 /* ===== Animated logo (welcome screen) ===== */
@@ -311,7 +306,7 @@
   position: absolute;
   left: 4px;
   top: 9px;
-  color: #5b7cfa;
+  color: #e5bd70;
   font-weight: 700;
   font-size: 16px;
 }
@@ -962,47 +957,18 @@ td input[type="number"] {
 /* Logo menu (browser-dev mode; the desktop app uses its native menu) */
 .brand-menu { position: relative; }
 .brand-button {
-  background: none;
-  border: none;
-  padding: 0;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: #e2eee8;
+  padding: 7px 11px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
   cursor: pointer;
   display: flex;
   align-items: center;
 }
 .brand-menu .dropdown-menu { left: 0; right: auto; min-width: 220px; }
-
-/* Bottom ribbon: paper citation + GUI credit (always visible) */
-.app-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 40;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px 16px;
-  padding: 6px 24px;
-  background: var(--card-bg);
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 12px;
-}
-.app-footer a {
-  color: var(--accent);
-  text-decoration: none;
-}
-.app-footer a:hover { text-decoration: underline; }
-/* keep the welcome card's button clear of the fixed ribbon */
-.welcome { padding-bottom: 64px; }
-.welcome .app-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  background: rgba(15, 17, 23, .85);
-  border-top-color: rgba(255,255,255,.12);
-  color: rgba(255,255,255,.65);
-}
-.welcome .app-footer a { color: #8fb0ff; }
 
 /* Monte Carlo: plot options (fitted normal, percentile levels) */
 .mc-plot-options {

@@ -1,0 +1,39 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:55.528433+00:00",
+        "n_equipment": 2
+    },
+    "equipment": [
+        {
+            "name": "CO\u2082 conversion system (plasma and carbon bed)",
+            "category": "Reactors",
+            "type": "Plasma conversion system",
+            "material": "Carbon steel",
+            "process_type": "Fluids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2020,
+            "purchased_cost": 22261965.0,
+            "direct_cost": 38067960.15
+        },
+        {
+            "name": "CO\u2082/CO separation system",
+            "category": "Absorption, adsorption, & membrane separation",
+            "type": "Pressure-swing adsorption system",
+            "material": "Carbon steel",
+            "process_type": "Fluids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2020,
+            "purchased_cost": 11773647.0,
+            "direct_cost": 20132936.37
+        }
+    ],
+    "totals": {
+        "total_purchased_cost": 34035612.0,
+        "total_direct_cost": 58200896.519999996
+    }
+}

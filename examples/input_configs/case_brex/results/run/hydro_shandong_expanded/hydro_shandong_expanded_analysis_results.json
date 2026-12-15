@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.560376+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Power": 228716.25809552707,
+                    "Acid": 1908375.0,
+                    "Caustic": 958333.3333333333,
+                    "Lime": 101666.66666666666
+                }
+            ],
+            "labels": [
+                [
+                    "Acid",
+                    "Caustic",
+                    "Lime",
+                    "Power"
+                ]
+            ],
+            "values": [
+                [
+                    1908375.0,
+                    958333.3333333333,
+                    101666.66666666666,
+                    228716.25809552707
+                ]
+            ],
+            "xlabels": [
+                "hydro_shandong_expanded"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Power": "Power",
+                "Acid": "Acid",
+                "Caustic": "Caustic",
+                "Lime": "Lime"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 276.26400000000024,
+                    "OPEX": 847.8992924762192,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    276.26400000000024,
+                    847.8992924762192,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "hydro_shandong_expanded"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

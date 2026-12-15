@@ -1,0 +1,121 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.386272+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "pre_base_base",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "operator_hourly_rate": {},
+        "operators_per_shift": null,
+        "operators_hired": 0,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "battery_processed_t": {
+                "production": 33.333333333333336,
+                "price": 0
+            }
+        },
+        "variable_opex_inputs": {
+            "power": {
+                "consumption": 16666.666666666668,
+                "price": 0.08333333333333333
+            }
+        },
+        "working_capital": 0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null,
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 1,
+        "items": [
+            {
+                "name": "Aggregate FCI proxy",
+                "category": "Other",
+                "type": "Installed plant",
+                "num_units": 1,
+                "purchased_cost": 16004999.722913222,
+                "direct_cost": 16004999.722913222
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 16004999.722913222,
+        "osbl": 0.0,
+        "design_and_engineering": 0.0,
+        "contingency": 0.0,
+        "fixed_capital": 16004999.722913222,
+        "working_capital": 0.0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+    },
+    "variable_opex": {
+        "breakdown": {
+            "power": 416666.6666666666
+        },
+        "total": 416666.6666666666
+    },
+    "fixed_opex": {
+        "operating_labor": 0.0,
+        "supervision": 0.0,
+        "direct_salary_overhead": 0.0,
+        "laboratory_charges": 0.0,
+        "maintenance": 0.0,
+        "taxes_insurance": 0.0,
+        "rent_of_land": 0.0,
+        "environmental_charges": 0.0,
+        "operating_supplies": 0.0,
+        "general_plant_overhead": 2520593.333333334,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 0.0,
+        "distribution_selling": 0.0,
+        "rnd": 0.0,
+        "total": 2520593.333333334
+    },
+    "revenue": {
+        "main_product": "battery_processed_t",
+        "breakdown": {
+            "battery_processed_t": 0.0
+        },
+        "total": 0.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -16004999.722913222,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005,
+                -2937260.0000000005
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 554.2000000000003,
+        "npv": -30957446.272559416,
+        "roi": -16.683763885441223,
+        "payback_time": NaN,
+        "simple_payback_time": NaN,
+        "irr": NaN
+    }
+}

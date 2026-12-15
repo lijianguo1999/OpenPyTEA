@@ -1,0 +1,63 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T06:42:46.386823+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Power": 416666.6666666666
+                }
+            ],
+            "labels": [
+                [
+                    "Power"
+                ]
+            ],
+            "values": [
+                [
+                    416666.6666666666
+                ]
+            ],
+            "xlabels": [
+                "pre_base_base"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Power": "Power"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 260.4740000000002,
+                    "OPEX": 293.72600000000006,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    260.4740000000002,
+                    293.72600000000006,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "pre_base_base"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

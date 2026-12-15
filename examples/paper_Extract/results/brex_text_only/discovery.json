@@ -1,0 +1,185 @@
+{
+  "paper_title": "",
+  "comparison_groups": [
+    {
+      "group_id": "G1",
+      "group_name": "Complete-route investment and profitability distributions across compatible technology combinations",
+      "held_conditions": [
+        "All complete routes use battery-pack feedstock; hydrometallurgy includes pretreatment, and pyrometallurgy includes direct pack processing or pretreatment followed by black-mass processing.",
+        "Compare configurations within a fixed region, battery chemistry and processing capacity; the plotted distributions also span these scenario conditions and should not be interpreted as a single controlled comparison.",
+        "System boundaries include feedstock processing, product recovery and associated waste-gas and waste-water treatment. Coupled-route black mass is an intermediate without separate sales revenue.",
+        "Annual operating time is 7,200 hours; interest rate and project lifetime are 10% and 10 years."
+      ],
+      "route_families": [
+        "Pretreatment followed by hydrometallurgy",
+        "Direct pyrometallurgy of battery packs",
+        "Pretreatment followed by pyrometallurgy of black mass"
+      ],
+      "explicit_route_configurations": [],
+      "reported_counts": [
+        "24 pretreatment–hydrometallurgy combinations",
+        "8 direct pyrometallurgy combinations",
+        "56 pretreatment–pyrometallurgy combinations",
+        "420 scenarios, reported as three regions × seven battery chemistries × twenty processing capacities; this is a scenario count, not a route-configuration count"
+      ],
+      "evidence_paragraph_ids": [
+        "P0069",
+        "P0083",
+        "P0084",
+        "P0091",
+        "P0095",
+        "P0096",
+        "P0097",
+        "P0101",
+        "P0107",
+        "P0108"
+      ],
+      "image_evidence_needed": [
+        "Fig. 5a, associated with skipped images IMG027–IMG032 in P0073–P0078, is needed to inspect the investment–profit points, plotted labels and any configuration identifiers.",
+        "Fig. 2 and the technology codes in Figs. 3 and 4 are needed to inspect route connectivity and decode any plotted technology labels."
+      ],
+      "missing_route_identity_details": [
+        "The excerpts do not enumerate the technology sequence of each of the 24, 8 or 56 combinations.",
+        "The selected pretreatment combination and its component technologies are not specified.",
+        "The three listed route families are structural categories, not individually named complete configurations.",
+        "Figures may help identify plotted configurations, but the excerpts do not establish that figures alone enumerate every compatible combination."
+      ]
+    },
+    {
+      "group_id": "G2",
+      "group_name": "Highest-profit hydrometallurgical versus pyrometallurgical complete routes under matched conditions",
+      "held_conditions": [
+        "Region, battery chemistry and plant capacity are fixed for each hydrometallurgy–pyrometallurgy comparison.",
+        "Each family is represented by its highest-net-profit candidate under those same conditions; the winning configuration can change with the scenario.",
+        "All routes use battery-pack feedstock, with pretreatment included where required.",
+        "Capacity is assessed from 1 to 20 kt/yr in 1 kt/yr increments; the explicit comparison at 10 kt/yr covers every assessed chemistry in all three regions.",
+        "The first non-negative capacity is the lowest assessed capacity at which the highest annual net profit among candidate configurations is non-negative."
+      ],
+      "route_families": [
+        "Hydrometallurgy including pretreatment",
+        "Pyrometallurgy including direct and pretreatment-based configurations"
+      ],
+      "explicit_route_configurations": [],
+      "reported_counts": [
+        "Hydrometallurgical candidate set: 24 pretreatment–hydrometallurgy combinations",
+        "Pyrometallurgical candidate sets: 8 direct combinations and 56 pretreatment–pyrometallurgy combinations",
+        "420 matched regional, chemistry and capacity scenarios; these are not individually named routes"
+      ],
+      "evidence_paragraph_ids": [
+        "P0070",
+        "P0083",
+        "P0084",
+        "P0097",
+        "P0105",
+        "P0108"
+      ],
+      "image_evidence_needed": [
+        "Fig. 5b, associated with skipped images IMG033–IMG035 in P0080–P0082, is needed for the full highest-profit values and highlighted first-non-negative cells.",
+        "Any technology identifiers for the winning configurations would need inspection of the figures and their technology-code keys; the caption does not establish that winning sequences are shown."
+      ],
+      "missing_route_identity_details": [
+        "No complete technology sequence is given for any scenario's highest-profit configuration.",
+        "The text reports that hydrometallurgy has higher maximum net profit at 10 kt/yr for every chemistry and region, but this does not identify a single universally winning configuration.",
+        "Direct and pretreatment-based pyrometallurgy are pooled into the pyrometallurgical family for the reported best-route comparison."
+      ]
+    },
+    {
+      "group_id": "G3",
+      "group_name": "Complete-route profit effects of technology substitution and option-constrained best configurations",
+      "held_conditions": [
+        "Pretreatment technology effects are calculated by replacing one process step within a reference combination, with comparisons made for the same region, chemistry and capacity.",
+        "For metallurgical options, an option is fixed and the highest profit among its compatible combinations is compared with the highest profit in the corresponding route candidate set; other technology choices are not necessarily held constant in this general comparison.",
+        "The explicitly described separation substitution holds all other technology choices unchanged: hydrometallurgy of NMC811 battery packs in China at 10 kt/yr, comparing chemical precipitation with ion exchange.",
+        "For that specific pair, the model's separation recoveries, product forms and prices determine the revenue effect.",
+        "Technology-option profit differences are normalised to feedstock throughput; distributions are summarised across chemistries and capacities using the median and P10–P90."
+      ],
+      "route_families": [
+        "Complete hydrometallurgical routes including pretreatment",
+        "Complete pyrometallurgical routes, where applicable to the option-constrained candidate-set analysis"
+      ],
+      "explicit_route_configurations": [],
+      "reported_counts": [
+        "Underlying route candidate sets reported in P0108: 24 pretreatment–hydrometallurgy, 8 direct pyrometallurgy and 56 pretreatment–pyrometallurgy combinations",
+        "The concrete separation example compares two complete-route variants, but no total number of substitution comparisons is reported"
+      ],
+      "evidence_paragraph_ids": [
+        "P0008",
+        "P0071",
+        "P0083",
+        "P0084",
+        "P0092",
+        "P0108",
+        "P0109"
+      ],
+      "image_evidence_needed": [
+        "Fig. 5c is needed for the complete set of technology-option profit-difference distributions and reference labels; the supplied excerpts do not identify a separate skipped-image ID for panel c.",
+        "Technology-code keys in Figs. 3 and 4 are needed to decode plotted options and any reference identifiers."
+      ],
+      "missing_route_identity_details": [
+        "The specific complete-route pair is identified only by its separation choice: ion exchange versus chemical precipitation. The shared upstream and other downstream technologies are unspecified, so neither member is a fully enumerated complete configuration.",
+        "For this pair, chemical precipitation saves approximately 34 $/t battery in processing costs but lowers revenue by approximately 1,641 $/t battery and net profit by approximately 1,607 $/t battery.",
+        "The full reference pretreatment combination, option-constrained winning combinations and technology sequences of the corresponding best references are not provided."
+      ]
+    }
+  ],
+  "excluded_module_comparisons": [
+    {
+      "comparison": "Hydrometallurgical module costs and EverBatt benchmark using sulfuric acid leaching, solvent extraction and waste-water treatment",
+      "evidence_paragraph_ids": [
+        "P0051",
+        "P0106"
+      ],
+      "reason": "The reported comparison processes purchased NMC811 black mass and evaluates hydrometallurgical treatment rather than an end-to-end battery-pack route."
+    },
+    {
+      "comparison": "Hydrometallurgical technology cost scaling and standalone configuration profit ranges in Fig. 4c–d",
+      "evidence_paragraph_ids": [
+        "P0052",
+        "P0067",
+        "P0068",
+        "P0096"
+      ],
+      "reason": "These assessments use the standalone hydrometallurgical boundary and black-mass denominator; they are separate from the complete battery-pack route comparisons in Fig. 5."
+    },
+    {
+      "comparison": "Pyrometallurgical treatment costs, thermal-option cost rankings and EverBatt cost benchmark in Fig. 4e–g",
+      "evidence_paragraph_ids": [
+        "P0053",
+        "P0054",
+        "P0067",
+        "P0068",
+        "P0106"
+      ],
+      "reason": "These are treatment or technology-option cost comparisons. Including pretreatment for roasting and carbothermal shock does not itself establish a comparison of fully specified end-to-end configurations. The partially described EverBatt-matched smelting sequence is not promoted to an independently enumerated complete-route group."
+    },
+    {
+      "comparison": "Fig. 4h profit ranges for complete pyrometallurgical configurations",
+      "evidence_paragraph_ids": [
+        "P0054",
+        "P0068"
+      ],
+      "reason": "These are explicitly complete-configuration results, so they are not excluded as standalone modules; they are covered by the pyrometallurgical candidate-family comparison in G1 rather than treated as additional named route members."
+    },
+    {
+      "comparison": "Standalone pretreatment, sorting, discharge, disassembly, leaching, separation and thermal-treatment cost comparisons",
+      "evidence_paragraph_ids": [
+        "P0008",
+        "P0051",
+        "P0052",
+        "P0053",
+        "P0054",
+        "P0096",
+        "P0107"
+      ],
+      "reason": "Standalone module costs do not establish end-to-end route comparison groups. Their complete-route profit effects are retained only where supported by G3."
+    }
+  ],
+  "notes": [
+    "The paper title is not supplied in the excerpts; paper_title is left empty. Titles in the reference list are not the title of the assessed paper.",
+    "No fully enumerated, individually named complete configuration is supplied for the retained comparison groups; explicit_route_configurations is therefore empty throughout.",
+    "Direct recycling appears in introductory literature context only and is not an assessed BREX route family in these excerpts.",
+    "Regional and capacity scenarios are retained as controlled conditions and reported counts, not expanded into separate route members. No year-specific price scenarios are enumerated.",
+    "The reported 24, 8 and 56 combinations should not be interpreted as a demonstrated exhaustive Cartesian product of every module option; P0108 describes staged pretreatment selection and compatible downstream combinations.",
+    "Fig. 4h is included in the exclusion accounting solely to explain consolidation into G1; it is not a standalone module comparison."
+  ]
+}

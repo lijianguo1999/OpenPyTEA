@@ -1,0 +1,31 @@
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+D01 Plasma with carbon bed__xinjiang_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Low-temperature electrolysis__xinjiang_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Plasma with carbon bed__jiangsu_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Low-temperature electrolysis__jiangsu_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Plasma with carbon bed__henan_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Low-temperature electrolysis__henan_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Plasma with carbon bed__tianjin_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Low-temperature electrolysis__tianjin_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Plasma with carbon bed__shandong_2024__electricity_only: ran levelized_cost, variable_opex
+D01 Low-temperature electrolysis__shandong_2024__electricity_only: ran levelized_cost, variable_opex
+Results written to: /home/lijianguo/SSE/OpenPyTEA/examples/paper_cases/d01_co_plasma_electrolysis/cn_regions/results/electricity_only (one folder per plant)

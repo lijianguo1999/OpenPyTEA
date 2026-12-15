@@ -1,0 +1,39 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:56.140291+00:00",
+        "n_equipment": 2
+    },
+    "equipment": [
+        {
+            "name": "CO\u2082 conversion system (electrolyser)",
+            "category": "Electrolyzers & fuel cells",
+            "type": "Low-temperature CO\u2082 electrolyser",
+            "material": "Carbon steel",
+            "process_type": "Fluids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2020,
+            "purchased_cost": 37914156.0,
+            "direct_cost": 64833206.76
+        },
+        {
+            "name": "CO\u2082/CO separation system",
+            "category": "Absorption, adsorption, & membrane separation",
+            "type": "Pressure-swing adsorption system",
+            "material": "Carbon steel",
+            "process_type": "Fluids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2020,
+            "purchased_cost": 13900984.0,
+            "direct_cost": 23770682.64
+        }
+    ],
+    "totals": {
+        "total_purchased_cost": 51815140.0,
+        "total_direct_cost": 88603889.4
+    }
+}

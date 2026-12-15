@@ -131,6 +131,18 @@ An optional desktop app provides the full TEA workflow — equipment costing, pl
 
 Then click **Examples** in the app to load a case study and explore. To run the GUI from source, see the [GUI page of the docs](https://openpytea.readthedocs.io/en/latest/gui.html#running-from-source); to build the installers yourself, see [GUI development](https://openpytea.readthedocs.io/en/latest/gui_development.html).
 
+### Importing a case from a research paper
+
+The Project page can extract candidate TEA inputs from a text-based PDF, show the result as editable JSON, and add its routes to the current project only after you confirm. The PDF text is sent to the configured LLM provider. Scanned PDFs need OCR first, and extracted values and source references should be checked against the paper. Incomplete routes are rejected until their required equipment and plant inputs are supplied.
+
+For local development, copy `.env.example` to `.env` in the repository root and fill in `AICODEMIRROR_API_KEY`:
+
+```bash
+cp .env.example .env
+```
+
+The default settings use `https://api.aicodemirror.net/v1` and `gpt-6-astra`; the key stays on the backend and is not sent to the browser. Install backend requirements, then restart the backend so it reads the new settings. Keep `.env` private and do not add it to project files or source control.
+
 ---
 
 ## 🤖 AI Assistants (MCP Server)

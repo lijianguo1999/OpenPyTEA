@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:57.186064+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "CO\u2082 feed": 2223491.9999999995,
+                    "Deionised water": 222216.0,
+                    "Conversion electricity": 26535047.30467135,
+                    "Separation electricity": 2594618.222837818
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 feed",
+                    "Conversion electricity",
+                    "Deionised water",
+                    "Separation electricity"
+                ]
+            ],
+            "values": [
+                [
+                    2223491.9999999995,
+                    26535047.30467135,
+                    222216.0,
+                    2594618.222837818
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis__shandong_2024__electricity_only"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "CO\u2082 feed": "CO\u2082 feed",
+                "Deionised water": "Deionised water",
+                "Conversion electricity": "Conversion electricity",
+                "Separation electricity": "Separation electricity"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.33072079058145826,
+                    "OPEX": 1.174257662573799,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.33072079058145826,
+                    1.174257662573799,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis__shandong_2024__electricity_only"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

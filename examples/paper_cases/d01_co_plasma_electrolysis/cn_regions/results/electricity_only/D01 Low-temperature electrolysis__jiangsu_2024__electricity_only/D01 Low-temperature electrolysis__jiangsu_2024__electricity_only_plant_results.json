@@ -1,0 +1,179 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:54.024493+00:00"
+    },
+    "plant_configuration": {
+        "plant_name": "D01 Low-temperature electrolysis__jiangsu_2024__electricity_only",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "exchange_rate": 1.0,
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+            "rate": 41.42857142857143,
+            "rate_uncertainty": {
+                "dist_id": 1,
+                "loc": 41.42857142857143
+            }
+        },
+        "operators_per_shift": null,
+        "operators_hired": 10,
+        "production_type": "continuous",
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operating_shifts_per_day": 3,
+        "plant_products": {
+            "CO": {
+                "production": 100000,
+                "price": 0
+            }
+        },
+        "variable_opex_inputs": {
+            "CO\u2082_feed": {
+                "consumption": 163492.0588235294,
+                "price": 0.04,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.02,
+                    "max": 0.06
+                }
+            },
+            "deionised_water": {
+                "consumption": 46.68403361344538,
+                "price": 14,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 7,
+                    "max": 21
+                }
+            },
+            "conversion_electricity": {
+                "consumption": 853068.5294117647,
+                "price": 0.08967482480773126,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.015,
+                    "max": 0.045
+                }
+            },
+            "separation_electricity": {
+                "consumption": 83413.72549019608,
+                "price": 0.08967482480773126,
+                "price_uncertainty": {
+                    "dist_id": 5,
+                    "min": 0.015,
+                    "max": 0.045
+                }
+            }
+        },
+        "working_capital": 0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null,
+        "fc": 1.0,
+        "fp": 1.0,
+        "depreciation": null
+    },
+    "equipment_summary": {
+        "count": 2,
+        "items": [
+            {
+                "name": "CO\u2082 conversion system (electrolyser)",
+                "category": "Electrolyzers & fuel cells",
+                "type": "Low-temperature CO\u2082 electrolyser",
+                "num_units": 1,
+                "purchased_cost": 37914156.0,
+                "direct_cost": 64833206.76
+            },
+            {
+                "name": "CO\u2082/CO separation system",
+                "category": "Absorption, adsorption, & membrane separation",
+                "type": "Pressure-swing adsorption system",
+                "num_units": 1,
+                "purchased_cost": 13900984.0,
+                "direct_cost": 23770682.64
+            }
+        ]
+    },
+    "capital_costs": {
+        "isbl": 88603889.4,
+        "osbl": 0.0,
+        "design_and_engineering": 11518505.0,
+        "contingency": 5181514.0,
+        "fixed_capital": 105303908.4,
+        "working_capital": 0.0,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+    },
+    "variable_opex": {
+        "breakdown": {
+            "CO\u2082_feed": 2223491.9999999995,
+            "deionised_water": 222216.0,
+            "conversion_electricity": 26009582.11415624,
+            "separation_electricity": 2543237.814763797
+        },
+        "total": 30998527.928920034
+    },
+    "fixed_opex": {
+        "operating_labor": 812000.0,
+        "supervision": 0.0,
+        "direct_salary_overhead": 0.0,
+        "laboratory_charges": 81200.0,
+        "maintenance": 4032401.0,
+        "taxes_insurance": 1474255.0,
+        "rent_of_land": 0.0,
+        "environmental_charges": 0.0,
+        "operating_supplies": 0.0,
+        "general_plant_overhead": 1949531.0,
+        "interest_working_capital": 0.0,
+        "patents_royalties": 0.0,
+        "distribution_selling": 0.0,
+        "rnd": 0.0,
+        "total": 8349387.0
+    },
+    "revenue": {
+        "main_product": "CO",
+        "breakdown": {
+            "CO": 0.0
+        },
+        "total": 0.0
+    },
+    "cash_flow": {
+        "cash_flow": [
+            [
+                -144651823.32892004,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003,
+                -39347914.92892003
+            ]
+        ]
+    },
+    "metrics": {
+        "levelized_cost": 1.4880124061379296,
+        "npv": -430721806.80518144,
+        "roi": -37.36605366959013,
+        "payback_time": NaN,
+        "simple_payback_time": NaN,
+        "irr": NaN
+    }
+}

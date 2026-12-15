@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "main_plants": 12,
+  "control_plants": 10,
+  "standalone_cli_runs": 6,
+  "max_independent_delta_error_usd_kg": 4.440892098500626e-16,
+  "checks": [
+    "Base SHA256 unchanged",
+    "Only documented names/prices changed",
+    "Currency conversion",
+    "Same tariff for conversion and separation",
+    "Constant CAPEX and fixed OPEX",
+    "LCOP components sum",
+    "Independent consumption x price delta",
+    "Annual OPEX delta",
+    "Electricity-only vs full feedstock reconciliation",
+    "Standalone vs combined results",
+    "All configured JSON and PNG outputs exist"
+  ],
+  "core_sha256": {
+    "src/openpytea/io.py": "fed69b0e9dbfb2176b242f6871744e2ea551b306d2d37b6adaa3465d0522b81f",
+    "src/openpytea/plant.py": "b3787c98ee841c6aa70caf760fbcda167da334b82362622444950102e89a21fa",
+    "src/openpytea/analysis.py": "fe1cc7b3604d8bc3a5657f5798a1dd7ed42f62e248b47f58153d01d3fa8be614"
+  }
+}

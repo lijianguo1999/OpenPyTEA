@@ -1,0 +1,7 @@
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+/home/lijianguo/SSE/OpenPyTEA/src/openpytea/io.py:967: UserWarning: Glyph 8322 (\N{SUBSCRIPT TWO}) missing from font(s) STIXGeneral.
+  fig.savefig(
+D01 Plasma with carbon bed__tianjin_2024: ran levelized_cost, variable_opex
+D01 Low-temperature electrolysis__tianjin_2024: ran levelized_cost, variable_opex
+Results written to: /tmp/d01_cn_isolated_lrunjiqz/tianjin_2024 (one folder per plant)

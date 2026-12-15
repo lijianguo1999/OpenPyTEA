@@ -1,0 +1,319 @@
+{
+  "file": "co2_materials_electricity_2021_2024_completed-allprovience.xlsx",
+  "sha256": "c5592b60f5356b1857383481230d16d4f3c7fcc5db3ca1ad97a5b0112bc562f8",
+  "sheet": "价格汇总",
+  "year": 2024,
+  "field": "平均价",
+  "prices": {
+    "xinjiang": {
+      "caustic": {
+        "cell": "H3157",
+        "item": "NaOH",
+        "match": "火碱",
+        "province": "新疆",
+        "price": 2.3,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "gas": {
+        "cell": "H3217",
+        "item": "天然气",
+        "match": "天然气",
+        "province": "新疆",
+        "price": 6.5578,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "lime": {
+        "cell": "H3233",
+        "item": "氢氧化钙",
+        "match": "氢氧化钙",
+        "province": "新疆",
+        "price": 0.732,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "acid": {
+        "cell": "H3301",
+        "item": "硫酸",
+        "match": "硫酸",
+        "province": "新疆",
+        "price": 1.7585,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "power": {
+        "cell": "H3381",
+        "item": "工业/商业电价",
+        "match": null,
+        "province": "新疆",
+        "price": 0.358761499772313,
+        "unit": "CNY/kWh",
+        "quality": "基准完整（非实际用电量加权）",
+        "anchor": null,
+        "voltage": "110千伏",
+        "days": 366
+      }
+    },
+    "jiangsu": {
+      "caustic": {
+        "cell": "H3413",
+        "item": "NaOH",
+        "match": "火碱",
+        "province": "江苏",
+        "price": 2.3,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "gas": {
+        "cell": "H3473",
+        "item": "天然气",
+        "match": "天然气",
+        "province": "江苏",
+        "price": 6.5578,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "lime": {
+        "cell": "H3489",
+        "item": "氢氧化钙",
+        "match": "氢氧化钙",
+        "province": "江苏",
+        "price": 0.732,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "acid": {
+        "cell": "H3557",
+        "item": "硫酸",
+        "match": "硫酸",
+        "province": "江苏",
+        "price": 1.7286,
+        "unit": "CNY/kg",
+        "quality": "中",
+        "anchor": "省级当前报价锚点",
+        "voltage": null,
+        "days": null
+      },
+      "power": {
+        "cell": "H3637",
+        "item": "工业/商业电价",
+        "match": null,
+        "province": "江苏",
+        "price": 0.645658738615665,
+        "unit": "CNY/kWh",
+        "quality": "基准完整（非实际用电量加权）",
+        "anchor": null,
+        "voltage": "110千伏",
+        "days": 366
+      }
+    },
+    "henan": {
+      "caustic": {
+        "cell": "H4125",
+        "item": "NaOH",
+        "match": "火碱",
+        "province": "河南",
+        "price": 2.3,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "gas": {
+        "cell": "H4185",
+        "item": "天然气",
+        "match": "天然气",
+        "province": "河南",
+        "price": 6.5578,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "lime": {
+        "cell": "H4201",
+        "item": "氢氧化钙",
+        "match": "氢氧化钙",
+        "province": "河南",
+        "price": 0.6322,
+        "unit": "CNY/kg",
+        "quality": "中",
+        "anchor": "省级当前报价锚点",
+        "voltage": null,
+        "days": null
+      },
+      "acid": {
+        "cell": "H4269",
+        "item": "硫酸",
+        "match": "硫酸",
+        "province": "河南",
+        "price": 1.7585,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "power": {
+        "cell": "H7441",
+        "item": "工业/商业电价",
+        "match": null,
+        "province": "河南",
+        "price": 0.651762987150615,
+        "unit": "CNY/kWh",
+        "quality": "基准全年覆盖",
+        "anchor": null,
+        "voltage": "110千伏",
+        "days": 366
+      }
+    },
+    "tianjin": {
+      "caustic": {
+        "cell": "H1441",
+        "item": "NaOH",
+        "match": "火碱",
+        "province": "天津",
+        "price": 2.3,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "gas": {
+        "cell": "H1501",
+        "item": "天然气",
+        "match": "天然气",
+        "province": "天津",
+        "price": 6.5578,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "lime": {
+        "cell": "H1517",
+        "item": "氢氧化钙",
+        "match": "氢氧化钙",
+        "province": "天津",
+        "price": 0.732,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "acid": {
+        "cell": "H1585",
+        "item": "硫酸",
+        "match": "硫酸",
+        "province": "天津",
+        "price": 1.7585,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "power": {
+        "cell": "H1665",
+        "item": "工业/商业电价",
+        "match": null,
+        "province": "天津",
+        "price": 0.653509006375228,
+        "unit": "CNY/kWh",
+        "quality": "基准完整（非实际用电量加权）",
+        "anchor": null,
+        "voltage": "110千伏-220千伏(不含)",
+        "days": 366
+      }
+    },
+    "shandong": {
+      "caustic": {
+        "cell": "H2193",
+        "item": "NaOH",
+        "match": "火碱",
+        "province": "山东",
+        "price": 2.3,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "省级当前报价锚点",
+        "voltage": null,
+        "days": null
+      },
+      "gas": {
+        "cell": "H2253",
+        "item": "天然气",
+        "match": "天然气",
+        "province": "山东",
+        "price": 6.5578,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "lime": {
+        "cell": "H2269",
+        "item": "氢氧化钙",
+        "match": "氢氧化钙",
+        "province": "山东",
+        "price": 0.732,
+        "unit": "CNY/kg",
+        "quality": "低",
+        "anchor": "全国当前报价中位数替代",
+        "voltage": null,
+        "days": null
+      },
+      "acid": {
+        "cell": "H2337",
+        "item": "硫酸",
+        "match": "硫酸",
+        "province": "山东",
+        "price": 1.5267,
+        "unit": "CNY/kg",
+        "quality": "中",
+        "anchor": "省级当前报价锚点",
+        "voltage": null,
+        "days": null
+      },
+      "power": {
+        "cell": "H2417",
+        "item": "工业/商业电价",
+        "match": null,
+        "province": "山东",
+        "price": 0.658702823315118,
+        "unit": "CNY/kWh",
+        "quality": "基准完整（非实际用电量加权）",
+        "anchor": null,
+        "voltage": "110-220千伏以下",
+        "days": 366
+      }
+    }
+  }
+}

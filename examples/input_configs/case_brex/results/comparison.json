@@ -1,0 +1,645 @@
+[
+  {
+    "name": "pre_base_base",
+    "region": "base",
+    "route": "pre",
+    "mode": "base",
+    "feed": "battery",
+    "paper_usd_t": 554.2,
+    "delta_usd_t": {
+      "power": 0.0
+    },
+    "replaced": [],
+    "lcop_usd_t": 554.2000000000003,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16004999.722913222,
+    "brex_working_capital_usd": 2400749.958436983,
+    "brex_tci_usd": 18405749.681350205
+  },
+  {
+    "name": "hydro_base_base",
+    "region": "base",
+    "route": "hydro",
+    "mode": "base",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 0.0,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [],
+    "lcop_usd_t": 1151.1000000000001,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "pyro_base_base",
+    "region": "base",
+    "route": "pyro",
+    "mode": "base",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 0.0,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [],
+    "lcop_usd_t": 1945.400000000001,
+    "error_usd_t": 9.094947017729282e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pre_xinjiang_main",
+    "region": "xinjiang",
+    "route": "pre",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 554.2,
+    "delta_usd_t": {
+      "power": -16.752673626922707
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 537.4473263730777,
+    "error_usd_t": 3.410605131648481e-13,
+    "fci_usd": 16004999.722913222,
+    "brex_working_capital_usd": 2400749.958436983,
+    "brex_tci_usd": 18405749.681350205
+  },
+  {
+    "name": "hydro_xinjiang_main",
+    "region": "xinjiang",
+    "route": "hydro",
+    "mode": "main",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": -8.376336813461354,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "power"
+    ],
+    "lcop_usd_t": 1142.7236631865387,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "hydro_xinjiang_expanded",
+    "region": "xinjiang",
+    "route": "hydro",
+    "mode": "expanded",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": -8.376336813461354,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1142.7236631865387,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "pyro_xinjiang_main",
+    "region": "xinjiang",
+    "route": "pyro",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": -40.206416704614504,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 1905.1935832953866,
+    "error_usd_t": 9.094947017729282e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pyro_xinjiang_expanded",
+    "region": "xinjiang",
+    "route": "pyro",
+    "mode": "expanded",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": -40.206416704614504,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "gas",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1905.1935832953866,
+    "error_usd_t": 9.094947017729282e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pre_jiangsu_main",
+    "region": "jiangsu",
+    "route": "pre",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 554.2,
+    "delta_usd_t": {
+      "power": 3.1707457371989616
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 557.3707457371993,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16004999.722913222,
+    "brex_working_capital_usd": 2400749.958436983,
+    "brex_tci_usd": 18405749.681350205
+  },
+  {
+    "name": "hydro_jiangsu_main",
+    "region": "jiangsu",
+    "route": "hydro",
+    "mode": "main",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 1.5853728685994808,
+      "acid": -3.7375000000000043,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "power"
+    ],
+    "lcop_usd_t": 1148.9478728685995,
+    "error_usd_t": 0.0,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "hydro_jiangsu_expanded",
+    "region": "jiangsu",
+    "route": "hydro",
+    "mode": "expanded",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 1.5853728685994808,
+      "acid": -3.7375000000000043,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1148.9478728685995,
+    "error_usd_t": 0.0,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "pyro_jiangsu_main",
+    "region": "jiangsu",
+    "route": "pyro",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 7.6097897692775085,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 1953.0097897692783,
+    "error_usd_t": 6.821210263296962e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pyro_jiangsu_expanded",
+    "region": "jiangsu",
+    "route": "pyro",
+    "mode": "expanded",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 7.6097897692775085,
+      "acid": -1.453472222222224,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "gas",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1951.5563175470566,
+    "error_usd_t": 1.1368683772161603e-12,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pre_henan_main",
+    "region": "henan",
+    "route": "pre",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 554.2,
+    "delta_usd_t": {
+      "power": 3.594651885459375
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 557.7946518854596,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16004999.722913222,
+    "brex_working_capital_usd": 2400749.958436983,
+    "brex_tci_usd": 18405749.681350205
+  },
+  {
+    "name": "hydro_henan_main",
+    "region": "henan",
+    "route": "hydro",
+    "mode": "main",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 1.7973259427296875,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "power"
+    ],
+    "lcop_usd_t": 1152.8973259427298,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "hydro_henan_expanded",
+    "region": "henan",
+    "route": "hydro",
+    "mode": "expanded",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 1.7973259427296875,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": -1.386111111111111
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1151.5112148316189,
+    "error_usd_t": 4.547473508864641e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "pyro_henan_main",
+    "region": "henan",
+    "route": "pyro",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 8.6271645251025,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 1954.0271645251034,
+    "error_usd_t": 9.094947017729282e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pyro_henan_expanded",
+    "region": "henan",
+    "route": "pyro",
+    "mode": "expanded",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 8.6271645251025,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": -1.1088888888888888,
+      "gas": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "gas",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1952.9182756362147,
+    "error_usd_t": 1.1368683772161603e-12,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pre_tianjin_main",
+    "region": "tianjin",
+    "route": "pre",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 554.2,
+    "delta_usd_t": {
+      "power": 3.7159032205019473
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 557.9159032205023,
+    "error_usd_t": 3.410605131648481e-13,
+    "fci_usd": 16004999.722913222,
+    "brex_working_capital_usd": 2400749.958436983,
+    "brex_tci_usd": 18405749.681350205
+  },
+  {
+    "name": "hydro_tianjin_main",
+    "region": "tianjin",
+    "route": "hydro",
+    "mode": "main",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 1.8579516102509737,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "power"
+    ],
+    "lcop_usd_t": 1152.9579516102513,
+    "error_usd_t": 4.547473508864641e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "hydro_tianjin_expanded",
+    "region": "tianjin",
+    "route": "hydro",
+    "mode": "expanded",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 1.8579516102509737,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1152.9579516102513,
+    "error_usd_t": 4.547473508864641e-13,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "pyro_tianjin_main",
+    "region": "tianjin",
+    "route": "pyro",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 8.918167729204674,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 1954.3181677292057,
+    "error_usd_t": 9.094947017729282e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pyro_tianjin_expanded",
+    "region": "tianjin",
+    "route": "pyro",
+    "mode": "expanded",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 8.918167729204674,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "gas",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1954.3181677292057,
+    "error_usd_t": 9.094947017729282e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pre_shandong_main",
+    "region": "shandong",
+    "route": "pre",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 554.2,
+    "delta_usd_t": {
+      "power": 4.0765849524387505
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 558.2765849524391,
+    "error_usd_t": 2.2737367544323206e-13,
+    "fci_usd": 16004999.722913222,
+    "brex_working_capital_usd": 2400749.958436983,
+    "brex_tci_usd": 18405749.681350205
+  },
+  {
+    "name": "hydro_shandong_main",
+    "region": "shandong",
+    "route": "hydro",
+    "mode": "main",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 2.0382924762193753,
+      "acid": -28.975,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "power"
+    ],
+    "lcop_usd_t": 1124.1632924762193,
+    "error_usd_t": 0.0,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "hydro_shandong_expanded",
+    "region": "shandong",
+    "route": "hydro",
+    "mode": "expanded",
+    "feed": "black_mass",
+    "paper_usd_t": 1151.1,
+    "delta_usd_t": {
+      "power": 2.0382924762193753,
+      "acid": -28.975,
+      "caustic": 0.0,
+      "lime": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1124.1632924762193,
+    "error_usd_t": 0.0,
+    "fci_usd": 16975226.86890399,
+    "brex_working_capital_usd": 2546284.0303355986,
+    "brex_tci_usd": 19521510.89923959
+  },
+  {
+    "name": "pyro_shandong_main",
+    "region": "shandong",
+    "route": "pyro",
+    "mode": "main",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 9.783803885853,
+      "acid": 0.0,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "power"
+    ],
+    "lcop_usd_t": 1955.1838038858539,
+    "error_usd_t": 6.821210263296962e-13,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  },
+  {
+    "name": "pyro_shandong_expanded",
+    "region": "shandong",
+    "route": "pyro",
+    "mode": "expanded",
+    "feed": "battery",
+    "paper_usd_t": 1945.4,
+    "delta_usd_t": {
+      "power": 9.783803885853,
+      "acid": -11.268055555555554,
+      "caustic": 0.0,
+      "lime": 0.0,
+      "gas": 0.0
+    },
+    "replaced": [
+      "acid",
+      "caustic",
+      "gas",
+      "lime",
+      "power"
+    ],
+    "lcop_usd_t": 1943.9157483302986,
+    "error_usd_t": 1.1368683772161603e-12,
+    "fci_usd": 51400655.643982954,
+    "brex_working_capital_usd": 7710098.346597442,
+    "brex_tci_usd": 59110753.990580395
+  }
+]

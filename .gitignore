@@ -1,6 +1,7 @@
 __pycache__
 venv/
 .venv/
+.env
 .python-version
 for_publication/
 books/

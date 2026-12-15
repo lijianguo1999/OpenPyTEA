@@ -1,0 +1,52 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:14.525260+00:00",
+        "n_equipment": 3
+    },
+    "equipment": [
+        {
+            "name": "Stack",
+            "category": "Electrolyzers & fuel cells",
+            "type": "Stack",
+            "material": "Carbon steel",
+            "process_type": "Fluids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2024,
+            "purchased_cost": 23071452.532707144,
+            "direct_cost": 73828648.10466287
+        },
+        {
+            "name": "Mechanical BOP",
+            "category": "Electrolyzers & fuel cells",
+            "type": "Mechanical",
+            "material": "Carbon steel",
+            "process_type": "Fluids",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2024,
+            "purchased_cost": 14785642.401878562,
+            "direct_cost": 47314055.686011404
+        },
+        {
+            "name": "Electrical BOP",
+            "category": "Electrolyzers & fuel cells",
+            "type": "Electrical",
+            "material": "Carbon steel",
+            "process_type": "Electrical",
+            "param": null,
+            "num_units": 1,
+            "cost_year": 2020,
+            "target_year": 2024,
+            "purchased_cost": 22776249.58067762,
+            "direct_cost": 75161623.61623615
+        }
+    ],
+    "totals": {
+        "total_purchased_cost": 60633344.51526333,
+        "total_direct_cost": 196304327.40691042
+    }
+}

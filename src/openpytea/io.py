@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from datetime import datetime, timezone
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 
 import matplotlib.pyplot as plt
 
@@ -33,8 +33,11 @@ from openpytea.helpers import (
 )
 
 
-__version__ = version("openpytea")
-
+try:
+    __version__ = version("openpytea")
+except PackageNotFoundError:
+    # Source checkouts may have no installed distribution metadata.
+    __version__ = "uninstalled"
 
 def _safe_filename(name):
     """

@@ -15,7 +15,6 @@ import { projectComparison } from "./plantSources";
 import WelcomePage from "./pages/WelcomePage";
 import ProjectPage from "./pages/ProjectPage";
 import { openDocs } from "./docs";
-import AppFooter from "./components/AppFooter";
 import type {
   CalculationResults, ComparedPlant, ProjectOverview,
 } from "./types";
@@ -754,21 +753,18 @@ function App() {
       {loadingBanner}
       {closeConfirmModal}
       <header className="header">
-        {/* Desktop: OpenPyTEA ▸ Documentation lives in the native app menu.
-            Browser dev mode has no native menu, so the logo opens one. */}
-        {inTauri ? (
-          <img src="/logo.png" alt="OpenPyTEA" className="brand-logo" />
-        ) : (
+        {/* Browser development has no native menu, so keep a compact docs menu. */}
+        {!inTauri && (
           <div className="brand-menu">
-            <button className="brand-button" onClick={() => setBrandOpen((o) => !o)} title="OpenPyTEA menu">
-              <img src="/logo.png" alt="OpenPyTEA" className="brand-logo" />
+            <button className="brand-button" onClick={() => setBrandOpen((o) => !o)}>
+              Documentation
             </button>
             {brandOpen && (
               <>
                 <div className="dropdown-backdrop" onClick={() => setBrandOpen(false)} />
                 <div className="dropdown-menu">
                   <button className="dropdown-item" onClick={() => { setBrandOpen(false); openDocs(); }}>
-                    <span className="dropdown-item-title">OpenPyTEA Documentation</span>
+                    <span className="dropdown-item-title">User documentation</span>
                     <span className="dropdown-item-desc">User guide, tutorials and API reference</span>
                   </button>
                 </div>
@@ -894,7 +890,6 @@ function App() {
           />
         )}
       </main>
-      <AppFooter />
     </div>
   );
 }

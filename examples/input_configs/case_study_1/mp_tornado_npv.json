@@ -1,0 +1,249 @@
+{
+  "equipment": [
+    {
+      "name": "COMP-1",
+      "param": 205,
+      "process_type": "Fluids",
+      "category": "Compressors, fans, & blowers",
+      "type": "Compressor, centrifugal",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "MTR-1",
+      "param": 227.77777777777777,
+      "process_type": "Electrical",
+      "category": "Motors & generators",
+      "type": "Totally enclosed motor",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "COMP-2",
+      "param": 2993,
+      "process_type": "Fluids",
+      "category": "Compressors, fans, & blowers",
+      "type": "Compressor, centrifugal",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "MTR-2",
+      "param": 3325.5555555555557,
+      "process_type": "Electrical",
+      "category": "Motors & generators",
+      "type": "Totally enclosed motor",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "COMP-3",
+      "param": 363,
+      "process_type": "Fluids",
+      "category": "Compressors, fans, & blowers",
+      "type": "Compressor, centrifugal",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "MTR-3",
+      "param": 403.3333333333333,
+      "process_type": "Electrical",
+      "category": "Motors & generators",
+      "type": "Totally enclosed motor",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "HX-1",
+      "param": 28.37,
+      "process_type": "Fluids",
+      "category": "Heat exchangers",
+      "type": "U-tube shell & tube",
+      "material": "316 stainless steel",
+      "target_year": 2024
+    },
+    {
+      "name": "COOLER-1",
+      "param": 41.85,
+      "process_type": "Fluids",
+      "category": "Heat exchangers",
+      "type": "U-tube shell & tube",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "COOLER-2",
+      "param": 26.21,
+      "process_type": "Fluids",
+      "category": "Heat exchangers",
+      "type": "U-tube shell & tube",
+      "material": "Carbon steel",
+      "target_year": 2024
+    },
+    {
+      "name": "REACTOR",
+      "param": 147.26,
+      "process_type": "Mixed",
+      "category": "Reactors",
+      "type": "Indirect fluidized-bed",
+      "material": "316 stainless steel",
+      "target_year": 2024
+    },
+    {
+      "name": "FURNACE",
+      "param": 22608,
+      "process_type": "Fluids",
+      "category": "Boilers, heaters, & furnaces",
+      "type": "Pyrolysis furnace",
+      "material": "316 stainless steel",
+      "target_year": 2024
+    },
+    {
+      "name": "CYCLONE",
+      "param": 36.7,
+      "process_type": "Mixed",
+      "category": "Dust collectors",
+      "type": "Gas multi-cyclone",
+      "material": "316 stainless steel",
+      "target_year": 2024
+    },
+    {
+      "name": "PSA",
+      "process_type": "Fluids",
+      "components": [
+        {
+          "name": "VESSEL",
+          "param": 30,
+          "process_type": "Fluids",
+          "category": "Pressure vessels",
+          "type": "Vertical",
+          "material": "Carbon steel",
+          "num_units": 4,
+          "target_year": 2024
+        },
+        {
+          "name": "ZEOLITE",
+          "param": 2400,
+          "process_type": "Solids",
+          "category": "Packings & adsorbents",
+          "type": "Molecular sieves",
+          "target_year": 2024
+        },
+        {
+          "name": "CARBON",
+          "param": 2200,
+          "process_type": "Solids",
+          "category": "Packings & adsorbents",
+          "type": "Activated carbon",
+          "target_year": 2024
+        }
+      ],
+      "category": "Absorption, adsorption, & membrane separation",
+      "type": "Pressure-swing adsorber",
+      "installation": "composite",
+      "target_year": 2024
+    }
+  ],
+  "plant": {
+    "plant_name": "Methane Pyrolysis",
+    "process_type": "Mixed",
+    "country": "United States",
+    "region": "Gulf Coast",
+    "interest_rate": 0.09,
+    "project_lifetime": 30,
+    "plant_utilization": 0.95,
+    "tax_rate": 0.25,
+    "operator_hourly_rate": {
+      "rate": 38.11,
+      "rate_uncertainty": {
+        "std": 10,
+        "max": 50,
+        "min": 25
+      }
+    },
+    "plant_products": {
+      "hydrogen": {
+        "production": 50000,
+        "price": 5
+      },
+      "solid_carbon": {
+        "production": 73200.0,
+        "price": 1,
+        "price_uncertainty": {
+          "std": 0.4,
+          "max": 3,
+          "min": 0
+        }
+      }
+    },
+    "variable_opex_inputs": {
+      "electricity": {
+        "consumption": 94960.0,
+        "price": 0.05,
+        "price_uncertainty": {
+          "std": 0.03,
+          "max": 3,
+          "min": 0.01
+        }
+      },
+      "methane_feed": {
+        "consumption": 287016,
+        "price": 0.4,
+        "price_uncertainty": {
+          "std": 0.25,
+          "max": 5,
+          "min": 0
+        }
+      },
+      "cooling_water": {
+        "consumption": 565753.6799999999,
+        "price": 0.00024592,
+        "price_uncertainty": {
+          "std": 0.0001,
+          "max": 0.0004,
+          "min": 1e-05
+        }
+      },
+      "CO$_2$_tax": {
+        "consumption": 248568,
+        "price": 0.075,
+        "price_uncertainty": {
+          "std": 0.02,
+          "max": 0.15,
+          "min": 0
+        }
+      },
+      "carbon_disposal_fee": {
+        "consumption": 73200.0,
+        "price": 0.5,
+        "price_uncertainty": {
+          "std": 0.4,
+          "max": 1,
+          "min": 0
+        }
+      }
+    }
+  },
+  "analysis": {
+    "direct_costs": {
+      "run": true,
+      "args": {
+        "pct": true
+      }
+    },
+    "tornado": {
+      "run": true,
+      "args": {
+        "plus_minus_value": 0.2,
+        "metric": "NPV"
+      }
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": true,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

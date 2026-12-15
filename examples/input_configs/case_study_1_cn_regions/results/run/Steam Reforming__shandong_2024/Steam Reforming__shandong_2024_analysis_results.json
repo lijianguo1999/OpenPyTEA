@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:44:16.837300+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "Electricity": 1214777.3071176542,
+                    "Methane feed": 30505123.200000003,
+                    "Cooling water": 41386.62925126079,
+                    "CO$_2$ tax": 15681544.056
+                }
+            ],
+            "labels": [
+                [
+                    "CO$_2$ tax",
+                    "Cooling water",
+                    "Electricity",
+                    "Methane feed"
+                ]
+            ],
+            "values": [
+                [
+                    15681544.056,
+                    41386.62925126079,
+                    1214777.3071176542,
+                    30505123.200000003
+                ]
+            ],
+            "xlabels": [
+                "Steam Reforming__shandong_2024"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "Electricity": "Electricity",
+                "Methane feed": "Methane feed",
+                "Cooling water": "Cooling water",
+                "CO$_2$ tax": "CO$_2$ tax"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.3719966995095181,
+                    "OPEX": 3.388301672191981,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.3719966995095181,
+                    3.388301672191981,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "Steam Reforming__shandong_2024"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}

@@ -1,0 +1,2495 @@
+{
+  "project": {
+    "name": "BREX NMC811 China",
+    "description": "Calibrated processing USD/t feed. Assumed intensities. See README.zh-CN.md."
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "pre_base_base",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16004999.722913222,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pre_base_base",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 2520593.333333334
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 16666.666666666668,
+            "price": 0.08333333333333333
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_base_base",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_base_base",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.08333333333333333
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_base_base",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_base_base",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.08333333333333333
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pre_xinjiang_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16004999.722913222,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pre_xinjiang_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 2520593.333333334
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 16666.666666666668,
+            "price": 0.049827986079487914
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_xinjiang_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_xinjiang_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.049827986079487914
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_xinjiang_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_xinjiang_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.049827986079487914
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_xinjiang_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_xinjiang_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.049827986079487914
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_xinjiang_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_xinjiang_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.049827986079487914
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pre_jiangsu_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16004999.722913222,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pre_jiangsu_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 2520593.333333334
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 16666.666666666668,
+            "price": 0.08967482480773126
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_jiangsu_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_jiangsu_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.08967482480773126
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.24008333333333332
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_jiangsu_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_jiangsu_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.08967482480773126
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.24008333333333332
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_jiangsu_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_jiangsu_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.08967482480773126
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_jiangsu_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_jiangsu_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.08967482480773126
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.24008333333333332
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pre_henan_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16004999.722913222,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pre_henan_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 2520593.333333334
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 16666.666666666668,
+            "price": 0.09052263710425208
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_henan_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_henan_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.09052263710425208
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_henan_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_henan_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.09052263710425208
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.08780555555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_henan_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_henan_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.09052263710425208
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_henan_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_henan_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.09052263710425208
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.08780555555555555
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pre_tianjin_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16004999.722913222,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pre_tianjin_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 2520593.333333334
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 16666.666666666668,
+            "price": 0.09076513977433723
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_tianjin_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_tianjin_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.09076513977433723
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_tianjin_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_tianjin_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.09076513977433723
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_tianjin_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_tianjin_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.09076513977433723
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_tianjin_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_tianjin_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.09076513977433723
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pre_shandong_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16004999.722913222,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pre_shandong_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 2520593.333333334
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 16666.666666666668,
+            "price": 0.09148650323821082
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_shandong_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_shandong_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.09148650323821082
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.21204166666666666
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "hydro_shandong_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 16975226.86890399,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "hydro_shandong_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5281901.666666665
+        },
+        "plant_products": {
+          "black_mass_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 8333.333333333334,
+            "price": 0.09148650323821082
+          },
+          "acid": {
+            "consumption": 30000.000000000004,
+            "price": 0.21204166666666666
+          },
+          "caustic": {
+            "consumption": 10000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 3333.3333333333335,
+            "price": 0.10166666666666666
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_shandong_main",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_shandong_main",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.09148650323821082
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    },
+    {
+      "name": "pyro_shandong_expanded",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.643982954,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "pyro_shandong_expanded",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.222222224
+        },
+        "plant_products": {
+          "battery_processed_t": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "power": {
+            "consumption": 40000.0,
+            "price": 0.09148650323821082
+          },
+          "acid": {
+            "consumption": 11666.666666666668,
+            "price": 0.21204166666666666
+          },
+          "caustic": {
+            "consumption": 5000.0,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666666667,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333333334,
+            "price": 0.9108055555555555
+          }
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "levelized_cost": {
+      "run": true
+    },
+    "variable_opex": {
+      "run": true
+    },
+    "sensitivity": {
+      "run": false
+    },
+    "tornado": {
+      "run": false
+    },
+    "monte_carlo": {
+      "run": false
+    }
+  },
+  "output": {
+    "directory": "examples/input_configs/case_brex/results/run",
+    "save_json": true,
+    "save_plots": false
+  }
+}

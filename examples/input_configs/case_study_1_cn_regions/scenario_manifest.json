@@ -1,0 +1,330 @@
+{
+  "base_config": "examples/input_configs/case_study_1/project.json",
+  "base_sha256": "1c704dcca9208cc8b2d432ff4be53754481b29ff70b699cda284f74ab8d0aad1",
+  "source_workbook_sha256": "c5592b60f5356b1857383481230d16d4f3c7fcc5db3ca1ad97a5b0112bc562f8",
+  "cny_per_usd": 7.2,
+  "fx_status": "assumed test exchange rate, not a sourced 2024 annual rate",
+  "calculation_currency": "USD",
+  "main_product_unit": "kg H2",
+  "scenarios": [
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381"
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637"
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441"
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665"
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417"
+    }
+  ],
+  "plants": [
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05,
+      "plant_name": "Water Electrolysis__baseline",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": []
+    },
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05,
+      "plant_name": "Methane Pyrolysis__baseline",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": []
+    },
+    {
+      "scenario_id": "baseline",
+      "province": "原始基准",
+      "price_cny_kwh": null,
+      "price_usd_kwh": 0.05,
+      "plant_name": "Steam Reforming__baseline",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": []
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381",
+      "plant_name": "Water Electrolysis__xinjiang_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381",
+      "plant_name": "Methane Pyrolysis__xinjiang_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "xinjiang_2024",
+      "province": "新疆",
+      "price_cny_kwh": 0.358761499772313,
+      "price_usd_kwh": 0.049827986079487914,
+      "source_sheet": "价格汇总",
+      "source_row": 3381,
+      "price_cell": "H3381",
+      "plant_name": "Steam Reforming__xinjiang_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637",
+      "plant_name": "Water Electrolysis__jiangsu_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637",
+      "plant_name": "Methane Pyrolysis__jiangsu_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "jiangsu_2024",
+      "province": "江苏",
+      "price_cny_kwh": 0.645658738615665,
+      "price_usd_kwh": 0.08967482480773126,
+      "source_sheet": "价格汇总",
+      "source_row": 3637,
+      "price_cell": "H3637",
+      "plant_name": "Steam Reforming__jiangsu_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441",
+      "plant_name": "Water Electrolysis__henan_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441",
+      "plant_name": "Methane Pyrolysis__henan_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "henan_2024",
+      "province": "河南",
+      "price_cny_kwh": 0.651762987150615,
+      "price_usd_kwh": 0.09052263710425208,
+      "source_sheet": "价格汇总",
+      "source_row": 7441,
+      "price_cell": "H7441",
+      "plant_name": "Steam Reforming__henan_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665",
+      "plant_name": "Water Electrolysis__tianjin_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665",
+      "plant_name": "Methane Pyrolysis__tianjin_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "tianjin_2024",
+      "province": "天津",
+      "price_cny_kwh": 0.653509006375228,
+      "price_usd_kwh": 0.09076513977433723,
+      "source_sheet": "价格汇总",
+      "source_row": 1665,
+      "price_cell": "H1665",
+      "plant_name": "Steam Reforming__tianjin_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417",
+      "plant_name": "Water Electrolysis__shandong_2024",
+      "technology": "Water Electrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417",
+      "plant_name": "Methane Pyrolysis__shandong_2024",
+      "technology": "Methane Pyrolysis",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    },
+    {
+      "scenario_id": "shandong_2024",
+      "province": "山东",
+      "price_cny_kwh": 0.658702823315118,
+      "price_usd_kwh": 0.09148650323821082,
+      "source_sheet": "价格汇总",
+      "source_row": 2417,
+      "price_cell": "H2417",
+      "plant_name": "Steam Reforming__shandong_2024",
+      "technology": "Steam Reforming",
+      "original_price_usd_kwh": 0.05,
+      "changed_economic_fields": [
+        "plant.variable_opex_inputs.electricity.price"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Only electricity prices change. Wage and land costs remain included at the original common basis, not zeroed.",
+    "Country/region retain United States/Gulf Coast solely to freeze the original capital cost basis; scenario geography is in the name and manifest.",
+    "The tariff band is a common price test, not a validated grid connection design for each plant size.",
+    "Tariffs assume constant load and exclude demand/capacity charges; source tax basis is retained.",
+    "2024 average tariff is held constant in real terms throughout the modeled lifetime; this is not an electricity price forecast.",
+    "Methane, water, cooling duty, hydrogen, solid carbon, disposal and CO2 fee assumptions remain from the original; natural gas is not silently substituted for methane.",
+    "No chemical-price estimate is used in this test; initial adsorbent equipment costs are retained.",
+    "Inherited uncertainty distributions are not recalibrated; Monte Carlo, sensitivity and tornado are explicitly disabled.",
+    "Original lifetime, ramps/defaults, replacement schedule and cost factors are retained. Cost-based overhead can change when electricity cost changes."
+  ]
+}

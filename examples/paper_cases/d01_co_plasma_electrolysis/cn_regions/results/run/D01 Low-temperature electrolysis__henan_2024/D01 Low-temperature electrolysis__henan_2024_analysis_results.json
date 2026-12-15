@@ -1,0 +1,75 @@
+{
+    "metadata": {
+        "generated_by": "OpenPyTEA Version 3.2.3",
+        "date_generated": "2026-12-15T05:59:47.839261+00:00"
+    },
+    "results": {
+        "variable_opex": {
+            "components": [
+                {
+                    "CO\u2082 feed": 2161728.333333333,
+                    "Deionised water": 222216.0,
+                    "Conversion electricity": 26255484.390419714,
+                    "Separation electricity": 2567282.3367013256
+                }
+            ],
+            "labels": [
+                [
+                    "CO\u2082 feed",
+                    "Conversion electricity",
+                    "Deionised water",
+                    "Separation electricity"
+                ]
+            ],
+            "values": [
+                [
+                    2161728.333333333,
+                    26255484.390419714,
+                    222216.0,
+                    2567282.3367013256
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis__henan_2024"
+            ],
+            "ylabel": "Annual variable OPEX",
+            "currency": "USD",
+            "pct": false,
+            "display_labels": {
+                "CO\u2082 feed": "CO\u2082 feed",
+                "Deionised water": "Deionised water",
+                "Conversion electricity": "Conversion electricity",
+                "Separation electricity": "Separation electricity"
+            }
+        },
+        "levelized_cost": {
+            "components": [
+                {
+                    "CAPEX": 0.33072079058145826,
+                    "OPEX": 1.1634146488368933,
+                    "Side revenue": -0.0
+                }
+            ],
+            "labels": [
+                [
+                    "CAPEX",
+                    "OPEX",
+                    "Side revenue"
+                ]
+            ],
+            "values": [
+                [
+                    0.33072079058145826,
+                    1.1634146488368933,
+                    -0.0
+                ]
+            ],
+            "xlabels": [
+                "D01 Low-temperature electrolysis__henan_2024"
+            ],
+            "ylabel": "Levelized cost",
+            "currency": "USD$\\cdot$unit$^{-1}$",
+            "pct": false
+        }
+    }
+}
