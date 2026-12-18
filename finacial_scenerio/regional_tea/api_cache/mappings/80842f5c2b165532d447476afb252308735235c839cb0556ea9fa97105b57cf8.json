@@ -1,0 +1,16 @@
+{
+  "digest": "80842f5c2b165532d447476afb252308735235c839cb0556ea9fa97105b57cf8",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 0.99,
+    "reason": "天然气与参数语义匹配；目录含与目标单位相同的 kWh 报价单位，也含需物性换算的 kg 报价单位。",
+    "conversion_proxy": {
+      "source_unit": "kg",
+      "target_unit": "kWh",
+      "factor": 13.9,
+      "relative_uncertainty": 0.2,
+      "source": "API 工程代理：按典型天然气低位热值约 50 MJ/kg 换算。"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# 折内最小独立地区数，属探索性设置
+min_provinces: 6
+min_complete_areas: 3
+anchor_year: 2024

@@ -1,0 +1,10 @@
+{
+  "digest": "b096c5bf6753a1199de587a21e00e0d8fa1c952c1e004b9a45462a9b29730a24",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有蒸汽或高压蒸汽商品；天然气、电力及其他商品均与蒸汽语义不匹配。",
+    "conversion_proxy": null
+  }
+}

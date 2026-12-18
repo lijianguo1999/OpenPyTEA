@@ -1,0 +1,13 @@
+# 顺序 R C T G S B。空值表示未知或需要动态判断。
+PM-01:
+  provincial: [3, null, null, 1, null, null]
+  national: [3, null, null, 4, null, null]
+PM-02:
+  cn_power: [2, null, null, 1, 1, 3]
+  eu_power: [1, 1, 1, 1, 1, 2]
+  eu_gas: [1, 1, 1, 1, 2, 2]
+PM-03:
+  imports: [2, null, 1, 1, 4, 4]
+PM-04:
+  index: [4, null, null, null, 4, 4]
+  external: [4, null, null, null, null, null]

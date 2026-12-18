@@ -1,0 +1,49 @@
+{
+  "structure": true,
+  "gaps": [],
+  "calculated": true,
+  "base_trials": [
+    {
+      "route": "湿法冶金路线族占位",
+      "status": "completed",
+      "result": {
+        "lcop": 1129.7500000000002,
+        "capex": 24492613.156769227,
+        "fixed_opex": 5161544.16654107,
+        "variable_opex": 2149895.833281019
+      },
+      "gaps": [],
+      "error": null,
+      "unit": "USD/t",
+      "product": "battery packs processed"
+    },
+    {
+      "route": "直接火法冶金路线族占位",
+      "status": "completed",
+      "result": {
+        "lcop": 1945.4000000000008,
+        "capex": 51400655.6427322,
+        "fixed_opex": 8445752.22201671,
+        "variable_opex": 2643027.777713464
+      },
+      "gaps": [],
+      "error": null,
+      "unit": "USD/t",
+      "product": "battery packs processed"
+    },
+    {
+      "route": "预处理后火法冶金路线族占位",
+      "status": "completed",
+      "result": {
+        "lcop": 1526.9000000000008,
+        "capex": 41705327.543889865,
+        "fixed_opex": 6743469.444280355,
+        "variable_opex": 1738180.5555132597
+      },
+      "gaps": [],
+      "error": null,
+      "unit": "USD/t",
+      "product": "battery packs processed"
+    }
+  ]
+}

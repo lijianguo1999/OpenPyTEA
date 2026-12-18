@@ -1,0 +1,10 @@
+{
+  "digest": "40fd15bd8bce6d31383dfeecc3e9ac48a2b41d56d6dbfedbb4cad332cd7dc1f6",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.98,
+    "reason": "目录中没有磷膦类催化剂；铂等金属商品不能代表未指明金属组成的磷膦类催化剂。",
+    "conversion_proxy": null
+  }
+}

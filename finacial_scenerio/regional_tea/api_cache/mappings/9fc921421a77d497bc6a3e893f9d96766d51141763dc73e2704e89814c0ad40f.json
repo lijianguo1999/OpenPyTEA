@@ -1,0 +1,10 @@
+{
+  "digest": "9fc921421a77d497bc6a3e893f9d96766d51141763dc73e2704e89814c0ad40f",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0,
+    "reason": "目录中没有水或供电解槽用水这一商品；不能用其他化学品替代。",
+    "conversion_proxy": null
+  }
+}

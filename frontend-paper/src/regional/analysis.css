@@ -1,0 +1,60 @@
+.regional-analysis .b-title > div:first-child {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.regional-analysis .b-filters select {
+  max-width: min(240px, 65vw);
+}
+.regional-analysis .b-filters .ra-export {
+  background: #087771;
+  color: white;
+}
+.regional-analysis .b-head label {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 4px;
+}
+.regional-analysis .b-year label {
+  font-size: 13px;
+}
+.regional-analysis .b-year select {
+  margin-left: 8px;
+}
+.regional-analysis .b-rank strong {
+  font-size: 12px;
+}
+.regional-analysis .b-kpis strong {
+  overflow-wrap: anywhere;
+}
+.regional-analysis .b-toggle {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.regional-analysis .b-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+.regional-analysis .b-year {
+  margin-block: 6px;
+}
+.regional-analysis .b-shade summary,
+.regional-analysis p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .regional-analysis .b-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .regional-analysis header .b-primary {
+    display: block;
+  }
+  .regional-analysis .b-rank button {
+    grid-template-columns: 16px 78px auto 76px;
+  }
+}
+.regional-analysis .b-filters input[type="checkbox"] {
+  min-width: 15px;
+  flex: none;
+}

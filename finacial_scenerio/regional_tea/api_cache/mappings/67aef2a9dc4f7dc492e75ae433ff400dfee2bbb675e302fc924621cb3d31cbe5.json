@@ -1,0 +1,10 @@
+{
+  "digest": "67aef2a9dc4f7dc492e75ae433ff400dfee2bbb675e302fc924621cb3d31cbe5",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数指向合成气（syngas）的单位质量费用分摊，目录中没有合成气商品；氢气、一氧化碳或天然气均不能代表该混合物。",
+    "conversion_proxy": null
+  }
+}

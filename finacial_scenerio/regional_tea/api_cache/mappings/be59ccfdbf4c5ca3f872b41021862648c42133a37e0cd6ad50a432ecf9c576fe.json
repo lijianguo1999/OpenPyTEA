@@ -1,0 +1,10 @@
+{
+  "digest": "be59ccfdbf4c5ca3f872b41021862648c42133a37e0cd6ad50a432ecf9c576fe",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 0.99,
+    "reason": "天然气与参数语义匹配；目录中的 kWh 报价可换算为目标能量单位 MWh。kg 是质量单位，缺少气体组成或明确热值基准，无法可靠确定质量到能量的换算因子。",
+    "conversion_proxy": null
+  }
+}

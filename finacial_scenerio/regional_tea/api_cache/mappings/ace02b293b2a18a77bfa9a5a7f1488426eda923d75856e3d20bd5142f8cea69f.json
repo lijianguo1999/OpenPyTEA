@@ -1,0 +1,10 @@
+{
+  "digest": "ace02b293b2a18a77bfa9a5a7f1488426eda923d75856e3d20bd5142f8cea69f",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "hydrogen",
+    "confidence": 0.98,
+    "reason": "H2 明确对应目录中的氢气。参数是年费，目标单位 year；目录报价单位为 kg，二者无法依据物性换算。",
+    "conversion_proxy": null
+  }
+}

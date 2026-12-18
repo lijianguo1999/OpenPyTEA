@@ -1,0 +1,10 @@
+{
+  "digest": "cc61772b416d01ce616c2fb73d60c8e03151317a9677e72f00657e4ce1d11578",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "目录中没有冷却水或水这一商品；其他商品均与 cooling_water_m3 语义不匹配。",
+    "conversion_proxy": null
+  }
+}

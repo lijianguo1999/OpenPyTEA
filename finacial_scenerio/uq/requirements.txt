@@ -1,0 +1,4 @@
+numpy>=1.24
+PyYAML>=6
+openpyxl>=3.0.10
+Pint>=0.24,<0.26

@@ -1,0 +1,10 @@
+{
+  "digest": "166e238cf2d22dbfb130fcb92fdeedf74883877e5844b29383157f17acb8e310",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "electricity",
+    "confidence": 0.78,
+    "reason": "该参数描述甲酸甲酯分离过程的公用工程成本，且依据提及电压条，目录中的电力是最匹配的商品。目标单位是单位产品质量，无法仅凭现有信息确定电耗与产品质量之间的换算关系。",
+    "conversion_proxy": null
+  }
+}

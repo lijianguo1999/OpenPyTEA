@@ -1,0 +1,10 @@
+{
+  "digest": "32006a5c557ee0962b6b028c6cfc883baca19176a23c6f57a78fce5e6d7128ee",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "这是 CO₂ 的年度费用（EUR/年），不是 CO₂ 商品的单位价格或数量；目录中没有可将年度费用映射为商品单位的依据。",
+    "conversion_proxy": null
+  }
+}

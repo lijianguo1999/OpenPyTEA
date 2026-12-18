@@ -1,0 +1,139 @@
+{
+  "digest": "c184f374c02c5caeccccf1bdfab4f8f342233e39fd9d73f3e232b5e447503ee1",
+  "model": "gpt-6-astra",
+  "returned": "gpt-6-astra",
+  "result": {
+    "R01/captured_CO2_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "所引表C.8提供捕集CO₂物理单价，可作吨至千克换算；所给证据未明确纯度及交付边界。"
+    },
+    "R01/process_water_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 2
+      },
+      "reason": "所引表C.8提供水的物理单价，仅需质量单位换算；所给证据未明确工艺用水水质。"
+    },
+    "R01/electricity_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 2,
+        "B": 2
+      },
+      "reason": "所引表C.8提供电价，可作MWh至kWh换算；所给证据未明确税费及输配电费用范围。"
+    },
+    "R01/HP_steam_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 2
+      },
+      "reason": "所引表C.8提供高压蒸汽物理单价，仅需质量单位换算；所给证据未明确压力、温度及凝结水结算条件。"
+    },
+    "R01/MP_steam_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 2
+      },
+      "reason": "所引表C.8提供中压蒸汽物理单价，仅需质量单位换算；所给证据未明确压力、温度及凝结水结算条件。"
+    },
+    "R01/cooling_water_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "所引表C.8提供冷却水物理单价；所给证据未明确水温条件，以及计价对象为循环水量还是补水量。"
+    },
+    "R01/ruthenium_based_catalyst_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 3
+      },
+      "reason": "表C.8列有单价，但参考文献对应具体钌化合物；其与工艺所用钌基催化剂的组成、纯度及采购规模是否一致尚未证实。"
+    },
+    "R01/phosphino_based_catalyst_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 3
+      },
+      "reason": "表C.8列有单价，但参考文献对应具体膦配体；其与工艺所称膦基催化剂的物料身份、纯度及采购规模是否一致尚未证实。"
+    },
+    "R01/unallocated_VCP_EUR": {
+      "kind": "residual",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 2,
+        "B": 4
+      },
+      "reason": "所列差额及运行日折算算术一致，但依赖汇总VCP与八项费用的口径及精度；价格1仅为同币种记账系数，差额不能据此分配为甲醇、胺或处置费用。"
+    },
+    "R01/oxygen_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "氧气销售单价来自所引表C.8，单位换算及所列年收入计算一致；数量和收入推导不改变单价证据类别，纯度、压缩及交付费用边界未明。"
+    },
+    "R01/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 2,
+        "B": 4
+      },
+      "reason": "表1为工程估算CAPEX；表A.7明确其包含营运资金，因此该金额不能直接作为纯固定资本，所给证据不足以分拆。"
+    },
+    "R01/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 3,
+        "C": 2,
+        "S": 2,
+        "B": 3
+      },
+      "reason": "表1提供年度固定费用，表A.7列明构成；其中包含营运资金利息，使用时须保留该财务费用边界并防止重复计入。"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "project": {
+    "name": "Paper cases",
+    "description": "论文文本识别到的完整路线族：24 pretreatment–hydrometallurgy combinations；8 direct pyrometallurgy combinations；56 pretreatment–pyrometallurgy combinations。当前 plant 表示路线族，具体组合成员和缺失字段见同目录 case_manifest.json。缺少设备、产量及消耗等必要数据，因此当前输入结构符合模板，但数据尚不足以计算。"
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "G1__G1_route_01__预处理后接湿法冶金",
+      "equipment": [],
+      "plant": {
+        "plant_name": "预处理后接湿法冶金（路线族，共 24 种组合）",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": null,
+        "tax_rate": null,
+        "operator_hourly_rate": null,
+        "plant_products": {},
+        "variable_opex_inputs": {},
+        "operators_hired": null,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+      }
+    },
+    {
+      "name": "G1__G1_route_02__电池包直接火法冶金",
+      "equipment": [],
+      "plant": {
+        "plant_name": "电池包直接火法冶金（路线族，共 8 种组合）",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": null,
+        "tax_rate": null,
+        "operator_hourly_rate": null,
+        "plant_products": {},
+        "variable_opex_inputs": {},
+        "operators_hired": null,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+      }
+    },
+    {
+      "name": "G1__G1_route_03__预处理后接黑粉火法冶金",
+      "equipment": [],
+      "plant": {
+        "plant_name": "预处理后接黑粉火法冶金（路线族，共 56 种组合）",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": null,
+        "tax_rate": null,
+        "operator_hourly_rate": null,
+        "plant_products": {},
+        "variable_opex_inputs": {},
+        "operators_hired": null,
+        "additional_capex_cost": null,
+        "additional_capex_years": null
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "direct_costs": {
+      "run": false,
+      "args": {
+        "pct": false
+      }
+    },
+    "fixed_capital": {
+      "run": false,
+      "args": {
+        "additional_capex": true
+      }
+    },
+    "fixed_opex": {
+      "run": false
+    },
+    "variable_opex": {
+      "run": false
+    },
+    "levelized_cost": {
+      "run": false
+    },
+    "cash_flow": {
+      "run": false
+    },
+    "sensitivity": {
+      "run": false,
+      "cases": [],
+      "plants": []
+    },
+    "tornado": {
+      "run": false,
+      "args": {
+        "plus_minus_value": 0.5,
+        "metric": "LCOP"
+      },
+      "plants": []
+    },
+    "monte_carlo": {
+      "run": false,
+      "args": {
+        "num_samples": 100000,
+        "batch_size": 10000,
+        "additional_capex": true,
+        "random_seed": 42
+      },
+      "metric": [
+        "LCOP"
+      ],
+      "plot_args": {
+        "bins": 30,
+        "label": "Levelized cost of hydrogen / [US\\$$\\cdot$kg$^{-1}_\\mathrm{H_2}$]"
+      },
+      "plot_inputs": {
+        "category": "economic"
+      },
+      "plants": []
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": false,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "project": {
+    "name": "BREX 废旧电池包回收全流程比较",
+    "description": "据 ssrn-7757180.pdf 第 14–16、19–20 页，仅按 Fig. 5 的电池包进料至产品回收及相关废气、废水处理边界建档。联用时黑粉为内部流。三族均按 10 kt/yr 参考处理量折算，电池包日量用 kg/运行日。所给文本未逐项披露 88 个组合及产品收率，未选择地区或电池化学体系。"
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "预处理＋湿法冶金（路线族占位）",
+      "equipment": [],
+      "plant": {
+        "plant_name": "预处理＋湿法冶金（路线族占位）",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": null,
+        "operator_hourly_rate": {
+          "rate": null,
+          "rate_uncertainty": {
+            "std": null,
+            "max": null,
+            "min": null
+          }
+        },
+        "plant_products": {},
+        "variable_opex_inputs": {
+          "battery_packs": {
+            "consumption": 33333.333333333336,
+            "price": null,
+            "price_uncertainty": {
+              "std": null,
+              "max": null,
+              "min": null
+            }
+          },
+          "electricity": {
+            "consumption": null,
+            "price": null,
+            "price_uncertainty": {
+              "std": null,
+              "max": null,
+              "min": null
+            }
+          }
+        },
+        "operators_hired": null
+      }
+    },
+    {
+      "name": "直接火法冶金（路线族占位）",
+      "equipment": [],
+      "plant": {
+        "plant_name": "直接火法冶金（路线族占位）",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": null,
+        "operator_hourly_rate": {
+          "rate": null,
+          "rate_uncertainty": {
+            "std": null,
+            "max": null,
+            "min": null
+          }
+        },
+        "plant_products": {},
+        "variable_opex_inputs": {
+          "battery_packs": {
+            "consumption": 33333.333333333336,
+            "price": null,
+            "price_uncertainty": {
+              "std": null,
+              "max": null,
+              "min": null
+            }
+          },
+          "electricity": {
+            "consumption": null,
+            "price": null,
+            "price_uncertainty": {
+              "std": null,
+              "max": null,
+              "min": null
+            }
+          }
+        },
+        "operators_hired": null
+      }
+    },
+    {
+      "name": "预处理＋火法冶金（路线族占位）",
+      "equipment": [],
+      "plant": {
+        "plant_name": "预处理＋火法冶金（路线族占位）",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": null,
+        "operator_hourly_rate": {
+          "rate": null,
+          "rate_uncertainty": {
+            "std": null,
+            "max": null,
+            "min": null
+          }
+        },
+        "plant_products": {},
+        "variable_opex_inputs": {
+          "battery_packs": {
+            "consumption": 33333.333333333336,
+            "price": null,
+            "price_uncertainty": {
+              "std": null,
+              "max": null,
+              "min": null
+            }
+          },
+          "electricity": {
+            "consumption": null,
+            "price": null,
+            "price_uncertainty": {
+              "std": null,
+              "max": null,
+              "min": null
+            }
+          }
+        },
+        "operators_hired": null
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "direct_costs": {
+      "run": false,
+      "args": {
+        "pct": false
+      }
+    },
+    "fixed_capital": {
+      "run": false,
+      "args": {
+        "additional_capex": true
+      }
+    },
+    "fixed_opex": {
+      "run": false
+    },
+    "variable_opex": {
+      "run": false
+    },
+    "levelized_cost": {
+      "run": false
+    },
+    "cash_flow": {
+      "run": false
+    },
+    "sensitivity": {
+      "run": false,
+      "cases": [],
+      "plants": []
+    },
+    "tornado": {
+      "run": false,
+      "args": {
+        "plus_minus_value": 0.5,
+        "metric": "LCOP"
+      },
+      "plants": []
+    },
+    "monte_carlo": {
+      "run": false,
+      "args": {
+        "num_samples": 100000,
+        "batch_size": 10000,
+        "additional_capex": true,
+        "random_seed": 42
+      },
+      "metric": [
+        "LCOP"
+      ],
+      "plot_args": {
+        "bins": 30,
+        "label": ""
+      },
+      "plot_inputs": {
+        "category": "economic"
+      },
+      "plants": []
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": false,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

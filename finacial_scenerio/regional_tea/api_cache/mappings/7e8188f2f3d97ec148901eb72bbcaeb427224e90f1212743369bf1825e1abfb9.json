@@ -1,0 +1,10 @@
+{
+  "digest": "7e8188f2f3d97ec148901eb72bbcaeb427224e90f1212743369bf1825e1abfb9",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.0,
+    "reason": "目录中没有膦基催化剂或语义匹配的商品，不能用其他化学品替代。",
+    "conversion_proxy": null
+  }
+}

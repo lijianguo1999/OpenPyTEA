@@ -1,0 +1,117 @@
+{
+  "digest": "43fa54304b51539cfa9450ec2388ee003ad66ff44212038577594e6d12fa28c7",
+  "model": "gpt-6-astra",
+  "returned": "gpt-6-astra",
+  "result": {
+    "R01/BOF_tailgas_kg": {
+      "kind": "input",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 4,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "单价依赖理想化化学计量和55–100 mol% CO中点；未说明尾气组成及由CO含量换算尾气质量的依据，给定热值和价格也不足以复现该数值。commodity为空，商品映射待核；未计损失、压缩和吹扫。"
+    },
+    "R01/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 5,
+        "S": 5,
+        "B": 5
+      },
+      "reason": "仅标为引擎汇总，无工程估算依据、范围或资本边界，金额无法独立核验。"
+    },
+    "R01/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 5,
+        "S": 5,
+        "B": 5
+      },
+      "reason": "仅标为引擎汇总，缺少费用构成和年度口径依据，无法核验是否为完整年度固定费用。"
+    },
+    "R02/wind_electricity_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "风电报价按GJ换算为kWh的过程可复核；quantity采用理论制氢耗电，未披露的非电解用电未计。commodity为空，电力商品映射待核。"
+    },
+    "R02/captured_CO2_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "捕集报价由EUR/t换算为EUR/kg可复核；quantity为理论化学计量用量。commodity为空，捕集服务与CO₂实物投入的映射需确认；损失、循环及捕集公用工程未披露。"
+    },
+    "R02/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 5,
+        "S": 5,
+        "B": 5
+      },
+      "reason": "仅标为引擎汇总，无工程估算依据、范围或资本边界，金额无法独立核验。"
+    },
+    "R02/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 5,
+        "S": 5,
+        "B": 5
+      },
+      "reason": "仅标为引擎汇总，缺少费用构成和年度口径依据，无法核验是否为完整年度固定费用。"
+    },
+    "R03/biomass_syngas_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "120.35 EUR/t换算为0.12035 EUR/kg可复核；quantity依赖代表性H₂:CO比例和理想化化学计量。commodity为空，合成气商品映射待核；未披露实际收率、损失和循环。"
+    },
+    "R03/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 5,
+        "S": 5,
+        "B": 5
+      },
+      "reason": "仅标为引擎汇总，无工程估算依据、范围或资本边界，金额无法独立核验。"
+    },
+    "R03/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 5,
+        "S": 5,
+        "B": 5
+      },
+      "reason": "仅标为引擎汇总，缺少费用构成和年度口径依据，无法核验是否为完整年度固定费用。"
+    }
+  }
+}

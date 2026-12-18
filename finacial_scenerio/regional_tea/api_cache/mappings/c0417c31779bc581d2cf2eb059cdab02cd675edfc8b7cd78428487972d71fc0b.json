@@ -1,0 +1,10 @@
+{
+  "digest": "c0417c31779bc581d2cf2eb059cdab02cd675edfc8b7cd78428487972d71fc0b",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "该参数表示按运行日记账的年度未拆分运营成本，不是目录中的商品或物耗；目录没有与“运行日”匹配的商品。",
+    "conversion_proxy": null
+  }
+}

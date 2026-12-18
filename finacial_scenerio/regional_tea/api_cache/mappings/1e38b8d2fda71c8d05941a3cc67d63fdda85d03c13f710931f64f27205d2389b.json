@@ -1,0 +1,10 @@
+{
+  "digest": "1e38b8d2fda71c8d05941a3cc67d63fdda85d03c13f710931f64f27205d2389b",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 1.0,
+    "reason": "参数明确指天然气，与目录中的 natural_gas 匹配。目录支持 kWh，与模型单位 MWh 同属能量维度，1 MWh = 1000 kWh，仅需单位倍率换算，无需物性换算代理。",
+    "conversion_proxy": null
+  }
+}

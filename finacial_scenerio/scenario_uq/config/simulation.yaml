@@ -1,0 +1,15 @@
+year: 2024
+samples: 20000
+seed: 42
+regions:
+  CN-JS:
+    name: 江苏
+    country: China
+    tariff: 江苏省/工商业用电/两部制/110千伏
+    cny_per_usd: 7.19749110789916
+    fx_source: https://api.worldbank.org/v2/country/CHN/indicator/PA.NUS.FCRF?date=2024&format=json
+  EU-DEU:
+    name: 德国
+    country: Germany
+    tariff: IG
+    fx_source: economic_scenarios.sqlite scenarios.usd_per_eur

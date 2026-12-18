@@ -1,0 +1,10 @@
+{
+  "digest": "9007293d9ac80b8516f30aac24499917f9247e46dca693151224d4269c9a11a5",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数为劳动力成本（原币金额），而目录仅包含商品及能源，未提供劳动力商品；论文依据列出的原料和公用工程成本也不能映射为劳动力。",
+    "conversion_proxy": null
+  }
+}

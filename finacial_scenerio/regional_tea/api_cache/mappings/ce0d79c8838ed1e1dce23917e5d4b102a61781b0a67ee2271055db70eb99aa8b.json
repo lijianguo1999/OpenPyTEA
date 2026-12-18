@@ -1,0 +1,10 @@
+{
+  "digest": "ce0d79c8838ed1e1dce23917e5d4b102a61781b0a67ee2271055db70eb99aa8b",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "该参数是未分配的欧元金额，不是目录中的经济商品；目录不含货币商品，不能映射为任何商品。",
+    "conversion_proxy": null
+  }
+}

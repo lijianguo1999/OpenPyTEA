@@ -1,0 +1,10 @@
+{
+  "digest": "4d710614b995a7d1b7891985f34e73f796799ca531dbdbed1357683e0470d239",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "carbon_dioxide",
+    "confidence": 0.98,
+    "reason": "参数明确指向 CO₂，但目标单位为 year，表示年度费用而非商品数量单位；目录中的 CO₂商品单位为 kg，无法依据可靠物性将 kg 换算为 year，因此不能提供有效价格单位换算。",
+    "conversion_proxy": null
+  }
+}

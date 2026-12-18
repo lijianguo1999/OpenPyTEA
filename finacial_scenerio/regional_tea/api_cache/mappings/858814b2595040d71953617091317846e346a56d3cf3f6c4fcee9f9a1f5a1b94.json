@@ -1,0 +1,10 @@
+{
+  "digest": "858814b2595040d71953617091317846e346a56d3cf3f6c4fcee9f9a1f5a1b94",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数表示水（PEM电解用水），目录中没有水或可合理替代的水商品。",
+    "conversion_proxy": null
+  }
+}

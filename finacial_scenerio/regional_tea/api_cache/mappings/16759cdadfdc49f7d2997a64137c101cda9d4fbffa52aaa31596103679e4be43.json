@@ -1,0 +1,10 @@
+{
+  "digest": "16759cdadfdc49f7d2997a64137c101cda9d4fbffa52aaa31596103679e4be43",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "目录中没有水、去离子水或可合理代理水的商品；现有商品与参数语义不匹配。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "550317f694370e4620cf05f5474ff20ad9e072e5a2a7dda18ef30f3e240db971",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 1.0,
+    "reason": "参数明确为天然气能量，目录中有天然气，且支持的报价单位 kWh 与目标单位 MWh 同属能量维度。",
+    "conversion_proxy": null
+  }
+}

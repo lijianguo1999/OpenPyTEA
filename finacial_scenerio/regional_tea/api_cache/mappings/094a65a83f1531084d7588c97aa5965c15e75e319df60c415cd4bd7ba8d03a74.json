@@ -1,0 +1,10 @@
+{
+  "digest": "094a65a83f1531084d7588c97aa5965c15e75e319df60c415cd4bd7ba8d03a74",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数指高压蒸汽，目录中没有蒸汽或其他可合理代理的蒸汽商品；天然气等燃料与蒸汽语义不匹配，因此不能映射。",
+    "conversion_proxy": null
+  }
+}

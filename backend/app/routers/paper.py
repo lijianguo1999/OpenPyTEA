@@ -39,7 +39,7 @@ def _load_local_env() -> None:
             os.environ[key] = value
 
 
-def _extract_pdf_text(data: bytes) -> str:
+def _extract_pdf_text(data: bytes, limit: int | None = MAX_PAPER_CHARS) -> str:
     try:
         reader = PdfReader(__import__("io").BytesIO(data))
         pages = []
@@ -54,7 +54,7 @@ def _extract_pdf_text(data: bytes) -> str:
             status_code=422,
             detail="No selectable text found. Scanned PDFs need OCR before import.",
         )
-    return "\n\n".join(pages)[:MAX_PAPER_CHARS]
+    return "\n\n".join(pages)[:limit]
 
 
 def _stream_chat_completion(base_url: str, model: str, api_key: str,
@@ -176,9 +176,8 @@ PAPER TEXT (page markers are included):
     return {"draft": draft, "model": model, "notice": "Paper text was sent to the configured LLM API for extraction. Review every field before adding plants."}
 
 
-@router.post("/confirm")
-def confirm_paper_draft(data: dict):
-    """Validate a reviewed draft and add its routes to the open project."""
+def prepare_paper_draft(data: dict):
+    """Build and calculate all routes without writing to the open project."""
     draft = data.get("draft")
     if not isinstance(draft, dict) or not isinstance(draft.get("plants"), list) or not draft["plants"]:
         raise HTTPException(status_code=400, detail="Draft must contain at least one plant")
@@ -218,10 +217,17 @@ def confirm_paper_draft(data: dict):
             }
             candidate = Plant({**config, "equipment": built})
             candidate.calculate_all()
-        except (ValidationError, KeyError, ValueError, TypeError) as exc:
+        except (ValidationError, KeyError, ValueError, TypeError, ArithmeticError, IndexError, AttributeError) as exc:
             raise HTTPException(status_code=400, detail=f"Route {i} is not runnable: {exc}") from exc
         prepared.append((equipment_specs, config))
 
+    return prepared
+
+
+@router.post("/confirm")
+def confirm_paper_draft(data: dict):
+    """Validate a reviewed draft and add its routes to the open project."""
+    prepared = prepare_paper_draft(data)
     project_store.ensure_project()
     for equipment, config in prepared:
         project_store.add_plant(config["plant_name"], equipment, config)

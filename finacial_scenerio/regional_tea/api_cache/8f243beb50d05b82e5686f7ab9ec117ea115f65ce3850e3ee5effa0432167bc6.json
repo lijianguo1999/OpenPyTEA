@@ -1,0 +1,84 @@
+{
+  "digest": "8f243beb50d05b82e5686f7ab9ec117ea115f65ce3850e3ee5effa0432167bc6",
+  "model": "gpt-6-astra",
+  "returned": "gpt-6-astra",
+  "result": {
+    "R01/CO2_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 2
+      },
+      "reason": "physical_input及CO2映射成立；零单价来自基准情景，不采用盈亏平衡负价格。纯度、交付条件及所列数量的物耗依据和期间未明确，且无可核验页码。"
+    },
+    "R01/H2_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 1
+      },
+      "reason": "physical_input及hydrogen映射成立，吨价换算为千克价正确；制氢位于路线边界外，按外购氢处理一致。纯度、交付条件及所列物耗数量和期间缺少证据，无可核验页码。"
+    },
+    "R01/electricity_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 2,
+        "B": 2
+      },
+      "reason": "physical_input及electricity映射成立，MWh至kWh换算正确，尾数属于浮点误差。需区分2015年项目基准电价与2014年币值基年，二者换基处理未展示；所列用电量及期间无证据，无可核验页码。"
+    },
+    "R01/water_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 4,
+        "B": 3
+      },
+      "reason": "physical_input成立，吨价至千克价换算正确；commodity不宜为空，可映射water并注明主要来自电厂加压水系统。补给水与冷却水未分项，不能据此视为统一水质或完整供水边界；所列物耗及期间无证据，无可核验页码。"
+    },
+    "R01/unsplit_variable_cost_operating_day": {
+      "kind": "residual",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 2,
+        "B": 3
+      },
+      "reason": "年度差额减法成立；daily_amount属于金额记账，commodity为空合理，quantity为1仅是每运行日记账单位。日金额尚需年运行日数支持；该项仅表示未分配差额，不能当作物理单价或据此推定组成。"
+    },
+    "R01/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 3,
+        "C": 2,
+        "S": 2,
+        "B": 1
+      },
+      "reason": "属于固定资本工程估算，commodity为空、无物耗数量合理；金额与表列200 M EUR一致，尾数为浮点误差。包含ISBL、OSBL、工程及预备费，明确排除另列营运资金；无分期追加投资证据，表值已取整且无可核验页码。"
+    },
+    "R01/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 2,
+        "B": 2
+      },
+      "reason": "属于年度固定费用总额，economic_type可标annual，commodity为空合理。所列精确金额虽可四舍五入为11 M EUR/year，但不能仅由表列取整值核实；保留含营运资金利息的作者口径，使用时须防止与融资费用重复计入，无可核验页码。"
+    }
+  }
+}

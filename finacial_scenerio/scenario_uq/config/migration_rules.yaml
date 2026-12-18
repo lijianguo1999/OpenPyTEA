@@ -1,0 +1,14 @@
+base_year: 2020
+location_factor: 1.0
+cpi: {2020: 118.690501577197, 2021: 124.266413825837, 2022: 134.21120616846, 2023: 139.735793563259, 2024: 143.857336014607}
+source: https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL?date=2020:2024&format=json
+rules:
+  fixed_capital:
+    scores: {T: 2, G: 4}
+    reason: 设备与显式间接费按 CEPCI 更新，建厂地区系数暂取 1
+  fixed_opex:
+    scores: {T: 4, G: 5}
+    reason: 维修、堆更新及保险税费随资本，工资、实验室与管理费按美国 CPI 近似，缺当地工资
+  material:
+    scores: {T: 4, G: 4}
+    reason: 以美国 CPI 更新美元购买力，缺专用价格指数和地区系数

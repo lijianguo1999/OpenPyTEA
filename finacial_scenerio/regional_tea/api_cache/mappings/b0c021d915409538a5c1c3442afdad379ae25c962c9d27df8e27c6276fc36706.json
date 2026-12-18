@@ -1,0 +1,10 @@
+{
+  "digest": "b0c021d915409538a5c1c3442afdad379ae25c962c9d27df8e27c6276fc36706",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有生物质商品；电力和天然气虽有能量相关报价单位，但与生物质语义不匹配。",
+    "conversion_proxy": null
+  }
+}

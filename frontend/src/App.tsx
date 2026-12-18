@@ -14,7 +14,6 @@ import ComparePage from "./pages/ComparePage";
 import { projectComparison } from "./plantSources";
 import WelcomePage from "./pages/WelcomePage";
 import ProjectPage from "./pages/ProjectPage";
-import { openDocs } from "./docs";
 import type {
   CalculationResults, ComparedPlant, ProjectOverview,
 } from "./types";
@@ -84,7 +83,6 @@ function App() {
       return { ...cur, ...patch, analysis: { ...cur.analysis, ...patch.analysis } };
     });
   }, []);
-  const [brandOpen, setBrandOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem("openpytea-theme");
@@ -753,25 +751,6 @@ function App() {
       {loadingBanner}
       {closeConfirmModal}
       <header className="header">
-        {/* Browser development has no native menu, so keep a compact docs menu. */}
-        {!inTauri && (
-          <div className="brand-menu">
-            <button className="brand-button" onClick={() => setBrandOpen((o) => !o)}>
-              Documentation
-            </button>
-            {brandOpen && (
-              <>
-                <div className="dropdown-backdrop" onClick={() => setBrandOpen(false)} />
-                <div className="dropdown-menu">
-                  <button className="dropdown-item" onClick={() => { setBrandOpen(false); openDocs(); }}>
-                    <span className="dropdown-item-title">User documentation</span>
-                    <span className="dropdown-item-desc">User guide, tutorials and API reference</span>
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        )}
         <nav className="tabs">
           {TABS.map((t) => (
             <button key={t} className={tab === t ? "tab active" : "tab"} onClick={() => setTab(t)}>

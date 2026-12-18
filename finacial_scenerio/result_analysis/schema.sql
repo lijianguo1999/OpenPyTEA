@@ -1,0 +1,10 @@
+CREATE TABLE batch_runs(tag TEXT PRIMARY KEY, paper_id TEXT,year INT,metadata TEXT);
+CREATE TABLE regions(id TEXT PRIMARY KEY,name TEXT,status TEXT,reason TEXT,payload TEXT);
+CREATE TABLE scenario_results(region TEXT,route TEXT,experiment TEXT,mean REAL,std REAL,cv REAL,p05 REAL,p50 REAL,p95 REAL,n INT, PRIMARY KEY(region,route,experiment));
+CREATE TABLE technology_comparisons(region TEXT,experiment TEXT,prob_gap_lower REAL,p05 REAL,p50 REAL,p95 REAL,ties INT,PRIMARY KEY(region,experiment));
+CREATE TABLE parameter_sources(region TEXT,route TEXT,parameter TEXT,category TEXT,price REAL,audit TEXT,PRIMARY KEY(region,route,parameter));
+CREATE TABLE metrics(region TEXT,route TEXT,scope TEXT,item TEXT,value REAL,PRIMARY KEY(region,route,scope,item));
+CREATE TABLE sample_files(region TEXT PRIMARY KEY,path TEXT);
+CREATE VIEW cost_components AS SELECT * FROM metrics WHERE scope='cost';
+CREATE VIEW uncertainty_contributions AS SELECT * FROM metrics WHERE scope IN ('shares','drivers');
+CREATE VIEW data_quality AS SELECT * FROM metrics WHERE scope='coverage';

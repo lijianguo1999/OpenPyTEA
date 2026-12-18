@@ -1,0 +1,18 @@
+{
+  "audit_status": "needs_review",
+  "audit_method": "local consistency checks; final API audit skipped",
+  "route_configuration_completeness": "partial",
+  "supported_route_families": [
+    "Pretreatment followed by hydrometallurgy",
+    "Direct pyrometallurgy of battery packs",
+    "Pretreatment followed by pyrometallurgy of black mass"
+  ],
+  "corrections_required": [],
+  "checks": [
+    "Extracted 3 family-level route records without inventing individual configurations.",
+    "Source text contains the reported 24, 8, and 56 route-combination counts."
+  ],
+  "image_followup_required": [
+    "Inspect route flow and technology-code figures to enumerate the 24, 8, and 56 configurations."
+  ]
+}

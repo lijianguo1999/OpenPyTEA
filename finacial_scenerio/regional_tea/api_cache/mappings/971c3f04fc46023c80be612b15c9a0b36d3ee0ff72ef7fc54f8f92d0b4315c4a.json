@@ -1,0 +1,10 @@
+{
+  "digest": "971c3f04fc46023c80be612b15c9a0b36d3ee0ff72ef7fc54f8f92d0b4315c4a",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数是未分配的原币金额（EUR），目录仅包含实物商品及电力，无法匹配；不得从成本倒推实物商品或消耗量。",
+    "conversion_proxy": null
+  }
+}

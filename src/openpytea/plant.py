@@ -1592,6 +1592,8 @@ class Plant:
         cash_flow[:] = gross_profit - tax_paid - capex
 
         # --- Save arrays to instance ---
+        # Retain the resolved schedules for read-only discounted-cost attribution.
+        self.resolved_cost_ramps = (capex_ramp, fixed_ramp, var_ramp)
         self.capital_cost_array = capex
         self.additional_capex_array = additional_capex
         self.side_revenue_array = side_revenue

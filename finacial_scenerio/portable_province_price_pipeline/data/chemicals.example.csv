@@ -1,0 +1,4 @@
+chemical_name,category,role,source_section,price_query_note
+甲醇,溶剂及中间体,input_or_product,示例,
+乙二醇,产品及中间体,product_or_intermediate,示例,
+碳酸钠,电解质及捕集盐,input,示例,

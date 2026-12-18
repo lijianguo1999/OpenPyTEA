@@ -1,0 +1,10 @@
+{
+  "digest": "41930b4a446548cdcacf7bc6e2f84756bdea5e5bc9ec72a4d4d93e01d65be77c",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有水这一商品；其他商品语义不匹配，不能用其替代水。",
+    "conversion_proxy": null
+  }
+}

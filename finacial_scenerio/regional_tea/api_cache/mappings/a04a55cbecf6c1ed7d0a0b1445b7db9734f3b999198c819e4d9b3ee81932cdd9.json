@@ -1,0 +1,10 @@
+{
+  "digest": "a04a55cbecf6c1ed7d0a0b1445b7db9734f3b999198c819e4d9b3ee81932cdd9",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "calcium_carbonate",
+    "confidence": 1.0,
+    "reason": "calcium_carbonate_makeup_kg 明确表示碳酸钙补加量，与目录中的碳酸钙完全匹配。所选商品仅有 kg 报价单位，与模型目标单位 kg 一致，无需物性换算代理；仅计补加量。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "917c69820b88297540be983d27b9fec67507781301674a8887357e8ed29661f4",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "这是公用工程合计年度费用（EUR/年），未提供可归属于目录中某一商品的独立用量；不能据此映射为电力或其他单一商品。",
+    "conversion_proxy": null
+  }
+}

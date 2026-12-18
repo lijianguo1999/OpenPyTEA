@@ -1,0 +1,16 @@
+{
+  "digest": "bc414e5ba79e3665190ef047d92a4deb0c4c7b96137f0a27daf49e32188a7643",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 0.99,
+    "reason": "天然气与参数语义匹配；目录包含直接匹配模型单位的 kWh 报价单位，也包含需按典型低位热值换算的 kg 报价单位。",
+    "conversion_proxy": {
+      "source_unit": "kg",
+      "target_unit": "kWh",
+      "factor": 13.9,
+      "relative_uncertainty": 0.2,
+      "source": "天然气典型低位热值的 API 工程代理；成分因报价而异，采用较宽相对不确定度。"
+    }
+  }
+}

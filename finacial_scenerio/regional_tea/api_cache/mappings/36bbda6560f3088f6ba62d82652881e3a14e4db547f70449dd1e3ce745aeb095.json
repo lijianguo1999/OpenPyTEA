@@ -1,0 +1,10 @@
+{
+  "digest": "36bbda6560f3088f6ba62d82652881e3a14e4db547f70449dd1e3ce745aeb095",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数是未拆分的年度公用工程合计成本（EUR/年），目录中没有对应的综合公用工程商品；目标单位 year 也不是可匹配的商品报价单位。",
+    "conversion_proxy": null
+  }
+}

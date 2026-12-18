@@ -1,0 +1,145 @@
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+Electricity prices for non-household consumers - bi-annual data [nrg_pc_205$defaultview],,,,,,,
+Open product page,Open in Data Browser,,,,,,
+Description: ,"Bi-annual statistics on real invoiced electricity prices charged to final non-household (industrial) consumers, classified by annual consumption bands IA–IG and by three tax levels, in line with Eurostat methodology and Regulation (EU) 2016/1952.",,,,,,
+,,,,,,,
+Last update of data: ,,,19/10/2026 11:00,,,,
+Last change of data structure: ,,,05/10/2026 23:00,,,,
+,,,,,,,
+,Institutional source(s),,,,,,
+,,Eurostat,,,,,
+,,,,,,,
+,Source dataset(s),,,,,,
+,,This data product is extracted from the following source datasets,,,,,
+,,nrg_pc_205,Electricity prices for non-household consumers - bi-annual data,Open product page,Open in Data Browser,,
+,Contents,Time frequency,Standard international energy product classification (SIEC),Energy consumption,Unit of measure,Taxes,Currency
+,Sheet 1,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 1,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 2,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 2,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 3,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 3,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 4,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 4,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 5,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 5,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 6,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 6,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 7,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 7,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 8,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 8,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 9,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 9,"Half-yearly, semesterly",Electricity,Consumption less than 20 MWh - band IA,Kilowatt-hour,All taxes and levies included,National currency
+,Sheet 10,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 10,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 11,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 11,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 12,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 12,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 13,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 13,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 14,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 14,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 15,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 15,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 16,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 16,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 17,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 17,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 18,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 18,"Half-yearly, semesterly",Electricity,Consumption from 20 MWh to 499 MWh - band IB,Kilowatt-hour,All taxes and levies included,National currency
+,Sheet 19,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 19,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 20,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 20,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 21,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 21,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 22,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 22,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 23,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 23,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 24,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 24,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 25,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 25,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 26,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 26,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 27,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 27,"Half-yearly, semesterly",Electricity,Consumption from 500 MWh to 1 999 MWh - band IC,Kilowatt-hour,All taxes and levies included,National currency
+,Sheet 28,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 28,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 29,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 29,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 30,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 30,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 31,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 31,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 32,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 32,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 33,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 33,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 34,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 34,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 35,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 35,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 36,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 36,"Half-yearly, semesterly",Electricity,Consumption from 2 000 MWh to 19 999 MWh - band ID,Kilowatt-hour,All taxes and levies included,National currency
+,Sheet 37,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 37,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 38,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 38,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 39,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 39,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 40,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 40,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 41,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 41,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 42,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 42,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 43,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 43,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 44,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 44,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 45,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 45,"Half-yearly, semesterly",Electricity,Consumption from 20 000 MWh to 69 999 MWh - band IE,Kilowatt-hour,All taxes and levies included,National currency
+,Sheet 46,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 46,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 47,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 47,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 48,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 48,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 49,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 49,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 50,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 50,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 51,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 51,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 52,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 52,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 53,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 53,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 54,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 54,"Half-yearly, semesterly",Electricity,Consumption from 70 000 MWh to 149 999 MWh - band IF,Kilowatt-hour,All taxes and levies included,National currency
+,Sheet 55,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding taxes and levies,Euro
+,Flags 55,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding taxes and levies,Euro
+,Sheet 56,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Flags 56,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding taxes and levies,Purchasing Power Standard
+,Sheet 57,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding taxes and levies,National currency
+,Flags 57,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding taxes and levies,National currency
+,Sheet 58,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Flags 58,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Euro
+,Sheet 59,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Flags 59,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,Purchasing Power Standard
+,Sheet 60,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Flags 60,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,Excluding VAT and other recoverable taxes and levies,National currency
+,Sheet 61,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,All taxes and levies included,Euro
+,Flags 61,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,All taxes and levies included,Euro
+,Sheet 62,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Flags 62,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,All taxes and levies included,Purchasing Power Standard
+,Sheet 63,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,All taxes and levies included,National currency
+,Flags 63,"Half-yearly, semesterly",Electricity,Consumption 150 000 MWh or over - band IG,Kilowatt-hour,All taxes and levies included,National currency

@@ -1,0 +1,10 @@
+{
+  "digest": "278a7a5f4b134c04a7d00d797ee44887a432a031cf225fc8271498d25483b07a",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数指工艺用水，但目录中没有水这一商品；不能映射到其他商品。",
+    "conversion_proxy": null
+  }
+}

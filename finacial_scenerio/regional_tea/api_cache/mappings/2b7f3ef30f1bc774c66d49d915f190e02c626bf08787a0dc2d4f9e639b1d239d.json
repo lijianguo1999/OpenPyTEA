@@ -1,0 +1,10 @@
+{
+  "digest": "2b7f3ef30f1bc774c66d49d915f190e02c626bf08787a0dc2d4f9e639b1d239d",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有废水处置服务或废水商品；处置费用不对应目录中的任何商品。",
+    "conversion_proxy": null
+  }
+}

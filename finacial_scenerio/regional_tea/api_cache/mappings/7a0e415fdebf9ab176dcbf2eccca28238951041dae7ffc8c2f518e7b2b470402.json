@@ -1,0 +1,10 @@
+{
+  "digest": "7a0e415fdebf9ab176dcbf2eccca28238951041dae7ffc8c2f518e7b2b470402",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "参数 cooling_water_m3 表示以 m3 计量的冷却水，论文依据也给出了水用量及按体积计价的信息。目录中没有冷却水或其他水类商品，无法进行语义匹配。",
+    "conversion_proxy": null
+  }
+}

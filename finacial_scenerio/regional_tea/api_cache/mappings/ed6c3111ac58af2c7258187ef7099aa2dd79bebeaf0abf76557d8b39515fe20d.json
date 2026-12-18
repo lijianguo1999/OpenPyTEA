@@ -1,0 +1,10 @@
+{
+  "digest": "ed6c3111ac58af2c7258187ef7099aa2dd79bebeaf0abf76557d8b39515fe20d",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "该参数表示未分配的年度成本，不是目录中的商品；没有语义匹配的 commodity_id。",
+    "conversion_proxy": null
+  }
+}

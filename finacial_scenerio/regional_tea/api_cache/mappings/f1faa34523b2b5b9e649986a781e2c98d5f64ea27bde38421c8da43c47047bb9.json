@@ -1,0 +1,10 @@
+{
+  "digest": "f1faa34523b2b5b9e649986a781e2c98d5f64ea27bde38421c8da43c47047bb9",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数名称为 labor_EUR，表示劳动力成本；给定目录中没有劳动力或人工服务商品。论文依据列出的 CO₂、环氧乙烷、甲醇、电、热和水等数据与该参数不构成语义匹配，不能据此选择其他商品。",
+    "conversion_proxy": null
+  }
+}

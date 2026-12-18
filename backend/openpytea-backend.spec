@@ -19,6 +19,7 @@ datas = []
 datas += collect_data_files("openpytea")        # cost_correlations.csv, cepci_values.csv
 datas += collect_data_files("scienceplots")     # matplotlib style files used at import time
 datas += [("app/presets", "app/presets")]       # example preset JSONs
+datas += [("app/extraction/resources", "app/extraction/resources")]
 
 # --- hidden imports -------------------------------------------------------
 # Modules dynamically imported by name; PyInstaller's static analyser

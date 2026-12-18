@@ -1,0 +1,10 @@
+{
+  "digest": "3ccdfefb64c5b5297d39c7f76e441c399feea153e78c0ea02f280397e83a901a",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "该参数表示 CO₂ 年度费用（EUR/年），目标单位为 year，不是可映射到目录中 CO₂ 商品的商品数量或单位价格；目录商品单位为 kg，无法据此换算。",
+    "conversion_proxy": null
+  }
+}

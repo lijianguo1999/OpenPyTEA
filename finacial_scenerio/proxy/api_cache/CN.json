@@ -1,0 +1,303 @@
+{
+  "model": "gpt-6-astra",
+  "endpoint": "https://api.claudecode.net.cn/v1/responses",
+  "returned_model": "gpt-6-astra",
+  "created_at": 1797477563,
+  "effort": "high",
+  "digest": "b5a6e1c62f33566c0906eee6a5326a153dfd283327fdc9ab347b21d7cab5e307",
+  "evidence": {
+    "regions": {
+      "CN-AH": "安徽",
+      "CN-BJ": "北京",
+      "CN-CQ": "重庆",
+      "CN-FJ": "福建",
+      "CN-GD": "广东",
+      "CN-GS": "甘肃",
+      "CN-GX": "广西",
+      "CN-GZ": "贵州",
+      "CN-HA": "河南",
+      "CN-HB": "湖北",
+      "CN-HE": "河北",
+      "CN-HI": "海南",
+      "CN-HL": "黑龙江",
+      "CN-HN": "湖南",
+      "CN-JL": "吉林",
+      "CN-JS": "江苏",
+      "CN-JX": "江西",
+      "CN-LN": "辽宁",
+      "CN-NM": "内蒙古",
+      "CN-NX": "宁夏",
+      "CN-QH": "青海",
+      "CN-SC": "四川",
+      "CN-SD": "山东",
+      "CN-SH": "上海",
+      "CN-SN": "陕西",
+      "CN-SX": "山西",
+      "CN-TJ": "天津",
+      "CN-XJ": "新疆",
+      "CN-XZ": "西藏",
+      "CN-YN": "云南",
+      "CN-ZJ": "浙江"
+    },
+    "candidates": {
+      "electricity": {
+        "2021": [
+          "CN-HA",
+          "CN-HB",
+          "CN-HI",
+          "CN-JS",
+          "CN-JX",
+          "CN-NX",
+          "CN-SC",
+          "CN-XJ",
+          "CN-ZJ"
+        ],
+        "2022": [
+          "CN-HA",
+          "CN-HB",
+          "CN-HI",
+          "CN-JS",
+          "CN-JX",
+          "CN-NX",
+          "CN-SC",
+          "CN-XJ",
+          "CN-ZJ"
+        ],
+        "2023": [
+          "CN-HA",
+          "CN-HB",
+          "CN-HI",
+          "CN-JS",
+          "CN-JX",
+          "CN-NX",
+          "CN-SC",
+          "CN-XJ",
+          "CN-ZJ"
+        ],
+        "2024": [
+          "CN-HA",
+          "CN-HB",
+          "CN-HI",
+          "CN-JS",
+          "CN-JX",
+          "CN-NX",
+          "CN-SC",
+          "CN-XJ",
+          "CN-ZJ"
+        ]
+      }
+    },
+    "missing": {
+      "electricity/CN-AH": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-BJ": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-CQ": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-FJ": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-GS": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-GX": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-GZ": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-HE": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-HL": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-HN": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-JL": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-QH": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-SH": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-SX": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-XZ": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/CN-YN": [
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    }
+  },
+  "result": {
+    "electricity/CN-AH": {
+      "method": "donor",
+      "donor": "CN-HB",
+      "G": 4,
+      "S": 1,
+      "reason": "华中电网与工业负荷较近，110kV两部制相符；省内电源结构仍有差异"
+    },
+    "electricity/CN-BJ": {
+      "method": "median",
+      "donor": null,
+      "G": 5,
+      "S": 1,
+      "reason": "京津冀可比候选缺失且首都负荷特殊，采用各年候选池中位数；市场差异较大"
+    },
+    "electricity/CN-CQ": {
+      "method": "donor",
+      "donor": "CN-SC",
+      "G": 4,
+      "S": 1,
+      "reason": "西南电网和水电型供电较接近，工业负荷可比；重庆负荷与电源结构仍不同"
+    },
+    "electricity/CN-FJ": {
+      "method": "donor",
+      "donor": "CN-ZJ",
+      "G": 4,
+      "S": 1,
+      "reason": "沿海制造业和东部电网相近，110kV两部制可比；福建电源结构不同"
+    },
+    "electricity/CN-GS": {
+      "method": "donor",
+      "donor": "CN-NX",
+      "G": 4,
+      "S": 1,
+      "reason": "西北电网与大工业负荷相近；电源结构和输电条件仍有差异"
+    },
+    "electricity/CN-GX": {
+      "method": "median",
+      "donor": null,
+      "G": 5,
+      "S": 1,
+      "reason": "缺少华南主工业省可比候选，采用各年候选池中位数；区域电源市场差异较大"
+    },
+    "electricity/CN-GZ": {
+      "method": "donor",
+      "donor": "CN-SC",
+      "G": 4,
+      "S": 1,
+      "reason": "西南工业负荷相近，但四川水电、贵州煤电结构不同，运输条件也有差异"
+    },
+    "electricity/CN-HE": {
+      "method": "donor",
+      "donor": "CN-HA",
+      "G": 4,
+      "S": 1,
+      "reason": "北中部工业负荷和煤电市场相近；河北沿海负荷及区域市场仍有差异"
+    },
+    "electricity/CN-HL": {
+      "method": "median",
+      "donor": null,
+      "G": 5,
+      "S": 1,
+      "reason": "东北可比候选不足，采用各年候选池中位数；严寒负荷与供电结构未校正"
+    },
+    "electricity/CN-HN": {
+      "method": "donor",
+      "donor": "CN-HB",
+      "G": 4,
+      "S": 1,
+      "reason": "华中电网与水电工业负荷较近，110kV两部制相符；省域市场仍不同"
+    },
+    "electricity/CN-JL": {
+      "method": "median",
+      "donor": null,
+      "G": 5,
+      "S": 1,
+      "reason": "东北候选缺少可靠同类地区，采用各年候选池中位数；严寒及工业结构差异较大"
+    },
+    "electricity/CN-QH": {
+      "method": "donor",
+      "donor": "CN-NX",
+      "G": 4,
+      "S": 1,
+      "reason": "西北电网和高耗能工业较接近；青海高原供电、负荷与输电条件更特殊"
+    },
+    "electricity/CN-SH": {
+      "method": "donor",
+      "donor": "CN-ZJ",
+      "G": 4,
+      "S": 1,
+      "reason": "东部沿海制造业和电网市场相近，110kV两部制相符；上海城市负荷更特殊"
+    },
+    "electricity/CN-SX": {
+      "method": "donor",
+      "donor": "CN-NX",
+      "G": 4,
+      "S": 1,
+      "reason": "煤电型西北工业市场较接近，适合高耗能负荷；省间电价和输电条件有差异"
+    },
+    "electricity/CN-XZ": {
+      "method": "median",
+      "donor": null,
+      "G": 5,
+      "S": 1,
+      "reason": "高原供电与运输条件独特，候选缺少可靠可比地区，采用各年候选池中位数"
+    },
+    "electricity/CN-YN": {
+      "method": "donor",
+      "donor": "CN-SC",
+      "G": 4,
+      "S": 1,
+      "reason": "西南水电和工业负荷较接近；云南电源结构、负荷及输电条件仍有差异"
+    }
+  }
+}

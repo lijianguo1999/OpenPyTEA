@@ -1,0 +1,9 @@
+electricity_kWh:
+  default: electricity
+co2_kg:
+  CN-JS: carbon_dioxide_liquid
+  EU-DEU: carbon_dioxide
+activated_charcoal_norit_kg:
+  default: activated_carbon
+deionized_water_m3:
+  default: deionized_water

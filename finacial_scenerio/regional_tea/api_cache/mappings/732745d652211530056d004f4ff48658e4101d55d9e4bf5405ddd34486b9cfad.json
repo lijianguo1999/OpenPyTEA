@@ -1,0 +1,10 @@
+{
+  "digest": "732745d652211530056d004f4ff48658e4101d55d9e4bf5405ddd34486b9cfad",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "“labor_EUR”表示以欧元计的劳动成本，但给定依据仅列出原料、公用工程及其价格，没有劳动投入或工资信息；目录中也没有与劳动成本语义匹配的商品。",
+    "conversion_proxy": null
+  }
+}

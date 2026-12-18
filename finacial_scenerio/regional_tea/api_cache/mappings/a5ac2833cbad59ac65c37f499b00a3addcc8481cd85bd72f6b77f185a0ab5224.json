@@ -1,0 +1,10 @@
+{
+  "digest": "a5ac2833cbad59ac65c37f499b00a3addcc8481cd85bd72f6b77f185a0ab5224",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "“misc_balance_EUR”表示杂项余额金额，不对应目录中的任何具体商品；不能将其映射为目录中某种物料或公用工程。",
+    "conversion_proxy": null
+  }
+}

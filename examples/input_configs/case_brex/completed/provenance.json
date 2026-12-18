@@ -1,0 +1,1133 @@
+[
+  {
+    "path": "/plants/0/plant/interest_rate",
+    "type": "reported",
+    "page": 19,
+    "quote": "the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "10%换算为小数0.1",
+    "value": 0.1
+  },
+  {
+    "path": "/plants/1/plant/interest_rate",
+    "type": "reported",
+    "page": 19,
+    "quote": "the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "10%换算为小数0.1",
+    "value": 0.1
+  },
+  {
+    "path": "/plants/2/plant/interest_rate",
+    "type": "reported",
+    "page": 19,
+    "quote": "the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "10%换算为小数0.1",
+    "value": 0.1
+  },
+  {
+    "path": "/plants/0/plant/plant_utilization",
+    "type": "calculated",
+    "page": 19,
+    "quote": "Annual operating time is set at 7,200 hours.",
+    "basis": "7,200÷(365×24)=0.8219178082，无量纲",
+    "value": 0.8219178082
+  },
+  {
+    "path": "/plants/1/plant/plant_utilization",
+    "type": "calculated",
+    "page": 19,
+    "quote": "Annual operating time is set at 7,200 hours.",
+    "basis": "7,200÷(365×24)=0.8219178082，无量纲",
+    "value": 0.8219178082
+  },
+  {
+    "path": "/plants/2/plant/plant_utilization",
+    "type": "calculated",
+    "page": 19,
+    "quote": "Annual operating time is set at 7,200 hours.",
+    "basis": "7,200÷(365×24)=0.8219178082，无量纲",
+    "value": 0.8219178082
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/battery packs/consumption",
+    "type": "calculated",
+    "page": 19,
+    "quote": "The reference processing capacity is 10 kt/yr... Annual operating time is set at 7,200 hours.",
+    "basis": "10,000 t/yr÷(7,200 h/yr÷24 h/day)=33.3333333333 t/day；按利用率回算约10,000 t/yr",
+    "unit": "t",
+    "value": 33.3333333333
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/battery packs/consumption",
+    "type": "calculated",
+    "page": 19,
+    "quote": "The reference processing capacity is 10 kt/yr... Annual operating time is set at 7,200 hours.",
+    "basis": "10,000 t/yr÷(7,200 h/yr÷24 h/day)=33.3333333333 t/day；按利用率回算约10,000 t/yr",
+    "unit": "t",
+    "value": 33.3333333333
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/battery packs/consumption",
+    "type": "calculated",
+    "page": 19,
+    "quote": "The reference processing capacity is 10 kt/yr... Annual operating time is set at 7,200 hours.",
+    "basis": "10,000 t/yr÷(7,200 h/yr÷24 h/day)=33.3333333333 t/day；按利用率回算约10,000 t/yr",
+    "unit": "t",
+    "value": 33.3333333333
+  },
+  {
+    "path": "/plants/0/plant/currency",
+    "type": "reported",
+    "page": 14,
+    "quote": "Costs and profits are expressed per tonne of black mass for hydrometallurgy and per tonne of battery for pyrometallurgy.",
+    "basis": "金额以$表示，记录为USD；论文摘录未给出价格年份",
+    "value": "USD"
+  },
+  {
+    "path": "/plants/1/plant/currency",
+    "type": "reported",
+    "page": 14,
+    "quote": "Costs and profits are expressed per tonne of black mass for hydrometallurgy and per tonne of battery for pyrometallurgy.",
+    "basis": "金额以$表示，记录为USD；论文摘录未给出价格年份",
+    "value": "USD"
+  },
+  {
+    "path": "/plants/2/plant/currency",
+    "type": "reported",
+    "page": 14,
+    "quote": "Costs and profits are expressed per tonne of black mass for hydrometallurgy and per tonne of battery for pyrometallurgy.",
+    "basis": "金额以$表示，记录为USD；论文摘录未给出价格年份",
+    "value": "USD"
+  },
+  {
+    "path": "/plants/0/equipment/0/name",
+    "type": "engineering_assumption",
+    "value": "Estimated installed capital",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/param",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/process_type",
+    "type": "engineering_assumption",
+    "value": "Solids",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/category",
+    "type": "engineering_assumption",
+    "value": "Other",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/type",
+    "type": "engineering_assumption",
+    "value": "Installed plant",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/material",
+    "type": "engineering_assumption",
+    "value": "Carbon steel",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/purchased_cost",
+    "type": "engineering_assumption",
+    "value": 24492613.156769227,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/cost_year",
+    "type": "engineering_assumption",
+    "value": 2024,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/target_year",
+    "type": "engineering_assumption",
+    "value": 2024,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/material_factor",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/erection_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/instrumentation_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/piping_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/electrical_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/civil_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/structural_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/equipment/0/lagging_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/process_type",
+    "type": "engineering_assumption",
+    "value": "Solids",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/country",
+    "type": "engineering_assumption",
+    "value": "China",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/region",
+    "type": "engineering_assumption",
+    "value": "indigenous",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/project_lifetime",
+    "type": "engineering_assumption",
+    "value": 11,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/tax_rate",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/operator_hourly_rate/rate",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/operators_hired",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/plant_products/battery packs processed/production",
+    "type": "engineering_assumption",
+    "value": 33.3333333333,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/plant_products/battery packs processed/price",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/battery packs/price",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/electricity/consumption",
+    "type": "engineering_assumption",
+    "value": 20833.333333312497,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/electricity/price",
+    "type": "engineering_assumption",
+    "value": 0.08333333333333333,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/硫酸/consumption",
+    "type": "engineering_assumption",
+    "value": 14999.999999984999,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/硫酸/price",
+    "type": "engineering_assumption",
+    "value": 0.2442361111111111,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/caustic/consumption",
+    "type": "engineering_assumption",
+    "value": 4999.999999995,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/caustic/price",
+    "type": "engineering_assumption",
+    "value": 0.3194444444444444,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/lime/consumption",
+    "type": "engineering_assumption",
+    "value": 1666.6666666649999,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/lime/price",
+    "type": "engineering_assumption",
+    "value": 0.10166666666666666,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/loc_factor",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/working_capital",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/capex_ramp/0",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/production_ramp/0",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/production_ramp/1",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_capital_components/osbl",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_capital_components/dne",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_capital_components/contingency",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/supervision_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/direct_salary_overhead",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/laboratory_charges",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/maintenance_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/taxes_insurance_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/rent_of_land_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/environmental_charges",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/operating_supplies",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/interest_working_capital",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/patents_royalties",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/distribution_selling_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/RnD_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/0/plant/fixed_opex_components/general_plant_overhead",
+    "type": "engineering_assumption",
+    "value": 5161544.16654107,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/name",
+    "type": "engineering_assumption",
+    "value": "Estimated installed capital",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/param",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/process_type",
+    "type": "engineering_assumption",
+    "value": "Solids",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/category",
+    "type": "engineering_assumption",
+    "value": "Other",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/type",
+    "type": "engineering_assumption",
+    "value": "Installed plant",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/material",
+    "type": "engineering_assumption",
+    "value": "Carbon steel",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/purchased_cost",
+    "type": "engineering_assumption",
+    "value": 51400655.6427322,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/cost_year",
+    "type": "engineering_assumption",
+    "value": 2024,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/target_year",
+    "type": "engineering_assumption",
+    "value": 2024,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/material_factor",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/erection_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/instrumentation_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/piping_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/electrical_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/civil_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/structural_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/equipment/0/lagging_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/process_type",
+    "type": "engineering_assumption",
+    "value": "Solids",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/country",
+    "type": "engineering_assumption",
+    "value": "China",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/region",
+    "type": "engineering_assumption",
+    "value": "indigenous",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/project_lifetime",
+    "type": "engineering_assumption",
+    "value": 11,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/tax_rate",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/operator_hourly_rate/rate",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/operators_hired",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/plant_products/battery packs processed/production",
+    "type": "engineering_assumption",
+    "value": 33.3333333333,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/plant_products/battery packs processed/price",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/battery packs/price",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/electricity/consumption",
+    "type": "engineering_assumption",
+    "value": 39999.99999996,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/electricity/price",
+    "type": "engineering_assumption",
+    "value": 0.08333333333333333,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/硫酸/consumption",
+    "type": "engineering_assumption",
+    "value": 11666.666666654999,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/硫酸/price",
+    "type": "engineering_assumption",
+    "value": 0.2442361111111111,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/caustic/consumption",
+    "type": "engineering_assumption",
+    "value": 4999.999999995,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/caustic/price",
+    "type": "engineering_assumption",
+    "value": 0.3194444444444444,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/lime/consumption",
+    "type": "engineering_assumption",
+    "value": 2666.666666664,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/lime/price",
+    "type": "engineering_assumption",
+    "value": 0.10166666666666666,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/gas/consumption",
+    "type": "engineering_assumption",
+    "value": 833.3333333324999,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/gas/price",
+    "type": "engineering_assumption",
+    "value": 0.9108055555555555,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/loc_factor",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/working_capital",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/capex_ramp/0",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/production_ramp/0",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/production_ramp/1",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_capital_components/osbl",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_capital_components/dne",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_capital_components/contingency",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/supervision_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/direct_salary_overhead",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/laboratory_charges",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/maintenance_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/taxes_insurance_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/rent_of_land_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/environmental_charges",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/operating_supplies",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/interest_working_capital",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/patents_royalties",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/distribution_selling_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/RnD_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/1/plant/fixed_opex_components/general_plant_overhead",
+    "type": "engineering_assumption",
+    "value": 8445752.22201671,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/name",
+    "type": "engineering_assumption",
+    "value": "Estimated installed capital",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/param",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/process_type",
+    "type": "engineering_assumption",
+    "value": "Solids",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/category",
+    "type": "engineering_assumption",
+    "value": "Other",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/type",
+    "type": "engineering_assumption",
+    "value": "Installed plant",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/material",
+    "type": "engineering_assumption",
+    "value": "Carbon steel",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/purchased_cost",
+    "type": "engineering_assumption",
+    "value": 41705327.543889865,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/cost_year",
+    "type": "engineering_assumption",
+    "value": 2024,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/target_year",
+    "type": "engineering_assumption",
+    "value": 2024,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/material_factor",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/erection_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/instrumentation_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/piping_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/electrical_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/civil_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/structural_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/equipment/0/lagging_factor",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/process_type",
+    "type": "engineering_assumption",
+    "value": "Solids",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/country",
+    "type": "engineering_assumption",
+    "value": "China",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/region",
+    "type": "engineering_assumption",
+    "value": "indigenous",
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/project_lifetime",
+    "type": "engineering_assumption",
+    "value": 11,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/tax_rate",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/operator_hourly_rate/rate",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/operators_hired",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/plant_products/battery packs processed/production",
+    "type": "engineering_assumption",
+    "value": 33.3333333333,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/plant_products/battery packs processed/price",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/battery packs/price",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/electricity/consumption",
+    "type": "engineering_assumption",
+    "value": 36666.66666662999,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/electricity/price",
+    "type": "engineering_assumption",
+    "value": 0.08333333333333333,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/硫酸/consumption",
+    "type": "engineering_assumption",
+    "value": 5833.3333333274995,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/硫酸/price",
+    "type": "engineering_assumption",
+    "value": 0.2442361111111111,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/caustic/consumption",
+    "type": "engineering_assumption",
+    "value": 2499.9999999975,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/caustic/price",
+    "type": "engineering_assumption",
+    "value": 0.3194444444444444,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/lime/consumption",
+    "type": "engineering_assumption",
+    "value": 1333.333333332,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/lime/price",
+    "type": "engineering_assumption",
+    "value": 0.10166666666666666,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/gas/consumption",
+    "type": "engineering_assumption",
+    "value": 416.66666666624997,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/gas/price",
+    "type": "engineering_assumption",
+    "value": 0.9108055555555555,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/loc_factor",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/working_capital",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/capex_ramp/0",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/production_ramp/0",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/production_ramp/1",
+    "type": "engineering_assumption",
+    "value": 1,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_capital_components/osbl",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_capital_components/dne",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_capital_components/contingency",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/supervision_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/direct_salary_overhead",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/laboratory_charges",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/maintenance_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/taxes_insurance_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/rent_of_land_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/environmental_charges",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/operating_supplies",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/interest_working_capital",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/patents_royalties",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/distribution_selling_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/RnD_costs",
+    "type": "engineering_assumption",
+    "value": 0,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  },
+  {
+    "path": "/plants/2/plant/fixed_opex_components/general_plant_overhead",
+    "type": "engineering_assumption",
+    "value": 6743469.444280355,
+    "basis": "代理值，见本版本工程估算说明与 BREX 图 3a、4a、4e。"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "scenarios": [
+    {
+      "id": "CN:上海:2021",
+      "region": "",
+      "fx": {
+        "CNY": 0.1388888888888889
+      },
+      "fx_note": "Assumed 7.20 CNY/USD",
+      "quotes": {},
+      "overrides": {},
+      "proxies": {
+        "硫酸": "Estimated acid price proxy; grade unverified"
+      },
+      "retain_base": true
+    },
+    {
+      "id": "CN:北京:2023",
+      "region": "",
+      "fx": {
+        "CNY": 0.1388888888888889
+      },
+      "fx_note": "Assumed 7.20 CNY/USD",
+      "quotes": {},
+      "overrides": {},
+      "proxies": {
+        "硫酸": "Estimated acid price proxy; grade unverified"
+      },
+      "retain_base": true
+    }
+  ],
+  "route_details": {
+    "0": {
+      "currency": "USD",
+      "product_unit": "t",
+      "units": {
+        "battery packs": "t",
+        "electricity": "kWh",
+        "硫酸": "kg",
+        "caustic": "kg",
+        "lime": "kg"
+      }
+    },
+    "1": {
+      "currency": "USD",
+      "product_unit": "t",
+      "units": {
+        "battery packs": "t",
+        "electricity": "kWh",
+        "硫酸": "kg",
+        "caustic": "kg",
+        "lime": "kg",
+        "gas": "kg"
+      }
+    },
+    "2": {
+      "currency": "USD",
+      "product_unit": "t",
+      "units": {
+        "battery packs": "t",
+        "electricity": "kWh",
+        "硫酸": "kg",
+        "caustic": "kg",
+        "lime": "kg",
+        "gas": "kg"
+      }
+    }
+  },
+  "finance": {},
+  "indices": [
+    0,
+    1,
+    2
+  ],
+  "estimate": true
+}

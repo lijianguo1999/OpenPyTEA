@@ -1,0 +1,266 @@
+[
+  {
+    "path": "/plants/0/name",
+    "type": "reported",
+    "page": 20,
+    "quote": "These assessments compared 24 pretreatment–hydrometallurgy combinations, 8 direct pyrometallurgy combinations and 56 pretreatment–pyrometallurgy combinations.",
+    "basis": "原文报告24种预处理与湿法冶金组合。第14–16页确认其完整路线边界。按用户确认保留一条路线族占位记录。",
+    "value": "预处理＋湿法冶金（路线族占位，24种组合）"
+  },
+  {
+    "path": "/plants/0/plant/plant_name",
+    "type": "reported",
+    "page": 20,
+    "quote": "24 pretreatment–hydrometallurgy combinations",
+    "basis": "保留24种组合的原文计数，与外层工厂名称一致。",
+    "value": "预处理＋湿法冶金（路线族占位，24种组合）"
+  },
+  {
+    "path": "/plants/0/plant/interest_rate",
+    "type": "author_assumption",
+    "page": 19,
+    "quote": "where the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "作者设定利率10%，按小数写入10/100＝0.1。",
+    "value": 0.1
+  },
+  {
+    "path": "/plants/0/plant/project_lifetime",
+    "type": "author_assumption",
+    "page": 19,
+    "quote": "where the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "项目寿命n为10年，直接写入10。",
+    "value": 10
+  },
+  {
+    "path": "/plants/0/plant/plant_utilization",
+    "type": "calculated",
+    "page": 19,
+    "quote": "Annual operating time is set at 7,200 hours.",
+    "basis": "用户确认7200小时为满负荷运行时间。等效运行300日/年，利用率＝7200/(365×24)＝0.821917808219178，无其他负荷修正。",
+    "value": 0.821917808219178
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/battery packs/consumption",
+    "type": "calculated",
+    "page": 19,
+    "quote": "The reference processing capacity is 10 kt/yr, and capacity analyses span 1–20 kt/yr in increments of 1 kt/yr. Annual operating time is set at 7,200 hours.",
+    "basis": "第14页确认完整路线进料为battery packs。按用户确认的满负荷条件，10 kt/年＝10000000 kg/年，10000000/(7200/24)＝33333.333333333336 kg/运行日。年化回算为10000000 kg/年。",
+    "value": 33333.333333333336
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/battery packs/price",
+    "type": "missing",
+    "page": 20,
+    "quote": "Cfeedstock is the feedstock purchase cost, where applicable.",
+    "basis": "原文定义适用时的进料采购成本，未给出电池包采购单价。后续需按每kg电池包计价。",
+    "value": null
+  },
+  {
+    "path": "/plants/0/plant/variable_opex_inputs/electricity",
+    "type": "reported",
+    "page": 19,
+    "quote": "Regional assessments used corresponding equipment cost coefficients, labour rates, electricity prices and other regional parameters.",
+    "basis": "确认电力属于模型考虑的投入，未披露该路线族的电耗和适用电价，数值留空。",
+    "value": {
+      "consumption": null,
+      "price": null,
+      "price_uncertainty": {
+        "std": null,
+        "max": null,
+        "min": null
+      }
+    }
+  },
+  {
+    "path": "/plants/0/plant/plant_products",
+    "type": "missing",
+    "page": 19,
+    "quote": "When pretreatment is coupled with downstream metallurgical modules, black mass is treated as an intermediate material without a separate revenue contribution.",
+    "basis": "黑粉属于内部物流。未提供该路线族最终可售产品的完整名称、数量及价格，保留空映射。",
+    "value": {}
+  },
+  {
+    "path": "/plants/0/equipment",
+    "type": "missing",
+    "page": 19,
+    "quote": "Equipment purchase costs were estimated using technology-specific scaling relationships or equipment quantities.",
+    "basis": "缺少预处理、浸出、分离及环保设备的逐台计价依据，保留空数组。",
+    "value": []
+  },
+  {
+    "path": "/plants/1/name",
+    "type": "reported",
+    "page": 20,
+    "quote": "8 direct pyrometallurgy combinations",
+    "basis": "原文报告8种直接火法组合。第14–16页确认直接电池包处理属于完整路线。按用户确认保留一条路线族占位记录。",
+    "value": "直接火法冶金（路线族占位，8种组合）"
+  },
+  {
+    "path": "/plants/1/plant/plant_name",
+    "type": "reported",
+    "page": 20,
+    "quote": "8 direct pyrometallurgy combinations",
+    "basis": "保留8种组合的原文计数，与外层工厂名称一致。",
+    "value": "直接火法冶金（路线族占位，8种组合）"
+  },
+  {
+    "path": "/plants/1/plant/interest_rate",
+    "type": "author_assumption",
+    "page": 19,
+    "quote": "where the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "作者设定利率10%，按小数写入10/100＝0.1。",
+    "value": 0.1
+  },
+  {
+    "path": "/plants/1/plant/project_lifetime",
+    "type": "author_assumption",
+    "page": 19,
+    "quote": "where the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "项目寿命n为10年，直接写入10。",
+    "value": 10
+  },
+  {
+    "path": "/plants/1/plant/plant_utilization",
+    "type": "calculated",
+    "page": 19,
+    "quote": "Annual operating time is set at 7,200 hours.",
+    "basis": "用户确认7200小时为满负荷运行时间。等效运行300日/年，利用率＝7200/(365×24)＝0.821917808219178，无其他负荷修正。",
+    "value": 0.821917808219178
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/battery packs/consumption",
+    "type": "calculated",
+    "page": 19,
+    "quote": "The reference processing capacity is 10 kt/yr, and capacity analyses span 1–20 kt/yr in increments of 1 kt/yr. Annual operating time is set at 7,200 hours.",
+    "basis": "第14页确认直接火法使用电池包进料。按用户确认的满负荷条件，10 kt/年＝10000000 kg/年，10000000/(7200/24)＝33333.333333333336 kg/运行日。年化回算为10000000 kg/年。",
+    "value": 33333.333333333336
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/battery packs/price",
+    "type": "missing",
+    "page": 20,
+    "quote": "Cfeedstock is the feedstock purchase cost, where applicable.",
+    "basis": "原文未提供直接火法路线电池包采购单价，价格分母待按kg电池包统一。",
+    "value": null
+  },
+  {
+    "path": "/plants/1/plant/variable_opex_inputs/electricity",
+    "type": "reported",
+    "page": 19,
+    "quote": "Regional assessments used corresponding equipment cost coefficients, labour rates, electricity prices and other regional parameters.",
+    "basis": "确认模型考虑区域电价，缺少直接火法的日耗电量及具体电价，数值留空。",
+    "value": {
+      "consumption": null,
+      "price": null,
+      "price_uncertainty": {
+        "std": null,
+        "max": null,
+        "min": null
+      }
+    }
+  },
+  {
+    "path": "/plants/1/plant/plant_products",
+    "type": "missing",
+    "page": 5,
+    "quote": "redistributing elements into alloys, slags or other products for subsequent recovery.",
+    "basis": "合金及炉渣可能进入后续回收。无法确定8种组合的最终可售品种、主副产品顺序、产量和价格，保留空映射。",
+    "value": {}
+  },
+  {
+    "path": "/plants/1/equipment",
+    "type": "missing",
+    "page": 19,
+    "quote": "Equipment purchase costs were estimated using technology-specific scaling relationships or equipment quantities.",
+    "basis": "缺少直接熔炼、下游回收及环保设备的逐台计价依据，保留空数组。",
+    "value": []
+  },
+  {
+    "path": "/plants/2/name",
+    "type": "reported",
+    "page": 20,
+    "quote": "56 pretreatment–pyrometallurgy combinations.",
+    "basis": "原文报告56种预处理与火法冶金组合。第14–16页确认其为内部黑粉处理的完整路线。按用户确认保留一条路线族占位记录。",
+    "value": "预处理＋火法冶金（路线族占位，56种组合）"
+  },
+  {
+    "path": "/plants/2/plant/plant_name",
+    "type": "reported",
+    "page": 20,
+    "quote": "56 pretreatment–pyrometallurgy combinations.",
+    "basis": "保留56种组合的原文计数，与外层工厂名称一致。",
+    "value": "预处理＋火法冶金（路线族占位，56种组合）"
+  },
+  {
+    "path": "/plants/2/plant/interest_rate",
+    "type": "author_assumption",
+    "page": 19,
+    "quote": "where the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "作者设定利率10%，按小数写入10/100＝0.1。",
+    "value": 0.1
+  },
+  {
+    "path": "/plants/2/plant/project_lifetime",
+    "type": "author_assumption",
+    "page": 19,
+    "quote": "where the interest rate i and project lifetime n were set at 10% and 10 years, respectively.",
+    "basis": "项目寿命n为10年，直接写入10。",
+    "value": 10
+  },
+  {
+    "path": "/plants/2/plant/plant_utilization",
+    "type": "calculated",
+    "page": 19,
+    "quote": "Annual operating time is set at 7,200 hours.",
+    "basis": "用户确认7200小时为满负荷运行时间。等效运行300日/年，利用率＝7200/(365×24)＝0.821917808219178，无其他负荷修正。",
+    "value": 0.821917808219178
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/battery packs/consumption",
+    "type": "calculated",
+    "page": 19,
+    "quote": "The reference processing capacity is 10 kt/yr, and capacity analyses span 1–20 kt/yr in increments of 1 kt/yr. Annual operating time is set at 7,200 hours.",
+    "basis": "第14页确认预处理后火法完整路线以电池包为初始进料。按用户确认的满负荷条件，10 kt/年＝10000000 kg/年，10000000/(7200/24)＝33333.333333333336 kg/运行日。年化回算为10000000 kg/年，内部黑粉不重复计入。",
+    "value": 33333.333333333336
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/battery packs/price",
+    "type": "missing",
+    "page": 20,
+    "quote": "Cfeedstock is the feedstock purchase cost, where applicable.",
+    "basis": "原文未提供该路线族电池包采购单价，价格分母待按kg电池包统一。",
+    "value": null
+  },
+  {
+    "path": "/plants/2/plant/variable_opex_inputs/electricity",
+    "type": "reported",
+    "page": 19,
+    "quote": "Regional assessments used corresponding equipment cost coefficients, labour rates, electricity prices and other regional parameters.",
+    "basis": "确认模型考虑区域电价，缺少预处理及火法热处理的日耗电量与具体电价，数值留空。",
+    "value": {
+      "consumption": null,
+      "price": null,
+      "price_uncertainty": {
+        "std": null,
+        "max": null,
+        "min": null
+      }
+    }
+  },
+  {
+    "path": "/plants/2/plant/plant_products",
+    "type": "missing",
+    "page": 19,
+    "quote": "When pretreatment is coupled with downstream metallurgical modules, black mass is treated as an intermediate material without a separate revenue contribution.",
+    "basis": "黑粉属于内部物流。未提供该路线族最终可售产品的完整名称、产量和价格，保留空映射。",
+    "value": {}
+  },
+  {
+    "path": "/plants/2/equipment",
+    "type": "missing",
+    "page": 19,
+    "quote": "Equipment purchase costs were estimated using technology-specific scaling relationships or equipment quantities.",
+    "basis": "缺少预处理、焙烧或碳热冲击、下游回收及环保设备的逐台计价依据，保留空数组。",
+    "value": []
+  }
+]

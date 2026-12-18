@@ -1,0 +1,10 @@
+{
+  "digest": "c3c22f5c364fd402444baf323bab9769cc98ace32b8b1b0d3329a650da80d7b8",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有钌或钌催化剂；其他金属商品不能视为等价映射。文中提及的剩余会计差额也不代表物料流。",
+    "conversion_proxy": null
+  }
+}

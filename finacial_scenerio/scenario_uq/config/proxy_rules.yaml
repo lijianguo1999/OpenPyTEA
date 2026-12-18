@@ -1,0 +1,10 @@
+# 目标评分只为库内未覆盖或低于目标误差的维度追加方差
+carbon_dioxide_liquid:
+  scores: {S: 3, B: 4}
+  reason: 液态报价代理进厂纯气，汽化、运距和交付条件待核实
+carbon_dioxide:
+  scores: {S: 4, B: 5}
+  reason: 外部模型低价，纯度、运输和进厂边界未核实
+activated_carbon:
+  scores: {S: 4, B: 4}
+  reason: 通用活性炭代理指定 Norit 等级，需复核反应性和交付条件

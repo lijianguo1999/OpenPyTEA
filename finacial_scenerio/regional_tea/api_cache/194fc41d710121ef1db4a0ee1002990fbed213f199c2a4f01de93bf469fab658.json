@@ -1,0 +1,106 @@
+{
+  "digest": "194fc41d710121ef1db4a0ee1002990fbed213f199c2a4f01de93bf469fab658",
+  "model": "gpt-6-astra",
+  "returned": "gpt-6-astra",
+  "result": {
+    "R01/electricity_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 2,
+        "B": 3
+      },
+      "reason": "87.7 EUR/MWh换算为0.0877 EUR/kWh正确，physical_input及electricity映射合理；缺可核实页码、价格年份及电价费用边界。"
+    },
+    "R01/wheat_straw_dry_kg": {
+      "kind": "input",
+      "matrix": "PM-08",
+      "scores": {
+        "R": 4,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "60 EUR/t换算为0.06 EUR/kg正确，但属作者假设，按情景处理；physical_input合理，commodity为空尚未完成映射，须核对通用Biomass价格是否适用于所述干基麦秸及其交付边界。"
+    },
+    "R01/wastewater_disposal_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "0.4 EUR/t换算为0.0004 EUR/kg正确；属于按废水质量计费的处置服务，physical_input仅在涵盖此类服务时适用。commodity为空可接受，但缺废水规格及处置范围。"
+    },
+    "R01/unallocated_variable_EUR": {
+      "kind": "residual",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 2,
+        "S": 2,
+        "B": 3
+      },
+      "reason": "年余额7374456 EUR算式成立，balance及空商品映射合理，price=1表示按金额记账。日额22123.368隐含年运行333.333日，须核对运行时间；余额含图示份额差异，不能解释为未列物耗。"
+    },
+    "R01/liquid_oxygen_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "87.4 EUR/t换算为0.0874 EUR/kg、68.2 t/h换算为1636800 kg/日均正确；sale_price合理，但commodity为空，液态及纯度尚待证实。全部售出属于抵扣边界假设，另有流量、价格及抵扣额版本差异。"
+    },
+    "R01/additional_capex/初装催化剂": {
+      "kind": "additional_capex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 3,
+        "C": 2,
+        "S": 2,
+        "B": 3
+      },
+      "reason": "首装催化剂计算为3860000 EUR正确，应按资本金额记账，无需商品映射；24 t与26 t记载有差异。属投产首装支出，不能据此认定为周期追加投资，须核对第3、4年末的计入时点。"
+    },
+    "R01/additional_capex/其他启动费": {
+      "kind": "additional_capex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 3,
+        "C": 2,
+        "S": 2,
+        "B": 3
+      },
+      "reason": "59101017.07 EUR与所列FCI的6%一致，应按启动资本金额记账，无需商品映射；比例法属于工程估算，须核对FCI基数、投产计入时点及与其他资本项目的重复计入。"
+    },
+    "R01/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "固定资本分类合理，应按资本总额记账，无需商品映射；仅有引擎汇总，无法独立核实985016951.18 EUR的组成、价格基年及是否包含首装催化剂和启动费。"
+    },
+    "R01/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 4,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "固定运营费用分类合理，应按年度总额记账，无需商品映射；仅有引擎汇总，无法独立核实50181062.5 EUR/年的费用组成、估算基数及与可变费用的边界。"
+    }
+  }
+}

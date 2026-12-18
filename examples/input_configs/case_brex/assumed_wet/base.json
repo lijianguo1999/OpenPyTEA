@@ -1,0 +1,167 @@
+{
+  "project": {
+    "name": "BREX wet processing – illustrative assumptions",
+    "description": "Processing only. Assumed 50% black mass yield, linear costs, 0.60 CNY/kWh, 7.20 CNY/USD. Excludes pack purchases and recovered material sales. Only sulfuric acid varies."
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "BREX wet processing (assumed yield)",
+      "equipment": [
+        {
+          "name": "Aggregate FCI proxy",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 24492613.157365218,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "BREX wet processing (assumed yield)",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "loc_factor": 1,
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.821917808219178,
+        "tax_rate": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "operators_hired": 0,
+        "working_capital": 0,
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5161544.166666666
+        },
+        "plant_products": {
+          "battery packs processed": {
+            "production": 33.333333333333336,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "electricity": {
+            "price": 0.08333333333333333,
+            "consumption": 20833.333333333336
+          },
+          "硫酸": {
+            "price": 0.2442361111111111,
+            "consumption": 15000.000000000002
+          },
+          "caustic": {
+            "price": 0.3194444444444444,
+            "consumption": 5000.0
+          },
+          "lime": {
+            "price": 0.10166666666666666,
+            "consumption": 1666.6666666666667
+          }
+        },
+        "operator_hourly_rate": {
+          "rate": 0
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "direct_costs": {
+      "run": false,
+      "args": {
+        "pct": false
+      }
+    },
+    "fixed_capital": {
+      "run": false,
+      "args": {
+        "additional_capex": true
+      }
+    },
+    "fixed_opex": {
+      "run": false
+    },
+    "variable_opex": {
+      "run": false
+    },
+    "levelized_cost": {
+      "run": true
+    },
+    "cash_flow": {
+      "run": false
+    },
+    "sensitivity": {
+      "run": false,
+      "cases": [],
+      "plants": []
+    },
+    "tornado": {
+      "run": false,
+      "args": {
+        "plus_minus_value": 0.5,
+        "metric": "LCOP"
+      },
+      "plants": []
+    },
+    "monte_carlo": {
+      "run": false,
+      "args": {
+        "num_samples": 100000,
+        "batch_size": 10000,
+        "additional_capex": true,
+        "random_seed": 42
+      },
+      "metric": [
+        "LCOP"
+      ],
+      "plot_args": {
+        "bins": 30,
+        "label": ""
+      },
+      "plot_inputs": {
+        "category": "economic"
+      },
+      "plants": []
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": false,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

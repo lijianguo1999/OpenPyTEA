@@ -1,17 +1,17 @@
 /* ===== CSS Custom Properties (Theme) ===== */
 :root {
-  --bg: #f4f7f5;
-  --text: #182a26;
-  --text-secondary: #50645e;
-  --text-muted: #7d9089;
-  --header-bg: #173b34;
+  --bg: #f3f7fb;
+  --text: #202b38;
+  --text-secondary: #53677d;
+  --text-muted: #8091a3;
+  --header-bg: #263f5b;
   --card-bg: #fff;
   --card-shadow: 0 1px 4px rgba(0,0,0,.08);
-  --border: #dce7e1;
-  --input-border: #cbd9d1;
+  --border: #dce6ef;
+  --input-border: #cbd9e6;
   --input-bg: #fff;
-  --th-bg: #edf3ef;
-  --hover-bg: #e7f2ed;
+  --th-bg: #edf3f9;
+  --hover-bg: #eaf3fb;
   --error-bg: #fee2e2;
   --error-text: #991b1b;
   --success-bg: #dcfce7;
@@ -21,11 +21,11 @@
   --dropdown-bg: #fff;
   --dropdown-shadow: 0 10px 40px rgba(0,0,0,.2);
   --overlay-bg: rgba(0,0,0,.4);
-  --accent: #16836d;
-  --accent-hover: #116a58;
-  --chart-grid: #d5e2da;
-  --chart-panel-bg: linear-gradient(160deg, #f4f8f4 0%, #e8f1eb 100%);
-  --chart-panel-border: #d6e3da;
+  --accent: #6a9fd0;
+  --accent-hover: #5288bb;
+  --chart-grid: #d8e3ee;
+  --chart-panel-bg: linear-gradient(160deg, #f5f9fd 0%, #eaf2fa 100%);
+  --chart-panel-border: #d8e4f0;
 }
 
 [data-theme="dark"] {
@@ -33,7 +33,7 @@
   --text: #e1e4e8;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
-  --header-bg: #102c27;
+  --header-bg: #1c3047;
   --card-bg: #1c1e2a;
   --card-shadow: 0 1px 4px rgba(0,0,0,.3);
   --border: #2d3042;
@@ -50,11 +50,11 @@
   --dropdown-bg: #1c1e2a;
   --dropdown-shadow: 0 10px 40px rgba(0,0,0,.5);
   --overlay-bg: rgba(0,0,0,.6);
-  --accent: #53c5a5;
-  --accent-hover: #3eaa8d;
-  --chart-grid: #315149;
-  --chart-panel-bg: linear-gradient(160deg, #203b34 0%, #192f2a 100%);
-  --chart-panel-border: #315149;
+  --accent: #8bb9e4;
+  --accent-hover: #72a5d5;
+  --chart-grid: #34475c;
+  --chart-panel-bg: linear-gradient(160deg, #24384e 0%, #1b2d41 100%);
+  --chart-panel-border: #354b63;
 }
 
 /* Panel behind every chart (DownloadableChart) */
@@ -178,7 +178,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: linear-gradient(135deg, #102c27 0%, #24564a 100%);
+  background: linear-gradient(135deg, #263f5b 0%, #587fa6 100%);
   color: #fff;
   font-family: system-ui, -apple-system, sans-serif;
 }
@@ -186,8 +186,8 @@
 .welcome-card {
   max-width: 1040px;
   width: 100%;
-  background: #193a33;
-  border: 1px solid #31584e;
+  background: #2c4967;
+  border: 1px solid #476583;
   border-radius: 16px;
   box-shadow: 0 30px 80px rgba(0,0,0,.5);
   padding: 40px 48px;
@@ -648,16 +648,16 @@ tbody tr:hover { background: var(--hover-bg); }
 
 .btn-examples {
   padding: 6px 14px;
-  border: 1px solid #06d6a0;
-  background: rgba(6, 214, 160, .15);
-  color: #06d6a0;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
   border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
   transition: all .15s;
 }
-.btn-examples:hover { background: rgba(6, 214, 160, .25); }
+.btn-examples:hover { background: color-mix(in srgb, var(--accent) 25%, transparent); }
 
 .dropdown-backdrop {
   position: fixed;
@@ -953,22 +953,6 @@ td input[type="number"] {
   font-size: 11px;
   color: var(--accent);
 }
-
-/* Logo menu (browser-dev mode; the desktop app uses its native menu) */
-.brand-menu { position: relative; }
-.brand-button {
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.18);
-  color: #e2eee8;
-  padding: 7px 11px;
-  border-radius: 6px;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-}
-.brand-menu .dropdown-menu { left: 0; right: auto; min-width: 220px; }
 
 /* Monte Carlo: plot options (fitted normal, percentile levels) */
 .mc-plot-options {

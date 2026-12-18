@@ -1,0 +1,257 @@
+{
+  "project": {
+    "name": "D01 CO",
+    "description": "S1–S3, 2020 USD investment basis"
+  },
+  "plants": [
+    {
+      "name": "Plasma-based CO production",
+      "equipment": [
+        {
+          "name": "CO2 conversion system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "Plasma conversion system with carbon bed",
+          "material": null,
+          "purchased_cost": 22261965,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "PSA separation system",
+          "material": null,
+          "purchased_cost": 11773647,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "Plasma-based CO production",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": null,
+        "working_capital": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143
+        },
+        "plant_products": {
+          "CO": {
+            "production": 100000.0,
+            "price": null
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 83525.88235294117,
+            "price": 0.04
+          },
+          "solid_carbon_feed": {
+            "consumption": 21645.019607843136,
+            "price": 0.45
+          },
+          "conversion_electricity": {
+            "consumption": 469338.3333332353,
+            "price": 0.03
+          },
+          "separation_electricity": {
+            "consumption": 72388.5294117647,
+            "price": 0.03
+          }
+        },
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 7566117,
+          "contingency": 3403561
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 1383412,
+          "taxes_insurance_costs": 968388,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1479797,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "Electrolysis-based CO production",
+      "equipment": [
+        {
+          "name": "CO2 conversion equipment",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "CO2 electrolyser system",
+          "material": null,
+          "purchased_cost": 37914156,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        },
+        {
+          "name": "CO separation system",
+          "param": 0,
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "PSA separation system",
+          "material": null,
+          "purchased_cost": 13900984,
+          "cost_year": 2020,
+          "target_year": 2020,
+          "erection_factor": 0.25,
+          "instrumentation_factor": 0.06,
+          "piping_factor": 0.1,
+          "electrical_factor": 0.1,
+          "civil_factor": 0.2,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "Electrolysis-based CO production",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.1,
+        "project_lifetime": 20,
+        "plant_utilization": 0.9315068493150684,
+        "tax_rate": null,
+        "working_capital": 0,
+        "working_weeks_per_year": 49,
+        "working_shifts_per_week": 5,
+        "operators_hired": 10,
+        "operator_hourly_rate": {
+          "rate": 41.42857142857143
+        },
+        "plant_products": {
+          "CO": {
+            "production": 100000.0,
+            "price": null
+          }
+        },
+        "variable_opex_inputs": {
+          "CO₂_feed": {
+            "consumption": 163492.0588235294,
+            "price": 0.04
+          },
+          "deionised_water": {
+            "consumption": 46.684033613529415,
+            "price": 14.0
+          },
+          "conversion_electricity": {
+            "consumption": 853068.5294117647,
+            "price": 0.03
+          },
+          "separation_electricity": {
+            "consumption": 83413.72549029412,
+            "price": 0.03
+          }
+        },
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 11518505,
+          "contingency": 5181514
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 81200,
+          "maintenance_costs": 4032401,
+          "taxes_insurance_costs": 1474255,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 1949531,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0
+        },
+        "fixed_opex_factors": {
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0,
+          "working_capital_interest": 0
+        },
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          1
+        ],
+        "fixed_opex_ramp": [
+          1
+        ],
+        "variable_opex_ramp": [
+          1
+        ]
+      }
+    }
+  ],
+  "active_plant": 0,
+  "analysis": {},
+  "output": {}
+}

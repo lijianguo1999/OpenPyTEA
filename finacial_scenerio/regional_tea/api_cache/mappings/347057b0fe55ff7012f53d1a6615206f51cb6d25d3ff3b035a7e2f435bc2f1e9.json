@@ -1,0 +1,10 @@
+{
+  "digest": "347057b0fe55ff7012f53d1a6615206f51cb6d25d3ff3b035a7e2f435bc2f1e9",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有冷却水商品；不能将其映射为其他化学品或物料。",
+    "conversion_proxy": null
+  }
+}

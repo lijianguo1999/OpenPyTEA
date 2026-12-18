@@ -1,0 +1,10 @@
+{
+  "digest": "ff8f9435e55ebe0445530cf2113b2b13badfa1560bf3c0af9cdf173fddec0ab9",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.98,
+    "reason": "该参数表示分离公用工程的单位产品成本，涵盖处理烟气的PSA及液相精馏，不是某一种目录商品的用量或价格；目录中的电力不足以代表这组公用工程。",
+    "conversion_proxy": null
+  }
+}

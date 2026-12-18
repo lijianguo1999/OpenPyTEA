@@ -1,0 +1,10 @@
+{
+  "digest": "e26bd205d30a77e4b4e4e631af43d69ef48775ea95c76ddb68cc9f29e99aa4d7",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有合成气或生物质合成气商品；一氧化碳和氢气只是合成气组分，不能代表论文中按吨计价的混合气体。",
+    "conversion_proxy": null
+  }
+}

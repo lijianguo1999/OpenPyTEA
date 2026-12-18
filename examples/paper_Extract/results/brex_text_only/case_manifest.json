@@ -1,0 +1,789 @@
+{
+  "source_markdown": "/home/lijianguo/SSE/OpenPyTEA/examples/paper_Extract/MinerU_markdown_ssrn-7757180_2132799560131891200.md",
+  "source_sha256": "8b25ad73a8184e909d5a72c9abc54b78deda48a13ec5d3911f41efdded90b67b",
+  "extraction_mode": "text_only",
+  "image_understanding": "skipped",
+  "images": [
+    {
+      "id": "IMG001",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/4361bd20ff6c5280040c3690d5f604c22ec06b9165ed132bf5b726b4017b1a6c.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG002",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/11ddbf83519c711fedc310d1ff7ea1953dedd769bedc5f4d3c27c0ea31c69493.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG003",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/112d71fd4cd216f38027f5e7bbf7a14d47bf9fce3ee42f874cb45832e0a73eb3.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG004",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/8cf5cd6b156b28664070850c05fb48e407a87e8f9d8e2ca75034b982aa0b62aa.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG005",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/6177ede854047791f483bc1e15336591057811ca5e8e8d8bb831867d07b716f0.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG006",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/0d5c9f0ce70d6089442d0559f8d6b1bb57619afc6219c2eabd26f12da54a2e3d.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG007",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/8f404f1ff693b9738a02bd4dbc578fb1cfc43e087cb59ff2d1e128a57c77fc0a.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG008",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/24a4c52c8d5aecc99e3401435b2d3b5b84a3b8496357e39f83b2418d7b28fd9f.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG009",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/04b93f5ff26754330980a9947cc54acae1658e422ac5fc9ff2bba30e2f49b8a3.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG010",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/db715c6aef77c455013757de0f1eafd7116c4da6ea2d8a3f3e2f1768e8d80397.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG011",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/3bf91aebaeaad6043f550ee3bee69b8ce1e1bd1152973ab8585e7cda989b6dfc.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG012",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/738484b0ab80d1eda6ed3f0e33c2aeed5afaa2eb4fd96e75ae9a31fde36e116a.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG013",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/e1b2682bfba1b578fffe5bec5686b14300dd10cfd3410049f4c2f35f52df4c04.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG014",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/b10beacde2696c415eb45bf933e60c92fbf697f94a905ab16d1851797987d224.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG015",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/2d5b10965a6e380c9cbdad295d669e8182b44ad6b6bbb6fc8dd1b9c9165ea747.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG016",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/3e2bb9e1621a0436c0eab72e17f480378d81bbfa4e8a043b2100d7f3223770e1.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG017",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/f1374906e8cf71165b9e35004daa2fed8ee7147bc6391c03280bec9aae2c4fe8.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG018",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/22edc68551a4a609544bc416fdf361a306c263eaab6af7b078b017dbf4ee703c.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG019",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/e9fbb5109fcea771ac3d5b366a1ea3b39d9b76f7a6b97a8826c419b021b6411f.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG020",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/6107b01110ba0d78e9162cdab736f7ae154e1ea268ce14ebf9fa3484f2732e07.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG021",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/a3a28ec40191cc51bf1488dccc37e4190d9fe57624a73758a3b210ff77a604a1.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG022",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/d6995543b1b2f9da803a59849159930024896766867d418e19caeb3dfe9fe51c.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG023",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/de986d18d6543aa523472c6951f14dfd744589fc6fe15dfe18bfe126ad86b2e6.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG024",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/3d3ce39138826c1534cb8f3e65cd289d1bf637b256c7c643c64d9a46d0fd7588.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG025",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/1fcccdd3d199d660de782cafcfb90eaea2c5475873effc0e28a69c27aa569433.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG026",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/b215c1cd5cca9b0ed0d2ce6298cf00eda5d0ec519b9386adccac77e5c0f119d1.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG027",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/a32fe6619d4cb7a80ba7ecd2f1d26d8f107f390438f8a9cd87c27e78633b5452.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG028",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/36f475cddfcd5c70ac8aef19994a9be0dc12e146b0b65783909df970f57fcc37.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG029",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/e360d14e987e4ccd311a1ced2b0c28a2e75719a2ceefc69a2187bc8eddecdddb.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG030",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/f4fdf89a8275975b6c0021d1c6cb1dfc5c9106c124460b11b078ab6a6c3d8743.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG031",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/e006f73a41fafc311104405e14298cc6d8562be30b07c35fed17dbc22280e76f.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG032",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/52b8b3a6f8bd98559602a909da9304b6f0c4666f4733753b278156eab9b79ef3.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG033",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/e890a02d9f9afe3f254fbcc2b9159299b9b6663317719fb592ea9abe24da4fbe.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG034",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/10ca4160939b40c70aab8cd7ec9a6b200ee0bd080a23862a157503f2b9360e80.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG035",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/d05c9f010f9c0f9f26ed38da314d3a3bf085cdcf483d50159163d06fbdf665e4.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG036",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/0529972e39159f2f7e0804da7d94c792fecc1e627492912c938cda2da4a01d73.jpg",
+      "status": "skipped"
+    },
+    {
+      "id": "IMG037",
+      "alt": "image",
+      "uri": "https://cdn-mineru.openxlab.org.cn/result/2026-12-15/71cd3353-ea67-4014-a7df-57e08d818326/c451dd5b89f3414645e9bbefcfbccc67fda5c633c76e75596be9c5d7a3f95f3c.jpg",
+      "status": "skipped"
+    }
+  ],
+  "economic_scenarios_applied": false,
+  "project_not_guaranteed_runnable": true,
+  "discovery": {
+    "paper_title": "",
+    "comparison_groups": [
+      {
+        "group_id": "G1",
+        "group_name": "Complete-route investment and profitability distributions across compatible technology combinations",
+        "held_conditions": [
+          "All complete routes use battery-pack feedstock; hydrometallurgy includes pretreatment, and pyrometallurgy includes direct pack processing or pretreatment followed by black-mass processing.",
+          "Compare configurations within a fixed region, battery chemistry and processing capacity; the plotted distributions also span these scenario conditions and should not be interpreted as a single controlled comparison.",
+          "System boundaries include feedstock processing, product recovery and associated waste-gas and waste-water treatment. Coupled-route black mass is an intermediate without separate sales revenue.",
+          "Annual operating time is 7,200 hours; interest rate and project lifetime are 10% and 10 years."
+        ],
+        "route_families": [
+          "Pretreatment followed by hydrometallurgy",
+          "Direct pyrometallurgy of battery packs",
+          "Pretreatment followed by pyrometallurgy of black mass"
+        ],
+        "explicit_route_configurations": [],
+        "reported_counts": [
+          "24 pretreatment–hydrometallurgy combinations",
+          "8 direct pyrometallurgy combinations",
+          "56 pretreatment–pyrometallurgy combinations",
+          "420 scenarios, reported as three regions × seven battery chemistries × twenty processing capacities; this is a scenario count, not a route-configuration count"
+        ],
+        "evidence_paragraph_ids": [
+          "P0069",
+          "P0083",
+          "P0084",
+          "P0091",
+          "P0095",
+          "P0096",
+          "P0097",
+          "P0101",
+          "P0107",
+          "P0108"
+        ],
+        "image_evidence_needed": [
+          "Fig. 5a, associated with skipped images IMG027–IMG032 in P0073–P0078, is needed to inspect the investment–profit points, plotted labels and any configuration identifiers.",
+          "Fig. 2 and the technology codes in Figs. 3 and 4 are needed to inspect route connectivity and decode any plotted technology labels."
+        ],
+        "missing_route_identity_details": [
+          "The excerpts do not enumerate the technology sequence of each of the 24, 8 or 56 combinations.",
+          "The selected pretreatment combination and its component technologies are not specified.",
+          "The three listed route families are structural categories, not individually named complete configurations.",
+          "Figures may help identify plotted configurations, but the excerpts do not establish that figures alone enumerate every compatible combination."
+        ]
+      },
+      {
+        "group_id": "G2",
+        "group_name": "Highest-profit hydrometallurgical versus pyrometallurgical complete routes under matched conditions",
+        "held_conditions": [
+          "Region, battery chemistry and plant capacity are fixed for each hydrometallurgy–pyrometallurgy comparison.",
+          "Each family is represented by its highest-net-profit candidate under those same conditions; the winning configuration can change with the scenario.",
+          "All routes use battery-pack feedstock, with pretreatment included where required.",
+          "Capacity is assessed from 1 to 20 kt/yr in 1 kt/yr increments; the explicit comparison at 10 kt/yr covers every assessed chemistry in all three regions.",
+          "The first non-negative capacity is the lowest assessed capacity at which the highest annual net profit among candidate configurations is non-negative."
+        ],
+        "route_families": [
+          "Hydrometallurgy including pretreatment",
+          "Pyrometallurgy including direct and pretreatment-based configurations"
+        ],
+        "explicit_route_configurations": [],
+        "reported_counts": [
+          "Hydrometallurgical candidate set: 24 pretreatment–hydrometallurgy combinations",
+          "Pyrometallurgical candidate sets: 8 direct combinations and 56 pretreatment–pyrometallurgy combinations",
+          "420 matched regional, chemistry and capacity scenarios; these are not individually named routes"
+        ],
+        "evidence_paragraph_ids": [
+          "P0070",
+          "P0083",
+          "P0084",
+          "P0097",
+          "P0105",
+          "P0108"
+        ],
+        "image_evidence_needed": [
+          "Fig. 5b, associated with skipped images IMG033–IMG035 in P0080–P0082, is needed for the full highest-profit values and highlighted first-non-negative cells.",
+          "Any technology identifiers for the winning configurations would need inspection of the figures and their technology-code keys; the caption does not establish that winning sequences are shown."
+        ],
+        "missing_route_identity_details": [
+          "No complete technology sequence is given for any scenario's highest-profit configuration.",
+          "The text reports that hydrometallurgy has higher maximum net profit at 10 kt/yr for every chemistry and region, but this does not identify a single universally winning configuration.",
+          "Direct and pretreatment-based pyrometallurgy are pooled into the pyrometallurgical family for the reported best-route comparison."
+        ]
+      },
+      {
+        "group_id": "G3",
+        "group_name": "Complete-route profit effects of technology substitution and option-constrained best configurations",
+        "held_conditions": [
+          "Pretreatment technology effects are calculated by replacing one process step within a reference combination, with comparisons made for the same region, chemistry and capacity.",
+          "For metallurgical options, an option is fixed and the highest profit among its compatible combinations is compared with the highest profit in the corresponding route candidate set; other technology choices are not necessarily held constant in this general comparison.",
+          "The explicitly described separation substitution holds all other technology choices unchanged: hydrometallurgy of NMC811 battery packs in China at 10 kt/yr, comparing chemical precipitation with ion exchange.",
+          "For that specific pair, the model's separation recoveries, product forms and prices determine the revenue effect.",
+          "Technology-option profit differences are normalised to feedstock throughput; distributions are summarised across chemistries and capacities using the median and P10–P90."
+        ],
+        "route_families": [
+          "Complete hydrometallurgical routes including pretreatment",
+          "Complete pyrometallurgical routes, where applicable to the option-constrained candidate-set analysis"
+        ],
+        "explicit_route_configurations": [],
+        "reported_counts": [
+          "Underlying route candidate sets reported in P0108: 24 pretreatment–hydrometallurgy, 8 direct pyrometallurgy and 56 pretreatment–pyrometallurgy combinations",
+          "The concrete separation example compares two complete-route variants, but no total number of substitution comparisons is reported"
+        ],
+        "evidence_paragraph_ids": [
+          "P0008",
+          "P0071",
+          "P0083",
+          "P0084",
+          "P0092",
+          "P0108",
+          "P0109"
+        ],
+        "image_evidence_needed": [
+          "Fig. 5c is needed for the complete set of technology-option profit-difference distributions and reference labels; the supplied excerpts do not identify a separate skipped-image ID for panel c.",
+          "Technology-code keys in Figs. 3 and 4 are needed to decode plotted options and any reference identifiers."
+        ],
+        "missing_route_identity_details": [
+          "The specific complete-route pair is identified only by its separation choice: ion exchange versus chemical precipitation. The shared upstream and other downstream technologies are unspecified, so neither member is a fully enumerated complete configuration.",
+          "For this pair, chemical precipitation saves approximately 34 $/t battery in processing costs but lowers revenue by approximately 1,641 $/t battery and net profit by approximately 1,607 $/t battery.",
+          "The full reference pretreatment combination, option-constrained winning combinations and technology sequences of the corresponding best references are not provided."
+        ]
+      }
+    ],
+    "excluded_module_comparisons": [
+      {
+        "comparison": "Hydrometallurgical module costs and EverBatt benchmark using sulfuric acid leaching, solvent extraction and waste-water treatment",
+        "evidence_paragraph_ids": [
+          "P0051",
+          "P0106"
+        ],
+        "reason": "The reported comparison processes purchased NMC811 black mass and evaluates hydrometallurgical treatment rather than an end-to-end battery-pack route."
+      },
+      {
+        "comparison": "Hydrometallurgical technology cost scaling and standalone configuration profit ranges in Fig. 4c–d",
+        "evidence_paragraph_ids": [
+          "P0052",
+          "P0067",
+          "P0068",
+          "P0096"
+        ],
+        "reason": "These assessments use the standalone hydrometallurgical boundary and black-mass denominator; they are separate from the complete battery-pack route comparisons in Fig. 5."
+      },
+      {
+        "comparison": "Pyrometallurgical treatment costs, thermal-option cost rankings and EverBatt cost benchmark in Fig. 4e–g",
+        "evidence_paragraph_ids": [
+          "P0053",
+          "P0054",
+          "P0067",
+          "P0068",
+          "P0106"
+        ],
+        "reason": "These are treatment or technology-option cost comparisons. Including pretreatment for roasting and carbothermal shock does not itself establish a comparison of fully specified end-to-end configurations. The partially described EverBatt-matched smelting sequence is not promoted to an independently enumerated complete-route group."
+      },
+      {
+        "comparison": "Fig. 4h profit ranges for complete pyrometallurgical configurations",
+        "evidence_paragraph_ids": [
+          "P0054",
+          "P0068"
+        ],
+        "reason": "These are explicitly complete-configuration results, so they are not excluded as standalone modules; they are covered by the pyrometallurgical candidate-family comparison in G1 rather than treated as additional named route members."
+      },
+      {
+        "comparison": "Standalone pretreatment, sorting, discharge, disassembly, leaching, separation and thermal-treatment cost comparisons",
+        "evidence_paragraph_ids": [
+          "P0008",
+          "P0051",
+          "P0052",
+          "P0053",
+          "P0054",
+          "P0096",
+          "P0107"
+        ],
+        "reason": "Standalone module costs do not establish end-to-end route comparison groups. Their complete-route profit effects are retained only where supported by G3."
+      }
+    ],
+    "notes": [
+      "The paper title is not supplied in the excerpts; paper_title is left empty. Titles in the reference list are not the title of the assessed paper.",
+      "No fully enumerated, individually named complete configuration is supplied for the retained comparison groups; explicit_route_configurations is therefore empty throughout.",
+      "Direct recycling appears in introductory literature context only and is not an assessed BREX route family in these excerpts.",
+      "Regional and capacity scenarios are retained as controlled conditions and reported counts, not expanded into separate route members. No year-specific price scenarios are enumerated.",
+      "The reported 24, 8 and 56 combinations should not be interpreted as a demonstrated exhaustive Cartesian product of every module option; P0108 describes staged pretreatment selection and compatible downstream combinations.",
+      "Fig. 4h is included in the exclusion accounting solely to explain consolidation into G1; it is not a standalone module comparison."
+    ]
+  },
+  "groups": [
+    {
+      "group": {
+        "group_id": "G1",
+        "group_title": "Complete-route investment and profitability distributions across compatible technology combinations",
+        "comparison_basis": {
+          "feedstock": "Battery packs for all complete routes",
+          "chemistry": null,
+          "capacity": null,
+          "functional_unit": null
+        },
+        "unresolved_questions": [
+          "The text provides route-family counts but does not identify named complete-route configurations or their technology sequences; configuration identities cannot be recovered from text.",
+          "The pretreatment combination selected for downstream metallurgical assessments and its component technologies are not specified.",
+          "The comparison distributions span region, chemistry, and capacity scenarios, so they do not represent one fixed controlled comparison.",
+          "The excerpts do not enumerate route-specific products, detailed waste-treatment configurations, or investment and profit values for individual routes."
+        ],
+        "discovery_candidate": {
+          "group_id": "G1",
+          "group_name": "Complete-route investment and profitability distributions across compatible technology combinations",
+          "held_conditions": [
+            "All complete routes use battery-pack feedstock; hydrometallurgy includes pretreatment, and pyrometallurgy includes direct pack processing or pretreatment followed by black-mass processing.",
+            "Compare configurations within a fixed region, battery chemistry and processing capacity; the plotted distributions also span these scenario conditions and should not be interpreted as a single controlled comparison.",
+            "System boundaries include feedstock processing, product recovery and associated waste-gas and waste-water treatment. Coupled-route black mass is an intermediate without separate sales revenue.",
+            "Annual operating time is 7,200 hours; interest rate and project lifetime are 10% and 10 years."
+          ],
+          "route_families": [
+            "Pretreatment followed by hydrometallurgy",
+            "Direct pyrometallurgy of battery packs",
+            "Pretreatment followed by pyrometallurgy of black mass",
+            "Hydrometallurgy including pretreatment",
+            "Pyrometallurgy including direct and pretreatment-based configurations",
+            "Complete hydrometallurgical routes including pretreatment",
+            "Complete pyrometallurgical routes, where applicable to the option-constrained candidate-set analysis"
+          ],
+          "explicit_route_configurations": [],
+          "reported_counts": [
+            "24 pretreatment–hydrometallurgy combinations",
+            "8 direct pyrometallurgy combinations",
+            "56 pretreatment–pyrometallurgy combinations"
+          ],
+          "evidence_paragraph_ids": [
+            "P0069",
+            "P0083",
+            "P0084",
+            "P0091",
+            "P0095",
+            "P0096",
+            "P0097",
+            "P0101",
+            "P0107",
+            "P0108",
+            "P0070",
+            "P0105",
+            "P0008",
+            "P0071",
+            "P0092",
+            "P0109"
+          ],
+          "image_evidence_needed": [
+            "Fig. 5a, associated with skipped images IMG027–IMG032 in P0073–P0078, is needed to inspect the investment–profit points, plotted labels and any configuration identifiers.",
+            "Fig. 2 and the technology codes in Figs. 3 and 4 are needed to inspect route connectivity and decode any plotted technology labels."
+          ],
+          "missing_route_identity_details": [
+            "The excerpts do not enumerate the technology sequence of each of the 24, 8 or 56 combinations.",
+            "The selected pretreatment combination and its component technologies are not specified.",
+            "The three listed route families are structural categories, not individually named complete configurations.",
+            "Figures may help identify plotted configurations, but the excerpts do not establish that figures alone enumerate every compatible combination."
+          ],
+          "related_comparison_findings": [
+            {
+              "group_id": "G2",
+              "group_name": "Highest-profit hydrometallurgical versus pyrometallurgical complete routes under matched conditions",
+              "evidence_paragraph_ids": [
+                "P0070",
+                "P0083",
+                "P0084",
+                "P0097",
+                "P0105",
+                "P0108"
+              ]
+            },
+            {
+              "group_id": "G3",
+              "group_name": "Complete-route profit effects of technology substitution and option-constrained best configurations",
+              "evidence_paragraph_ids": [
+                "P0008",
+                "P0071",
+                "P0083",
+                "P0084",
+                "P0092",
+                "P0108",
+                "P0109"
+              ]
+            }
+          ]
+        }
+      },
+      "routes": [
+        {
+          "route_id": null,
+          "route_name": null,
+          "route_family": "Pretreatment followed by hydrometallurgy",
+          "configuration_status": "members_not_identifiable_from_text",
+          "full_sequence": [],
+          "feed": "Battery packs",
+          "intermediates": [
+            "Black mass is an intermediate without separate sales revenue when pretreatment is coupled with downstream processing."
+          ],
+          "saleable_products": [],
+          "waste_treatment": [
+            "System boundary includes associated waste-gas and waste-water treatment; route-specific treatment details are not identified."
+          ],
+          "reported_metrics": {
+            "reported_configuration_count": 24,
+            "metric_scope": "Complete-route total capital investment and annual net profit are assessed across configurations and scenario conditions; no route-specific values are given in the excerpts."
+          },
+          "equipment_inputs": {},
+          "variable_inputs": {},
+          "capital_inputs": {},
+          "operating_inputs": {
+            "annual_operating_time_hours": 7200,
+            "interest_rate": 0.1,
+            "project_lifetime_years": 10
+          },
+          "missing_fields": [
+            "Named compatible technology configurations and their full sequences",
+            "Selected pretreatment combination and component technologies",
+            "Chemistry and capacity for a controlled comparison",
+            "Functional unit",
+            "Route-specific saleable products, waste-treatment details, equipment, variable inputs, capital inputs, operating inputs, and metric values"
+          ],
+          "evidence": [
+            {
+              "paragraph_id": "P0069",
+              "lines": [
+                201,
+                202
+              ],
+              "claim": "Hydrometallurgy comprises pretreatment followed by hydrometallurgical processing; all routes use battery packs as common feedstock, and route-level total capital investment and annual net profit are calculated."
+            },
+            {
+              "paragraph_id": "P0095",
+              "lines": [
+                282,
+                283
+              ],
+              "claim": "The system boundary encompasses feedstock processing, product recovery, and associated waste-gas and waste-water treatment."
+            },
+            {
+              "paragraph_id": "P0096",
+              "lines": [
+                284,
+                285
+              ],
+              "claim": "In coupled routes, black mass is an intermediate without separate revenue contribution."
+            },
+            {
+              "paragraph_id": "P0097",
+              "lines": [
+                286,
+                287
+              ],
+              "claim": "The study spans seven chemistries, three regions, and capacities from 1 to 20 kt/yr; reference capacity is 10 kt/yr."
+            },
+            {
+              "paragraph_id": "P0101",
+              "lines": [
+                298,
+                299
+              ],
+              "claim": "Interest rate is 10% and project lifetime is 10 years."
+            },
+            {
+              "paragraph_id": "P0108",
+              "lines": [
+                316,
+                317
+              ],
+              "claim": "The assessed set contains 24 pretreatment–hydrometallurgy combinations; the selected pretreatment combination and individual member identities are not enumerated."
+            }
+          ],
+          "project_plant_index": 0
+        },
+        {
+          "route_id": null,
+          "route_name": null,
+          "route_family": "Direct pyrometallurgy of battery packs",
+          "configuration_status": "members_not_identifiable_from_text",
+          "full_sequence": [],
+          "feed": "Battery packs",
+          "intermediates": [],
+          "saleable_products": [],
+          "waste_treatment": [
+            "System boundary includes associated waste-gas and waste-water treatment; route-specific treatment details are not identified."
+          ],
+          "reported_metrics": {
+            "reported_configuration_count": 8,
+            "metric_scope": "Complete-route total capital investment and annual net profit are assessed across configurations and scenario conditions; no route-specific values are given."
+          },
+          "equipment_inputs": {},
+          "variable_inputs": {},
+          "capital_inputs": {},
+          "operating_inputs": {
+            "annual_operating_time_hours": 7200,
+            "interest_rate": 0.1,
+            "project_lifetime_years": 10
+          },
+          "missing_fields": [
+            "Named compatible technology configurations and their full sequences",
+            "Chemistry and capacity for a controlled comparison",
+            "Functional unit",
+            "Route-specific saleable products, waste-treatment details, equipment, variable inputs, capital inputs, operating inputs, and metric values"
+          ],
+          "evidence": [
+            {
+              "paragraph_id": "P0069",
+              "lines": [
+                201,
+                202
+              ],
+              "claim": "Pyrometallurgy includes direct processing of battery packs as well as processing black mass after pretreatment."
+            },
+            {
+              "paragraph_id": "P0084",
+              "lines": [
+                246,
+                247
+              ],
+              "claim": "Pyro includes direct and pretreatment-based routes."
+            },
+            {
+              "paragraph_id": "P0095",
+              "lines": [
+                282,
+                283
+              ],
+              "claim": "The system boundary encompasses feedstock processing, product recovery, and associated waste-gas and waste-water treatment."
+            },
+            {
+              "paragraph_id": "P0097",
+              "lines": [
+                286,
+                287
+              ],
+              "claim": "The study spans seven chemistries, three regions, and capacities from 1 to 20 kt/yr; reference capacity is 10 kt/yr."
+            },
+            {
+              "paragraph_id": "P0101",
+              "lines": [
+                298,
+                299
+              ],
+              "claim": "Interest rate is 10% and project lifetime is 10 years."
+            },
+            {
+              "paragraph_id": "P0108",
+              "lines": [
+                316,
+                317
+              ],
+              "claim": "The assessed set contains 8 direct pyrometallurgy combinations; individual member identities are not enumerated."
+            }
+          ],
+          "project_plant_index": 1
+        },
+        {
+          "route_id": null,
+          "route_name": null,
+          "route_family": "Pretreatment followed by pyrometallurgy of black mass",
+          "configuration_status": "members_not_identifiable_from_text",
+          "full_sequence": [],
+          "feed": "Battery packs",
+          "intermediates": [
+            "Black mass is an intermediate without separate sales revenue when pretreatment is coupled with downstream processing."
+          ],
+          "saleable_products": [],
+          "waste_treatment": [
+            "System boundary includes associated waste-gas and waste-water treatment; route-specific treatment details are not identified."
+          ],
+          "reported_metrics": {
+            "reported_configuration_count": 56,
+            "metric_scope": "Complete-route total capital investment and annual net profit are assessed across configurations and scenario conditions; no route-specific values are given."
+          },
+          "equipment_inputs": {},
+          "variable_inputs": {},
+          "capital_inputs": {},
+          "operating_inputs": {
+            "annual_operating_time_hours": 7200,
+            "interest_rate": 0.1,
+            "project_lifetime_years": 10
+          },
+          "missing_fields": [
+            "Named compatible technology configurations and their full sequences",
+            "Selected pretreatment combination and component technologies",
+            "Chemistry and capacity for a controlled comparison",
+            "Functional unit",
+            "Route-specific saleable products, waste-treatment details, equipment, variable inputs, capital inputs, operating inputs, and metric values"
+          ],
+          "evidence": [
+            {
+              "paragraph_id": "P0069",
+              "lines": [
+                201,
+                202
+              ],
+              "claim": "Pyrometallurgy includes processing black mass after pretreatment, with battery packs as common feedstock."
+            },
+            {
+              "paragraph_id": "P0095",
+              "lines": [
+                282,
+                283
+              ],
+              "claim": "The system boundary encompasses feedstock processing, product recovery, and associated waste-gas and waste-water treatment."
+            },
+            {
+              "paragraph_id": "P0096",
+              "lines": [
+                284,
+                285
+              ],
+              "claim": "In coupled routes, black mass is an intermediate without separate revenue contribution."
+            },
+            {
+              "paragraph_id": "P0097",
+              "lines": [
+                286,
+                287
+              ],
+              "claim": "The study spans seven chemistries, three regions, and capacities from 1 to 20 kt/yr; reference capacity is 10 kt/yr."
+            },
+            {
+              "paragraph_id": "P0101",
+              "lines": [
+                298,
+                299
+              ],
+              "claim": "Interest rate is 10% and project lifetime is 10 years."
+            },
+            {
+              "paragraph_id": "P0108",
+              "lines": [
+                316,
+                317
+              ],
+              "claim": "The assessed set contains 56 pretreatment–pyrometallurgy combinations; individual member identities are not enumerated."
+            }
+          ],
+          "project_plant_index": 2
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "audit_status": "needs_review",
+    "audit_method": "local consistency checks; final API audit skipped",
+    "route_configuration_completeness": "partial",
+    "supported_route_families": [
+      "Pretreatment followed by hydrometallurgy",
+      "Direct pyrometallurgy of battery packs",
+      "Pretreatment followed by pyrometallurgy of black mass"
+    ],
+    "corrections_required": [],
+    "checks": [
+      "Extracted 3 family-level route records without inventing individual configurations.",
+      "Source text contains the reported 24, 8, and 56 route-combination counts."
+    ],
+    "image_followup_required": [
+      "Inspect route flow and technology-code figures to enumerate the 24, 8, and 56 configurations."
+    ]
+  }
+}

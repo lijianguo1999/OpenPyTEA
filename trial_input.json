@@ -1,0 +1,411 @@
+{
+  "project": {
+    "project": {
+      "name": "Spurgeon and Kumar (2018) 四条 CO2 电合成路线",
+      "description": "依据正文和补充材料重建四条基准完整路线。前三种路线功能单位为USD/gge，甲酸路线原文核心LCF为USD/kg。资本成本基年2018 USD，USD/USD=1，无汇率或跨年折算。按365运行日、利用率1将年产量和运行消耗换算为日值。产品是电解器披露产量，不假设未披露的液体精制。"
+    }
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景",
+      "equipment": [
+        {
+          "name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景整套设施汇总资本",
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "Equipment",
+          "material": "Carbon steel",
+          "purchased_cost": 6704835252,
+          "cost_year": 2018,
+          "target_year": 2018,
+          "erection_factor": 0,
+          "piping_factor": 0,
+          "instrumentation_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.12,
+        "project_lifetime": 20,
+        "plant_utilization": 1.0,
+        "tax_rate": 0.0,
+        "operators_hired": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "working_weeks_per_year": 52,
+        "working_shifts_per_week": 7,
+        "operating_shifts_per_day": 3,
+        "working_capital": 0,
+        "fixed_capital_factors": {
+          "osbl": 0,
+          "de": 0,
+          "contingency": 0
+        },
+        "fixed_opex_factors": {
+          "supervision": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance": 0,
+          "taxes_insurance": 0,
+          "rent_of_land": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 0,
+          "working_capital": 0,
+          "working_capital_interest": 0,
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0
+        },
+        "fixed_opex_components": {
+          "maintenance_costs": 165678313.11085716
+        },
+        "additional_capex_cost": {
+          "electrolyzer_replacement_year_7": 572808162.8571428,
+          "electrolyzer_replacement_year_14": 572808162.8571428
+        },
+        "additional_capex_years": {
+          "electrolyzer_replacement_year_7": 7,
+          "electrolyzer_replacement_year_14": 14
+        },
+        "plant_products": {
+          "柴油_C10H22_kg": {
+            "production": 906849.3150684931,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {}
+      }
+    },
+    {
+      "name": "CO2–C2H5OH：一步电合成乙醇，基准情景",
+      "equipment": [
+        {
+          "name": "CO2–C2H5OH：一步电合成乙醇，基准情景整套设施汇总资本",
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "Equipment",
+          "material": "Carbon steel",
+          "purchased_cost": 26115514534,
+          "cost_year": 2018,
+          "target_year": 2018,
+          "erection_factor": 0,
+          "piping_factor": 0,
+          "instrumentation_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "CO2–C2H5OH：一步电合成乙醇，基准情景",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.12,
+        "project_lifetime": 20,
+        "plant_utilization": 1.0,
+        "tax_rate": 0.0,
+        "operators_hired": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "working_weeks_per_year": 52,
+        "working_shifts_per_week": 7,
+        "operating_shifts_per_day": 3,
+        "working_capital": 0,
+        "fixed_capital_factors": {
+          "osbl": 0,
+          "de": 0,
+          "contingency": 0
+        },
+        "fixed_opex_factors": {
+          "supervision": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance": 0,
+          "taxes_insurance": 0,
+          "rent_of_land": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 0,
+          "working_capital": 0,
+          "working_capital_interest": 0,
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0
+        },
+        "fixed_opex_components": {
+          "maintenance_costs": 605769901.0148572
+        },
+        "additional_capex_cost": {
+          "electrolyzer_replacement_year_7": 2694489597.857143,
+          "electrolyzer_replacement_year_14": 2694489597.857143
+        },
+        "additional_capex_years": {
+          "electrolyzer_replacement_year_7": 7,
+          "electrolyzer_replacement_year_14": 14
+        },
+        "plant_products": {
+          "乙醇_kg": {
+            "production": 1210958.904109589,
+            "price": 0
+          },
+          "CO_kg": {
+            "production": 1987558.904109589,
+            "price": 0.6
+          },
+          "H2_kg": {
+            "production": 286106.30136986304,
+            "price": 1.9
+          },
+          "乙烯_C2H4_kg": {
+            "production": 899265.205479452,
+            "price": 0.989
+          }
+        },
+        "variable_opex_inputs": {}
+      }
+    },
+    {
+      "name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景",
+      "equipment": [
+        {
+          "name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景整套设施汇总资本",
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "Equipment",
+          "material": "Carbon steel",
+          "purchased_cost": 54100005928,
+          "cost_year": 2018,
+          "target_year": 2018,
+          "erection_factor": 0,
+          "piping_factor": 0,
+          "instrumentation_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.12,
+        "project_lifetime": 20,
+        "plant_utilization": 1.0,
+        "tax_rate": 0.0,
+        "operators_hired": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "working_weeks_per_year": 52,
+        "working_shifts_per_week": 7,
+        "operating_shifts_per_day": 3,
+        "working_capital": 0,
+        "fixed_capital_factors": {
+          "osbl": 0,
+          "de": 0,
+          "contingency": 0
+        },
+        "fixed_opex_factors": {
+          "supervision": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance": 0,
+          "taxes_insurance": 0,
+          "rent_of_land": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 0,
+          "working_capital": 0,
+          "working_capital_interest": 0,
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0
+        },
+        "fixed_opex_components": {
+          "maintenance_costs": 1245639903.1451428
+        },
+        "additional_capex_cost": {
+          "electrolyzer_replacement_year_7": 5690197283.142857,
+          "electrolyzer_replacement_year_14": 5690197283.142857
+        },
+        "additional_capex_years": {
+          "electrolyzer_replacement_year_7": 7,
+          "electrolyzer_replacement_year_14": 14
+        },
+        "plant_products": {
+          "乙醇_kg": {
+            "production": 2660273.97260274,
+            "price": 0
+          },
+          "CO_kg": {
+            "production": 153479.45205479453,
+            "price": 0.6
+          },
+          "H2_kg": {
+            "production": 431921.09589041094,
+            "price": 1.9
+          },
+          "乙烯_C2H4_kg": {
+            "production": 72018.07671232877,
+            "price": 0.989
+          },
+          "乙酸_CH3COOH_kg": {
+            "production": 1842691.506849315,
+            "price": 0.6
+          }
+        },
+        "variable_opex_inputs": {}
+      }
+    },
+    {
+      "name": "CO2–HCOOH：直接电合成甲酸，基准情景",
+      "equipment": [
+        {
+          "name": "CO2–HCOOH：直接电合成甲酸，基准情景整套设施汇总资本",
+          "process_type": "Fluids",
+          "category": "Other",
+          "type": "Equipment",
+          "material": "Carbon steel",
+          "purchased_cost": 16230723374,
+          "cost_year": 2018,
+          "target_year": 2018,
+          "erection_factor": 0,
+          "piping_factor": 0,
+          "instrumentation_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0,
+          "material_factor": 1
+        }
+      ],
+      "plant": {
+        "plant_name": "CO2–HCOOH：直接电合成甲酸，基准情景",
+        "process_type": "Fluids",
+        "country": "United States",
+        "region": "Gulf Coast",
+        "currency": "USD",
+        "interest_rate": 0.12,
+        "project_lifetime": 20,
+        "plant_utilization": 1.0,
+        "tax_rate": 0.0,
+        "operators_hired": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "working_weeks_per_year": 52,
+        "working_shifts_per_week": 7,
+        "operating_shifts_per_day": 3,
+        "working_capital": 0,
+        "fixed_capital_factors": {
+          "osbl": 0,
+          "de": 0,
+          "contingency": 0
+        },
+        "fixed_opex_factors": {
+          "supervision": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance": 0,
+          "taxes_insurance": 0,
+          "rent_of_land": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "general_plant_overhead": 0,
+          "working_capital": 0,
+          "working_capital_interest": 0,
+          "patents_royalties": 0,
+          "distribution_selling": 0,
+          "rnd": 0
+        },
+        "fixed_opex_components": {
+          "maintenance_costs": 379730277.5085715
+        },
+        "additional_capex_cost": {
+          "electrolyzer_replacement_year_7": 1636594750.8214288,
+          "electrolyzer_replacement_year_14": 1636594750.8214288
+        },
+        "additional_capex_years": {
+          "electrolyzer_replacement_year_7": 7,
+          "electrolyzer_replacement_year_14": 14
+        },
+        "plant_products": {
+          "甲酸_HCOOH_kg": {
+            "production": 8273972.602739726,
+            "price": 0
+          },
+          "CO_kg": {
+            "production": 214871.23287671234,
+            "price": 0.6
+          },
+          "H2_kg": {
+            "production": 7732.602739726028,
+            "price": 1.9
+          }
+        },
+        "variable_opex_inputs": {}
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": true,
+    "fixed_capital": {
+      "run": true
+    },
+    "fixed_opex": {
+      "run": true
+    },
+    "variable_opex": {
+      "run": true
+    },
+    "levelized_cost": {
+      "run": true
+    },
+    "direct_costs": {
+      "run": false
+    },
+    "cash_flow": {
+      "run": false
+    },
+    "sensitivity": {
+      "run": false,
+      "cases": [],
+      "plants": []
+    },
+    "monte_carlo": {
+      "run": false,
+      "plants": []
+    },
+    "tornado": {
+      "run": false,
+      "plants": []
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": false,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

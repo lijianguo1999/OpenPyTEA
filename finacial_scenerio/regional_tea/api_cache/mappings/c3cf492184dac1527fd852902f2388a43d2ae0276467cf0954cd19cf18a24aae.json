@@ -1,0 +1,10 @@
+{
+  "digest": "c3cf492184dac1527fd852902f2388a43d2ae0276467cf0954cd19cf18a24aae",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.08,
+    "reason": "该参数描述甲酸精馏公用工程费用（按甲酸甲酯产品量归一），不是目录中某种商品的价格或消耗量；缺少可识别的具体公用工程类型及单位，不能据此映射到电力或其他商品。",
+    "conversion_proxy": null
+  }
+}

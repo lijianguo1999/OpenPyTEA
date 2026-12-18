@@ -1,0 +1,16 @@
+{
+  "digest": "61c500155647aa88b204c87019275bf92c4bd6ed62d030b7f7ca3c5008ff4f4f",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 1.0,
+    "reason": "天然气与论文参数语义一致；目录报价单位为 kWh，模型单位为 MWh。",
+    "conversion_proxy": {
+      "source_unit": "kWh",
+      "target_unit": "MWh",
+      "factor": 0.001,
+      "relative_uncertainty": 0.0,
+      "source": "SI 单位前缀换算：1 kWh = 0.001 MWh"
+    }
+  }
+}

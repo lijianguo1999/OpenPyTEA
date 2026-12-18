@@ -1,0 +1,10 @@
+{
+  "digest": "d0e1d5f6c2806f4c9448948070f77115eb0226406e6f32c4feba07add46cf2d2",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "carbon_dioxide",
+    "confidence": 0.99,
+    "reason": "captured_CO2_kg 指向二氧化碳质量，目录中的 CO2 以 kg 报价，与模型单位直接匹配。",
+    "conversion_proxy": null
+  }
+}

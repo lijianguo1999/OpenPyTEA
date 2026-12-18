@@ -1,0 +1,10 @@
+{
+  "digest": "db96093760f63d8acdada60e2728a5c0c9ad4beb8138a5130129f76f7c9349e5",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数表示 CO₂ 年费（EUR/年），是年度成本指标而非商品报价；目录中的 CO₂ 商品按 kg 报价，语义与单位均不匹配。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "indices": [
+    0
+  ],
+  "route_details": {
+    "0": {
+      "product_unit": "t",
+      "units": {
+        "electricity": "kWh",
+        "硫酸": "kg",
+        "caustic": "kg",
+        "lime": "kg"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "CN:上海:2021",
+      "fx": {
+        "CNY": 0.1388888888888889
+      },
+      "fx_note": "Test assumption 7.20 CNY/USD",
+      "proxies": {
+        "硫酸": "Illustrative, low quality. Assumed 450 kg/t packs. Grade unverified."
+      },
+      "quotes": {
+        "硫酸": "价格汇总:158:H"
+      },
+      "retain_base": true,
+      "overrides": {
+        "electricity": {
+          "value": 0.08333333333333333,
+          "unit": "USD/kWh",
+          "note": "No regional tariff. Fixed 0.60 CNY/kWh, 7.20 CNY/USD."
+        }
+      }
+    },
+    {
+      "id": "CN:北京:2023",
+      "fx": {
+        "CNY": 0.1388888888888889
+      },
+      "fx_note": "Test assumption 7.20 CNY/USD",
+      "proxies": {
+        "硫酸": "Illustrative, low quality. Assumed 450 kg/t packs. Grade unverified."
+      },
+      "quotes": {
+        "硫酸": "价格汇总:872:H"
+      },
+      "retain_base": true,
+      "overrides": {
+        "electricity": {
+          "value": 0.08333333333333333,
+          "unit": "USD/kWh",
+          "note": "No regional tariff. Fixed 0.60 CNY/kWh, 7.20 CNY/USD."
+        }
+      }
+    }
+  ],
+  "finance": {}
+}

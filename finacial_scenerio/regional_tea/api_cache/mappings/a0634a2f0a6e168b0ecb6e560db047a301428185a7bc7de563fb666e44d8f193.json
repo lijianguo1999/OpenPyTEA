@@ -1,0 +1,10 @@
+{
+  "digest": "a0634a2f0a6e168b0ecb6e560db047a301428185a7bc7de563fb666e44d8f193",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "electricity",
+    "confidence": 0.99,
+    "reason": "“净购电_MWh”语义对应目录中的电力；目录报价单位为 kWh，模型单位为 MWh。",
+    "conversion_proxy": null
+  }
+}

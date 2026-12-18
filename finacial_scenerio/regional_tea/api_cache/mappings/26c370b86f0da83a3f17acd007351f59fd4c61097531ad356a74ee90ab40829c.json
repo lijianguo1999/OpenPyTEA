@@ -1,0 +1,10 @@
+{
+  "digest": "26c370b86f0da83a3f17acd007351f59fd4c61097531ad356a74ee90ab40829c",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "冷却水是水这一物料，目录中没有水；其他商品均不匹配。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "4a00705334f5fbb25a4e5d50d70588df559f70ff4e054cfd5e3dc8c325e407a6",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有生物质或生物质燃料商品；天然气、电力及其他化学品均与“生物质”语义不匹配，因此不能映射。",
+    "conversion_proxy": null
+  }
+}

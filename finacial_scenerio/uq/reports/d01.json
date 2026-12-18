@@ -1,0 +1,214 @@
+[
+  {
+    "region": "CN-JS",
+    "route": "Plasma-based CO production",
+    "base": 1069.8852448983598,
+    "quantiles": [
+      1057.424630404523,
+      1068.6920103525495,
+      1086.7002795495125
+    ],
+    "config": {
+      "price": 0.038888888888888896,
+      "price_uncertainty": {
+        "dist_id": 2,
+        "loc": -3.2840074135819464,
+        "std": 0.2718849453244867,
+        "min": 0,
+        "max": 0.32991248687264596
+      }
+    },
+    "audit": {
+      "price_id": "CN-JS-2024-national-H3405",
+      "original": 0.28,
+      "unit_factor": 1.0,
+      "fx_factor": 0.1388888888888889,
+      "source_unit": "CNY/kg",
+      "target_unit": "USD/kg",
+      "status": "prior",
+      "components": [
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "C",
+          "log_sigma": 0.13976194237515863,
+          "method": "prior",
+          "shared_factor_id": "anchor/carbon_dioxide_liquid/CN/C"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "G",
+          "log_sigma": 0.1823215567939546,
+          "method": "prior",
+          "shared_factor_id": "local/carbon_dioxide_liquid/CN-JS"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "R",
+          "log_sigma": 0.0769610411361284,
+          "method": "prior",
+          "shared_factor_id": "anchor/carbon_dioxide_liquid/CN/R"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "S",
+          "log_sigma": 0.04879016416943205,
+          "method": "prior",
+          "shared_factor_id": "anchor/carbon_dioxide_liquid/CN/S"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "T",
+          "log_sigma": 0.11332868530700327,
+          "method": "prior",
+          "shared_factor_id": "ppi/CN-JS/2024"
+        }
+      ],
+      "scope": "single marginal only; shared draws require external joint sampling"
+    }
+  },
+  {
+    "region": "CN-JS",
+    "route": "Electrolysis-based CO production",
+    "base": 1486.195827706657,
+    "quantiles": [
+      1461.805645161858,
+      1483.860211882456,
+      1519.109273896779
+    ],
+    "config": {
+      "price": 0.038888888888888896,
+      "price_uncertainty": {
+        "dist_id": 2,
+        "loc": -3.2840074135819464,
+        "std": 0.2718849453244867,
+        "min": 0,
+        "max": 0.32991248687264596
+      }
+    },
+    "audit": {
+      "price_id": "CN-JS-2024-national-H3405",
+      "original": 0.28,
+      "unit_factor": 1.0,
+      "fx_factor": 0.1388888888888889,
+      "source_unit": "CNY/kg",
+      "target_unit": "USD/kg",
+      "status": "prior",
+      "components": [
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "C",
+          "log_sigma": 0.13976194237515863,
+          "method": "prior",
+          "shared_factor_id": "anchor/carbon_dioxide_liquid/CN/C"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "G",
+          "log_sigma": 0.1823215567939546,
+          "method": "prior",
+          "shared_factor_id": "local/carbon_dioxide_liquid/CN-JS"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "R",
+          "log_sigma": 0.0769610411361284,
+          "method": "prior",
+          "shared_factor_id": "anchor/carbon_dioxide_liquid/CN/R"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "S",
+          "log_sigma": 0.04879016416943205,
+          "method": "prior",
+          "shared_factor_id": "anchor/carbon_dioxide_liquid/CN/S"
+        },
+        {
+          "price_id": "CN-JS-2024-national-H3405",
+          "component": "T",
+          "log_sigma": 0.11332868530700327,
+          "method": "prior",
+          "shared_factor_id": "ppi/CN-JS/2024"
+        }
+      ],
+      "scope": "single marginal only; shared draws require external joint sampling"
+    }
+  },
+  {
+    "region": "EU-DEU",
+    "route": "Plasma-based CO production",
+    "base": 1220.7975898180964,
+    "quantiles": [
+      1219.964526097757,
+      1220.7966178358747,
+      1221.8647889715764
+    ],
+    "config": {
+      "price": 0.0048591124007313375,
+      "price_uncertainty": {
+        "dist_id": 2,
+        "loc": -5.326899491343656,
+        "std": 0.13976194237515863,
+        "min": 0,
+        "max": 0.014864135925484218
+      }
+    },
+    "audit": {
+      "price_id": "EU-DEU-2024-external-L61",
+      "original": 0.00448928315044611,
+      "unit_factor": 1.0,
+      "fx_factor": 1.08238046875,
+      "source_unit": "EUR/kg",
+      "target_unit": "USD/kg",
+      "status": "prior",
+      "components": [
+        {
+          "price_id": "EU-DEU-2024-external-L61",
+          "component": "R",
+          "log_sigma": 0.13976194237515863,
+          "method": "prior",
+          "shared_factor_id": "EU-DEU-2024-external-L61/R"
+        }
+      ],
+      "scope": "single marginal only; shared draws require external joint sampling"
+    }
+  },
+  {
+    "region": "EU-DEU",
+    "route": "Electrolysis-based CO production",
+    "base": 1909.9967544695319,
+    "quantiles": [
+      1908.366130536773,
+      1909.9948519290242,
+      1912.085670885163
+    ],
+    "config": {
+      "price": 0.0048591124007313375,
+      "price_uncertainty": {
+        "dist_id": 2,
+        "loc": -5.326899491343656,
+        "std": 0.13976194237515863,
+        "min": 0,
+        "max": 0.014864135925484218
+      }
+    },
+    "audit": {
+      "price_id": "EU-DEU-2024-external-L61",
+      "original": 0.00448928315044611,
+      "unit_factor": 1.0,
+      "fx_factor": 1.08238046875,
+      "source_unit": "EUR/kg",
+      "target_unit": "USD/kg",
+      "status": "prior",
+      "components": [
+        {
+          "price_id": "EU-DEU-2024-external-L61",
+          "component": "R",
+          "log_sigma": 0.13976194237515863,
+          "method": "prior",
+          "shared_factor_id": "EU-DEU-2024-external-L61/R"
+        }
+      ],
+      "scope": "single marginal only; shared draws require external joint sampling"
+    }
+  }
+]

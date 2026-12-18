@@ -1,0 +1,10 @@
+{
+  "digest": "ee5b9fcac33279b3c8ece512d76bdcbc05d9ca202a7d89654394bae7d505c714",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "参数 deionized_water_m3 表示去离子水，模型目标单位为 m3，论文依据也明确为用水耗量和水价。给定目录中没有去离子水或其他语义匹配的水商品，因此无法选择 commodity_id，也不适用物性换算代理。",
+    "conversion_proxy": null
+  }
+}

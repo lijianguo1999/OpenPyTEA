@@ -1,0 +1,10 @@
+{
+  "digest": "d7abaf14b4f46bf0bfbc08adbb59cfdafe3bbda157c313f8643ec97c8268adac",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "这是按每千克甲酸甲酯计的分离公用工程费用，而非目录中的某种商品或其报价；没有语义匹配项。",
+    "conversion_proxy": null
+  }
+}

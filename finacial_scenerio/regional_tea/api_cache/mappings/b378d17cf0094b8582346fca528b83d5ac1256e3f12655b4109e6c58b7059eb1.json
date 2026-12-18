@@ -1,0 +1,10 @@
+{
+  "digest": "b378d17cf0094b8582346fca528b83d5ac1256e3f12655b4109e6c58b7059eb1",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有蒸汽或中压蒸汽商品；其他商品均与该参数语义不匹配。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "980cfa40c87a8dec8f4a4614bc147076347b2b4796ccd1aa2be7bf3264098fbb",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有水这一商品；氢气是厂内制取的产品，不能作为电解进水的商品映射。",
+    "conversion_proxy": null
+  }
+}

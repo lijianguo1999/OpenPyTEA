@@ -1,0 +1,12 @@
+version: '1.0'
+mode: hybrid  # hybrid / prior / calibrated
+log_tail_sigma: 8
+statistics:
+  provincial: mean
+  national: mean
+  cn_power: mean
+  eu_power: mean
+  eu_gas: mean
+  imports: mean
+  index: median
+  external: median

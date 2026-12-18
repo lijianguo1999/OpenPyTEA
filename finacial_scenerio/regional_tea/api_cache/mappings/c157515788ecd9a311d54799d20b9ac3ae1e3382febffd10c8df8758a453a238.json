@@ -1,0 +1,10 @@
+{
+  "digest": "c157515788ecd9a311d54799d20b9ac3ae1e3382febffd10c8df8758a453a238",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "参数 water_kg 及论文依据均指向水的质量需求与按质量计价；目录中没有水这一商品，其他商品均不构成语义匹配。t 到 kg 的单位换算不能弥补商品缺失。",
+    "conversion_proxy": null
+  }
+}

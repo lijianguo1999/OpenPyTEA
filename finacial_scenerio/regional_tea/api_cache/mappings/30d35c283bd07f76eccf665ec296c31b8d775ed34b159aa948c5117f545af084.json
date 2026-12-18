@@ -1,0 +1,16 @@
+{
+  "digest": "30d35c283bd07f76eccf665ec296c31b8d775ed34b159aa948c5117f545af084",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 1.0,
+    "reason": "参数及本地证据明确对应天然气，模型以MWh计量天然气能量。已检查目录中的kWh和kg两种报价单位：kWh可直接换算，1 kWh = 0.001 MWh；kg与MWh维度不同，采用天然气典型低位热值提供质量到能量的工程代理换算。该代理仅用于kg报价，不替代论文已有的USD/MWh价格。",
+    "conversion_proxy": {
+      "source_unit": "kg",
+      "target_unit": "MWh",
+      "factor": 0.0138888888888889,
+      "relative_uncertainty": 0.2,
+      "source": "API 工程代理：采用以甲烷为主的天然气典型低位热值50 MJ/kg，非具体报价气体的实测物性。按1 MWh = 3600 MJ，1 kg对应50/3600 MWh；每kg价格除以该factor得到每MWh价格。以0.2的一倍相对标准差表征成分与热值差异；论文未明确高低位热值基准，此处采用低位热值假设。"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "3c57b53a3660bc8c9d82ee3d357dc94e35e0e59c355d00aec08aebe4e86957c5",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "该参数表示杂项/厂务管理后的年度原币金额（EUR/年），属于成本汇总项，不对应目录中的任何单一经济商品；目录商品单位也不包含“原币金额”。",
+    "conversion_proxy": null
+  }
+}

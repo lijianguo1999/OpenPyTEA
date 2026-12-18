@@ -1,0 +1,10 @@
+{
+  "digest": "9d544bc4f219920222a9a57abea15d3820db8625e3153f1469a72fb9130e4166",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "phosphino_catalyst_kg 指含膦配体的催化剂，目录中没有语义匹配的商品。磷酸、磷酸二氢钾及单质金属均不能据此视为该催化剂；补充量和价格信息也不足以确定其具体组成，故不映射。",
+    "conversion_proxy": null
+  }
+}

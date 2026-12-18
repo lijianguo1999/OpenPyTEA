@@ -1,0 +1,10 @@
+{
+  "digest": "d610840648da1a9618a92b7c9b4102e9ecaa019d8059609bc239ee83dfdbb7db",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "electricity",
+    "confidence": 1.0,
+    "reason": "参数“净购电_MWh”及论文中的 purchased net electricity 均明确指向购入电力，与目录“电力”匹配。目录单位 kWh 与模型单位 MWh 同属能量维度，1 MWh = 1000 kWh，仅需单位倍率换算，不提供 conversion_proxy。",
+    "conversion_proxy": null
+  }
+}

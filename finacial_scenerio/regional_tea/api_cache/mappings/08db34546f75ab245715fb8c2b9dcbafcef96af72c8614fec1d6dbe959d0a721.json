@@ -1,0 +1,10 @@
+{
+  "digest": "08db34546f75ab245715fb8c2b9dcbafcef96af72c8614fec1d6dbe959d0a721",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有钌（ruthenium）或钌基催化剂商品；铂、镍等金属与钌基催化剂语义不匹配，不能替代。",
+    "conversion_proxy": null
+  }
+}

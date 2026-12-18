@@ -1,0 +1,10 @@
+{
+  "digest": "5d4ef615597f7623b6aab0c9cb7bde31cbd98b3031cffbb486b8ea0eb1dc2b9f",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "MP_steam_kg 指中压蒸汽，论文依据明确给出蒸汽质量用量及按吨计价。目录中没有蒸汽商品，天然气和电力均不与中压蒸汽语义匹配，因此不选择替代商品。",
+    "conversion_proxy": null
+  }
+}

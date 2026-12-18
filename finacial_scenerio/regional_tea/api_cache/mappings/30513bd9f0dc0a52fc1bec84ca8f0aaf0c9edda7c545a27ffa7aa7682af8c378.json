@@ -1,0 +1,10 @@
+{
+  "digest": "30513bd9f0dc0a52fc1bec84ca8f0aaf0c9edda7c545a27ffa7aa7682af8c378",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "“misc_balance_EUR”表示未具体归属的杂项金额，而非目录中的商品；目录不包含原币金额或通用费用商品。",
+    "conversion_proxy": null
+  }
+}

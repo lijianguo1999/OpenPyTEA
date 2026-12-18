@@ -1,0 +1,10 @@
+{
+  "digest": "28a180b66471ef90e9dff202c36f928294b1576ceaa9e19453f771941774027d",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "这是未分配的货币会计差额，按运行日归一化，并非目录中的物料或能源商品；不能映射为任何商品。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://api.claudecode.net.cn/v1/responses",
+  "model": "gpt-6-astra",
+  "returned_model": "gpt-6-astra",
+  "effort": "high",
+  "attempts": 1,
+  "usage": {
+    "input_tokens": 3063,
+    "output_tokens": 1453,
+    "total_tokens": 4516
+  },
+  "evidence_hash": "2902c0ea8833823a9a1db072df32440da61341ed0ec4efa733994789600ecaa7",
+  "created_at": 1797439163
+}

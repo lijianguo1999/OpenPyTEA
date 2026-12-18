@@ -1,0 +1,10 @@
+{
+  "digest": "9c7919b9ca39ded3b8000a85c5123b3bb9a1d17447d46b5939c8c883ed325bce",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数是未分配费用，计量基准为合成气质量；目录中没有合成气商品，不能映射为其单一组分。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "d61aa99207f11436e2068b38ac4746df26539b0bc3ae424d7e6e8c0b902009dc",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1,
+    "reason": "未分配年费是成本参数，不是目录中的商品；目录没有语义匹配项。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "IG/2021": {
+    "n": 23,
+    "areas": 23,
+    "used": false,
+    "mdape": 0.07058026907273374,
+    "mape": 0.07901342497399858,
+    "log_bias": -0.011715308834159862,
+    "rmse_log": 0.09319191032304791
+  },
+  "IG/2022": {
+    "n": 24,
+    "areas": 24,
+    "used": false,
+    "mdape": 0.11163386733690234,
+    "mape": 0.22455003689714237,
+    "log_bias": -0.06304844498116503,
+    "rmse_log": 0.28337562132384536
+  },
+  "IG/2023": {
+    "n": 22,
+    "areas": 22,
+    "used": false,
+    "mdape": 0.0670162978904929,
+    "mape": 0.08164379952677922,
+    "log_bias": -5.466817618203501e-05,
+    "rmse_log": 0.10018940873554648
+  },
+  "IG/2024": {
+    "n": 23,
+    "areas": 23,
+    "used": false,
+    "mdape": 0.06959959850103203,
+    "mape": 0.10097620509562885,
+    "log_bias": -0.03388833503662107,
+    "rmse_log": 0.12951240011447054
+  },
+  "months/1,2,3": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.0032296985196702543,
+    "mape": 0.0034478416329626295,
+    "log_bias": 0.0009387379684237828,
+    "rmse_log": 0.004197169086251681
+  },
+  "months/1,2,3,4,11,12": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.008759393993420739,
+    "mape": 0.00908423776758737,
+    "log_bias": 0.0011995021635342299,
+    "rmse_log": 0.010078365929561302
+  },
+  "months/1,2,3,4,12": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.004538752083524722,
+    "mape": 0.006620710969409004,
+    "log_bias": 0.004240951239022925,
+    "rmse_log": 0.00860248703982207
+  },
+  "months/1,2,3,4,5,6,7": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.012337482838279956,
+    "mape": 0.01452653494321492,
+    "log_bias": 0.0028998999717888144,
+    "rmse_log": 0.017704497501887455
+  },
+  "months/1,2,3,4,5,6,7,10": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.007922882925674224,
+    "mape": 0.008869273769424518,
+    "log_bias": -0.004688685957913862,
+    "rmse_log": 0.01023012254575767
+  },
+  "months/1,2,3,4,5,6,7,8,9,10": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.011955599554421381,
+    "mape": 0.017228676369781645,
+    "log_bias": -0.0016860637152545505,
+    "rmse_log": 0.020487045824760828
+  },
+  "months/1,2,3,4,5,6,7,8,9,11,12": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.041393198507334805,
+    "mape": 0.058366807182208165,
+    "log_bias": 0.035161781291913136,
+    "rmse_log": 0.07823327966001048
+  },
+  "months/1,2,3,4,8,9,10,11,12": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.020583499714279085,
+    "mape": 0.024387893483115115,
+    "log_bias": -0.003049082030525465,
+    "rmse_log": 0.030694062661920582
+  },
+  "months/11,12": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.0023911199108819226,
+    "mape": 0.0034457352739568695,
+    "log_bias": 0.0003876475425030636,
+    "rmse_log": 0.004105339292105568
+  },
+  "months/3": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.0014654198534036489,
+    "mape": 0.0017199306275553024,
+    "log_bias": -0.0014011014237310755,
+    "rmse_log": 0.002047026845761681
+  },
+  "months/5": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.001926892499456101,
+    "mape": 0.002998214215964558,
+    "log_bias": -0.00196722570907118,
+    "rmse_log": 0.0038961995394994364
+  },
+  "months/5,6,7": {
+    "n": 49,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.006911248079248367,
+    "mape": 0.008188635768052547,
+    "log_bias": 0.0012361936815440296,
+    "rmse_log": 0.010377760724312561
+  },
+  "province/acetonitrile": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.27731159914883363,
+    "mape": 0.32036752292328796,
+    "log_bias": -0.15969482709546243,
+    "rmse_log": 0.3037702316115559
+  },
+  "province/activated_carbon": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.1839708333333333,
+    "mape": 0.1351736361067436,
+    "log_bias": -0.000656535985683028,
+    "rmse_log": 0.15501840483741336
+  },
+  "province/ammonia": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.028288309112464882,
+    "mape": 0.02932660075002569,
+    "log_bias": 0.014765173236897342,
+    "rmse_log": 0.03062982327233502
+  },
+  "province/calcium_carbonate": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.020000000000000018,
+    "mape": 0.02722222222222226,
+    "log_bias": -0.00013885996173874232,
+    "rmse_log": 0.028767655463074335
+  },
+  "province/calcium_hydroxide": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.18021103896103874,
+    "mape": 0.21055075023490694,
+    "log_bias": 0.08241704614223466,
+    "rmse_log": 0.24516269447889563
+  },
+  "province/calcium_oxide": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.15431525888015352,
+    "mape": 0.16942973126326216,
+    "log_bias": -0.059274296191812154,
+    "rmse_log": 0.18086679259216376
+  },
+  "province/cyclohexane": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.22369198845452248,
+    "mape": 0.23289052681554182,
+    "log_bias": 0.1328158242862379,
+    "rmse_log": 0.3395733832951648
+  },
+  "province/diethanolamine": {
+    "n": 6,
+    "areas": 6,
+    "used": true,
+    "mdape": 0.09137492753623189,
+    "mape": 0.1436731570427988,
+    "log_bias": 0.04786477183711026,
+    "rmse_log": 0.2257392763280497
+  },
+  "province/dimethyl_carbonate": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.1718802500479789,
+    "mape": 0.1663257840226521,
+    "log_bias": -0.0011017688556838878,
+    "rmse_log": 0.17982862294636107
+  },
+  "province/dimethyl_ether": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.19046825396825384,
+    "mape": 0.2236810009349596,
+    "log_bias": 0.017138303482433937,
+    "rmse_log": 0.25641264914688755
+  },
+  "province/dimethyl_oxalate": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.4156116504854369,
+    "mape": 0.4693041214748595,
+    "log_bias": 0.13627851572010058,
+    "rmse_log": 0.4836515052648708
+  },
+  "province/dimethyl_sulfoxide": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.1681754146150949,
+    "mape": 0.2274789769465061,
+    "log_bias": 0.1712105875934723,
+    "rmse_log": 0.40651583160484983
+  },
+  "province/dimethylformamide": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.1825011082814566,
+    "mape": 0.15883556935433105,
+    "log_bias": -0.012151047428319704,
+    "rmse_log": 0.19144000766942312
+  },
+  "province/ethanolamine": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.1010711827531644,
+    "mape": 0.09092554914380091,
+    "log_bias": -0.004899983810385526,
+    "rmse_log": 0.1107322579535318
+  },
+  "province/ethyl_acetate": {
+    "n": 2,
+    "areas": 2,
+    "used": false,
+    "mdape": 0.030463917525773265,
+    "mape": 0.030463917525773265,
+    "log_bias": 3.9898639947466563e-17,
+    "rmse_log": 0.030459207484708612
+  },
+  "province/ethylene_glycol": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.21913717385688414,
+    "mape": 0.1822406165495924,
+    "log_bias": -0.06429283657679938,
+    "rmse_log": 0.17785887038104517
+  },
+  "province/ethylene_oxide": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.13337298440391226,
+    "mape": 0.20047947888266948,
+    "log_bias": 0.01474026763379633,
+    "rmse_log": 0.21203066628488032
+  },
+  "province/formic_acid": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.32968433281004705,
+    "mape": 0.38394713290450827,
+    "log_bias": -0.168962211361408,
+    "rmse_log": 0.35202540325727205
+  },
+  "province/hydrochloric_acid": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.4144512610770281,
+    "mape": 0.4609610859084615,
+    "log_bias": -0.13586909449105078,
+    "rmse_log": 0.4231185466155948
+  },
+  "province/magnesium_carbonate": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.3999999999999999,
+    "mape": 0.3616987179487179,
+    "log_bias": -0.022350628809837642,
+    "rmse_log": 0.3839230094393303
+  },
+  "province/magnesium_hydroxide": {
+    "n": 2,
+    "areas": 2,
+    "used": false,
+    "mdape": 1.4092524509803923,
+    "mape": 1.4092524509803923,
+    "log_bias": 0.0,
+    "rmse_log": 1.1433481825095013
+  },
+  "province/magnesium_oxide": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.4293892948882002,
+    "mape": 0.9778426178269732,
+    "log_bias": -0.25463370790378226,
+    "rmse_log": 0.7606073075963619
+  },
+  "province/methanol": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.24398310681102664,
+    "mape": 0.2716677742693394,
+    "log_bias": 0.012510843054743252,
+    "rmse_log": 0.2817057331511602
+  },
+  "province/methyl_formate": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.1428571428571428,
+    "mape": 0.140757803595105,
+    "log_bias": -0.022479673449698607,
+    "rmse_log": 0.14309899869733647
+  },
+  "province/methyldiethanolamine": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.047075663123599065,
+    "mape": 0.0520485524686273,
+    "log_bias": 0.02627068407901959,
+    "rmse_log": 0.06334185535664269
+  },
+  "province/molecular_sieve": {
+    "n": 2,
+    "areas": 2,
+    "used": false,
+    "mdape": 0.1145246832874805,
+    "mape": 0.1145246832874805,
+    "log_bias": 5.551115123125783e-17,
+    "rmse_log": 0.11427580034555364
+  },
+  "province/monopotassium_phosphate": {
+    "n": 7,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.10499778621125866,
+    "mape": 0.11863927558139835,
+    "log_bias": 0.05079201989359022,
+    "rmse_log": 0.1404385956524169
+  },
+  "province/n_propanol": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.04105463980463986,
+    "mape": 0.0432804246780832,
+    "log_bias": 0.0077471091088161925,
+    "rmse_log": 0.05021902519800899
+  },
+  "province/nickel": {
+    "n": 3,
+    "areas": 3,
+    "used": false,
+    "mdape": 0.010026025781790016,
+    "mape": 0.008755799640460952,
+    "log_bias": 0.0016425440627951635,
+    "rmse_log": 0.009055482720358294
+  },
+  "province/phosphoric_acid": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.05343267520260042,
+    "mape": 0.050691067742792084,
+    "log_bias": -0.027585335408891166,
+    "rmse_log": 0.05833041202267196
+  },
+  "province/potassium_bicarbonate": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.2761904761904762,
+    "mape": 0.2860504107303299,
+    "log_bias": 0.056483877644463706,
+    "rmse_log": 0.3148792869566335
+  },
+  "province/potassium_carbonate": {
+    "n": 7,
+    "areas": 7,
+    "used": true,
+    "mdape": 0.0040388213933650885,
+    "mape": 0.04407794880228831,
+    "log_bias": -0.004383347780173533,
+    "rmse_log": 0.07516294383686181
+  },
+  "province/potassium_chloride": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.09277444444444449,
+    "mape": 0.17852924442788976,
+    "log_bias": 0.015910856013120846,
+    "rmse_log": 0.2231891087958922
+  },
+  "province/potassium_hydroxide": {
+    "n": 11,
+    "areas": 11,
+    "used": true,
+    "mdape": 0.05071472184531878,
+    "mape": 0.08170582757933177,
+    "log_bias": 0.005281068673478599,
+    "rmse_log": 0.10887719285047298
+  },
+  "province/potassium_sulfate": {
+    "n": 2,
+    "areas": 2,
+    "used": false,
+    "mdape": 0.0591115770843752,
+    "mape": 0.0591115770843752,
+    "log_bias": 3.469446951953614e-17,
+    "rmse_log": 0.05907720669957487
+  },
+  "province/propylene_carbonate": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.19910206507380313,
+    "mape": 0.21598591639087877,
+    "log_bias": -0.11508667046238327,
+    "rmse_log": 0.2113434834469683
+  },
+  "province/propylene_oxide": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.10924726366233672,
+    "mape": 0.11698897268871905,
+    "log_bias": -0.05413586916160684,
+    "rmse_log": 0.13077466039770858
+  },
+  "province/sodium_bicarbonate": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.2069444444444445,
+    "mape": 0.20682004018316047,
+    "log_bias": 0.026527584236124925,
+    "rmse_log": 0.22797446224652562
+  },
+  "province/sodium_carbonate": {
+    "n": 5,
+    "areas": 5,
+    "used": false,
+    "mdape": 0.8925762626262627,
+    "mape": 0.7013013549740061,
+    "log_bias": 0.07315576512428942,
+    "rmse_log": 1.109312992098599
+  },
+  "province/sodium_formate": {
+    "n": 6,
+    "areas": 6,
+    "used": true,
+    "mdape": 0.08674778256847343,
+    "mape": 0.1725374340054123,
+    "log_bias": -0.07363705500503488,
+    "rmse_log": 0.22809549434664678
+  },
+  "province/sulfuric_acid": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.15669715007215013,
+    "mape": 0.13705480710194728,
+    "log_bias": 0.03143332285445509,
+    "rmse_log": 0.15495438136418987
+  },
+  "province/triethanolamine": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.10249527090154215,
+    "mape": 0.09446620704313927,
+    "log_bias": -0.05332388294144044,
+    "rmse_log": 0.09889928479908336
+  },
+  "province/urea": {
+    "n": 9,
+    "areas": 9,
+    "used": true,
+    "mdape": 0.10361173647177702,
+    "mape": 0.10668019602497852,
+    "log_bias": -0.026122664021237932,
+    "rmse_log": 0.1262301665526408
+  },
+  "province/vinyl_acetate": {
+    "n": 4,
+    "areas": 4,
+    "used": false,
+    "mdape": 0.06623443547068453,
+    "mape": 0.07672186150124558,
+    "log_bias": 0.009516499934275557,
+    "rmse_log": 0.10357673245073412
+  }
+}

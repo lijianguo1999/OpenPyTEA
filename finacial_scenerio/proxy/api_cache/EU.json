@@ -1,0 +1,339 @@
+{
+  "model": "gpt-6-astra",
+  "endpoint": "https://api.claudecode.net.cn/v1/responses",
+  "returned_model": "gpt-6-astra",
+  "created_at": 1797477563,
+  "effort": "high",
+  "digest": "9d013e23b7ba38d743cab120cf819dfaf64a3b6e7798fc464db9625517c5b860",
+  "evidence": {
+    "regions": {
+      "EU-ALB": "阿尔巴尼亚",
+      "EU-AND": "安道尔",
+      "EU-ARM": "亚美尼亚",
+      "EU-AUT": "奥地利",
+      "EU-AZE": "阿塞拜疆",
+      "EU-BEL": "比利时",
+      "EU-BGR": "保加利亚",
+      "EU-BIH": "波黑",
+      "EU-BLR": "白俄罗斯",
+      "EU-CHE": "瑞士",
+      "EU-CYP": "塞浦路斯",
+      "EU-CZE": "捷克",
+      "EU-DEU": "德国",
+      "EU-DNK": "丹麦",
+      "EU-ESP": "西班牙",
+      "EU-EST": "爱沙尼亚",
+      "EU-FIN": "芬兰",
+      "EU-FRA": "法国",
+      "EU-GBR": "英国",
+      "EU-GEO": "格鲁吉亚",
+      "EU-GRC": "希腊",
+      "EU-HRV": "克罗地亚",
+      "EU-HUN": "匈牙利",
+      "EU-IRL": "爱尔兰",
+      "EU-ISL": "冰岛",
+      "EU-ITA": "意大利",
+      "EU-KAZ": "哈萨克斯坦",
+      "EU-LIE": "列支敦士登",
+      "EU-LTU": "立陶宛",
+      "EU-LUX": "卢森堡",
+      "EU-LVA": "拉脱维亚",
+      "EU-MCO": "摩纳哥",
+      "EU-MDA": "摩尔多瓦",
+      "EU-MKD": "北马其顿",
+      "EU-MLT": "马耳他",
+      "EU-MNE": "黑山",
+      "EU-NLD": "荷兰",
+      "EU-NOR": "挪威",
+      "EU-POL": "波兰",
+      "EU-PRT": "葡萄牙",
+      "EU-ROU": "罗马尼亚",
+      "EU-RUS": "俄罗斯",
+      "EU-SMR": "圣马力诺",
+      "EU-SRB": "塞尔维亚",
+      "EU-SVK": "斯洛伐克",
+      "EU-SVN": "斯洛文尼亚",
+      "EU-SWE": "瑞典",
+      "EU-TUR": "土耳其",
+      "EU-UKR": "乌克兰",
+      "EU-VAT": "梵蒂冈",
+      "EU-XKX": "科索沃地区"
+    },
+    "candidates": {
+      "electricity": {
+        "2021": [
+          "EU-ALB",
+          "EU-AUT",
+          "EU-BEL",
+          "EU-BGR",
+          "EU-BIH",
+          "EU-DEU",
+          "EU-DNK",
+          "EU-ESP",
+          "EU-FIN",
+          "EU-FRA",
+          "EU-HUN",
+          "EU-IRL",
+          "EU-ITA",
+          "EU-MKD",
+          "EU-NLD",
+          "EU-NOR",
+          "EU-POL",
+          "EU-PRT",
+          "EU-ROU",
+          "EU-SRB",
+          "EU-SVK",
+          "EU-SWE",
+          "EU-TUR"
+        ],
+        "2022": [
+          "EU-ALB",
+          "EU-AUT",
+          "EU-BEL",
+          "EU-BGR",
+          "EU-BIH",
+          "EU-DEU",
+          "EU-DNK",
+          "EU-ESP",
+          "EU-FIN",
+          "EU-FRA",
+          "EU-HUN",
+          "EU-IRL",
+          "EU-ITA",
+          "EU-LTU",
+          "EU-MKD",
+          "EU-NLD",
+          "EU-NOR",
+          "EU-POL",
+          "EU-PRT",
+          "EU-ROU",
+          "EU-SRB",
+          "EU-SVK",
+          "EU-SWE",
+          "EU-TUR"
+        ],
+        "2023": [
+          "EU-ALB",
+          "EU-AUT",
+          "EU-BEL",
+          "EU-BGR",
+          "EU-BIH",
+          "EU-CYP",
+          "EU-DEU",
+          "EU-DNK",
+          "EU-ESP",
+          "EU-FRA",
+          "EU-GRC",
+          "EU-HUN",
+          "EU-IRL",
+          "EU-ITA",
+          "EU-MKD",
+          "EU-NLD",
+          "EU-NOR",
+          "EU-POL",
+          "EU-PRT",
+          "EU-ROU",
+          "EU-SRB",
+          "EU-SVK",
+          "EU-SWE",
+          "EU-TUR"
+        ],
+        "2024": [
+          "EU-ALB",
+          "EU-AUT",
+          "EU-BEL",
+          "EU-BGR",
+          "EU-BIH",
+          "EU-DEU",
+          "EU-DNK",
+          "EU-ESP",
+          "EU-FRA",
+          "EU-GRC",
+          "EU-HUN",
+          "EU-IRL",
+          "EU-ITA",
+          "EU-MKD",
+          "EU-NLD",
+          "EU-NOR",
+          "EU-POL",
+          "EU-PRT",
+          "EU-ROU",
+          "EU-SRB",
+          "EU-SVK",
+          "EU-SWE",
+          "EU-TUR"
+        ]
+      }
+    },
+    "missing": {
+      "electricity/EU-AND": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-ARM": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-AZE": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-BLR": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-CHE": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-GBR": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-KAZ": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-MCO": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-RUS": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-SMR": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-UKR": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-VAT": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "electricity/EU-GEO": [
+        2022
+      ]
+    }
+  },
+  "result": {
+    "electricity/EU-AND": {
+      "method": "donor",
+      "donor": "EU-ESP",
+      "G": 4,
+      "S": 2,
+      "reason": "与西班牙电网及工业口径较接近；安道尔负荷规模和山地供电结构差异需复核"
+    },
+    "electricity/EU-ARM": {
+      "method": "median",
+      "donor": null,
+      "G": 5,
+      "S": 4,
+      "reason": "候选中缺少稳定高可比市场；采用各年候选池中位数，外高加索供电结构差异待核"
+    },
+    "electricity/EU-AZE": {
+      "method": "donor",
+      "donor": "EU-TUR",
+      "G": 4,
+      "S": 3,
+      "reason": "区域电网联系和工业市场较接近；供电结构、负荷规模及价格机制差异需复核"
+    },
+    "electricity/EU-BLR": {
+      "method": "donor",
+      "donor": "EU-POL",
+      "G": 4,
+      "S": 3,
+      "reason": "东欧工业市场和传统电源特征较接近；跨境管制及价格机制差异需复核"
+    },
+    "electricity/EU-CHE": {
+      "method": "donor",
+      "donor": "EU-AUT",
+      "G": 4,
+      "S": 2,
+      "reason": "同属阿尔卑斯工业电力市场且统计口径相近；水电、税费和市场机制有差异"
+    },
+    "electricity/EU-GBR": {
+      "method": "donor",
+      "donor": "EU-IRL",
+      "G": 4,
+      "S": 3,
+      "reason": "同为岛屿市场且工业口径可比；英国规模、网络费用和税费差异需复核"
+    },
+    "electricity/EU-GEO": {
+      "method": "donor",
+      "donor": "EU-TUR",
+      "G": 4,
+      "S": 3,
+      "reason": "区域互联和工业市场较接近；格鲁吉亚水电结构与负荷规模差异需复核"
+    },
+    "electricity/EU-KAZ": {
+      "method": "donor",
+      "donor": "EU-POL",
+      "G": 5,
+      "S": 3,
+      "reason": "工业负荷和传统电源特征部分相似；地区、市场机制及供电结构差异较大"
+    },
+    "electricity/EU-MCO": {
+      "method": "donor",
+      "donor": "EU-FRA",
+      "G": 4,
+      "S": 4,
+      "reason": "按邻近供电体系及工业口径代理；摩纳哥工业负荷小，接入条件不具代表性"
+    },
+    "electricity/EU-RUS": {
+      "method": "donor",
+      "donor": "EU-POL",
+      "G": 5,
+      "S": 4,
+      "reason": "大陆工业市场和传统电源特征部分相似；规模、监管及年度市场冲击差异很大"
+    },
+    "electricity/EU-SMR": {
+      "method": "donor",
+      "donor": "EU-ITA",
+      "G": 4,
+      "S": 4,
+      "reason": "按意大利供电和电价体系代理；圣马力诺工业负荷及大用户接入条件有限"
+    },
+    "electricity/EU-UKR": {
+      "method": "donor",
+      "donor": "EU-POL",
+      "G": 4,
+      "S": 4,
+      "reason": "欧洲大陆工业市场及互联方向较接近；战争造成年度供电和市场风险需复核"
+    },
+    "electricity/EU-VAT": {
+      "method": "donor",
+      "donor": "EU-ITA",
+      "G": 4,
+      "S": 5,
+      "reason": "按意大利供电体系代理；梵蒂冈缺少可比工业负荷，电压税费条件需复核"
+    }
+  }
+}

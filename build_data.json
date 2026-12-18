@@ -1,0 +1,780 @@
+{
+  "data": {
+    "project": {
+      "project": {
+        "name": "Spurgeon and Kumar (2018) 四条 CO2 电合成路线",
+        "description": "依据正文和补充材料重建四条基准完整路线。前三种路线功能单位为USD/gge，甲酸路线原文核心LCF为USD/kg。资本成本基年2018 USD，USD/USD=1，无汇率或跨年折算。按365运行日、利用率1将年产量和运行消耗换算为日值。产品是电解器披露产量，不假设未披露的液体精制。"
+      }
+    },
+    "active_plant": 0,
+    "plants": [
+      {
+        "name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景",
+        "equipment": [
+          {
+            "name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景整套设施汇总资本",
+            "process_type": "Fluids",
+            "category": "Other",
+            "type": "Equipment",
+            "material": "Carbon steel",
+            "purchased_cost": 6704835252,
+            "cost_year": 2018,
+            "target_year": 2018,
+            "erection_factor": 0,
+            "piping_factor": 0,
+            "instrumentation_factor": 0,
+            "electrical_factor": 0,
+            "civil_factor": 0,
+            "structural_factor": 0,
+            "lagging_factor": 0,
+            "material_factor": 1
+          }
+        ],
+        "plant": {
+          "plant_name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景",
+          "process_type": "Fluids",
+          "country": "United States",
+          "region": "Gulf Coast",
+          "currency": "USD",
+          "interest_rate": 0.12,
+          "project_lifetime": 20,
+          "plant_utilization": 1.0,
+          "tax_rate": 0.0,
+          "operators_hired": 0,
+          "operator_hourly_rate": {
+            "rate": 0
+          },
+          "working_weeks_per_year": 52,
+          "working_shifts_per_week": 7,
+          "operating_shifts_per_day": 3,
+          "working_capital": 0,
+          "fixed_capital_factors": {
+            "osbl": 0,
+            "de": 0,
+            "contingency": 0
+          },
+          "fixed_opex_factors": {
+            "supervision": 0,
+            "direct_salary_overhead": 0,
+            "laboratory_charges": 0,
+            "maintenance": 0,
+            "taxes_insurance": 0,
+            "rent_of_land": 0,
+            "environmental_charges": 0,
+            "operating_supplies": 0,
+            "general_plant_overhead": 0,
+            "working_capital": 0,
+            "working_capital_interest": 0,
+            "patents_royalties": 0,
+            "distribution_selling": 0,
+            "rnd": 0
+          },
+          "fixed_opex_components": {
+            "maintenance_costs": 165678313.11085716
+          },
+          "additional_capex_cost": {
+            "electrolyzer_replacement_year_7": 572808162.8571428,
+            "electrolyzer_replacement_year_14": 572808162.8571428
+          },
+          "additional_capex_years": {
+            "electrolyzer_replacement_year_7": 7,
+            "electrolyzer_replacement_year_14": 14
+          },
+          "plant_products": {
+            "柴油_C10H22_kg": {
+              "production": 906849.3150684931,
+              "price": 0
+            }
+          },
+          "variable_opex_inputs": {}
+        }
+      },
+      {
+        "name": "CO2–C2H5OH：一步电合成乙醇，基准情景",
+        "equipment": [
+          {
+            "name": "CO2–C2H5OH：一步电合成乙醇，基准情景整套设施汇总资本",
+            "process_type": "Fluids",
+            "category": "Other",
+            "type": "Equipment",
+            "material": "Carbon steel",
+            "purchased_cost": 26115514534,
+            "cost_year": 2018,
+            "target_year": 2018,
+            "erection_factor": 0,
+            "piping_factor": 0,
+            "instrumentation_factor": 0,
+            "electrical_factor": 0,
+            "civil_factor": 0,
+            "structural_factor": 0,
+            "lagging_factor": 0,
+            "material_factor": 1
+          }
+        ],
+        "plant": {
+          "plant_name": "CO2–C2H5OH：一步电合成乙醇，基准情景",
+          "process_type": "Fluids",
+          "country": "United States",
+          "region": "Gulf Coast",
+          "currency": "USD",
+          "interest_rate": 0.12,
+          "project_lifetime": 20,
+          "plant_utilization": 1.0,
+          "tax_rate": 0.0,
+          "operators_hired": 0,
+          "operator_hourly_rate": {
+            "rate": 0
+          },
+          "working_weeks_per_year": 52,
+          "working_shifts_per_week": 7,
+          "operating_shifts_per_day": 3,
+          "working_capital": 0,
+          "fixed_capital_factors": {
+            "osbl": 0,
+            "de": 0,
+            "contingency": 0
+          },
+          "fixed_opex_factors": {
+            "supervision": 0,
+            "direct_salary_overhead": 0,
+            "laboratory_charges": 0,
+            "maintenance": 0,
+            "taxes_insurance": 0,
+            "rent_of_land": 0,
+            "environmental_charges": 0,
+            "operating_supplies": 0,
+            "general_plant_overhead": 0,
+            "working_capital": 0,
+            "working_capital_interest": 0,
+            "patents_royalties": 0,
+            "distribution_selling": 0,
+            "rnd": 0
+          },
+          "fixed_opex_components": {
+            "maintenance_costs": 605769901.0148572
+          },
+          "additional_capex_cost": {
+            "electrolyzer_replacement_year_7": 2694489597.857143,
+            "electrolyzer_replacement_year_14": 2694489597.857143
+          },
+          "additional_capex_years": {
+            "electrolyzer_replacement_year_7": 7,
+            "electrolyzer_replacement_year_14": 14
+          },
+          "plant_products": {
+            "乙醇_kg": {
+              "production": 1210958.904109589,
+              "price": 0
+            },
+            "CO_kg": {
+              "production": 1987558.904109589,
+              "price": 0.6
+            },
+            "H2_kg": {
+              "production": 286106.30136986304,
+              "price": 1.9
+            },
+            "乙烯_C2H4_kg": {
+              "production": 899265.205479452,
+              "price": 0.989
+            }
+          },
+          "variable_opex_inputs": {}
+        }
+      },
+      {
+        "name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景",
+        "equipment": [
+          {
+            "name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景整套设施汇总资本",
+            "process_type": "Fluids",
+            "category": "Other",
+            "type": "Equipment",
+            "material": "Carbon steel",
+            "purchased_cost": 54100005928,
+            "cost_year": 2018,
+            "target_year": 2018,
+            "erection_factor": 0,
+            "piping_factor": 0,
+            "instrumentation_factor": 0,
+            "electrical_factor": 0,
+            "civil_factor": 0,
+            "structural_factor": 0,
+            "lagging_factor": 0,
+            "material_factor": 1
+          }
+        ],
+        "plant": {
+          "plant_name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景",
+          "process_type": "Fluids",
+          "country": "United States",
+          "region": "Gulf Coast",
+          "currency": "USD",
+          "interest_rate": 0.12,
+          "project_lifetime": 20,
+          "plant_utilization": 1.0,
+          "tax_rate": 0.0,
+          "operators_hired": 0,
+          "operator_hourly_rate": {
+            "rate": 0
+          },
+          "working_weeks_per_year": 52,
+          "working_shifts_per_week": 7,
+          "operating_shifts_per_day": 3,
+          "working_capital": 0,
+          "fixed_capital_factors": {
+            "osbl": 0,
+            "de": 0,
+            "contingency": 0
+          },
+          "fixed_opex_factors": {
+            "supervision": 0,
+            "direct_salary_overhead": 0,
+            "laboratory_charges": 0,
+            "maintenance": 0,
+            "taxes_insurance": 0,
+            "rent_of_land": 0,
+            "environmental_charges": 0,
+            "operating_supplies": 0,
+            "general_plant_overhead": 0,
+            "working_capital": 0,
+            "working_capital_interest": 0,
+            "patents_royalties": 0,
+            "distribution_selling": 0,
+            "rnd": 0
+          },
+          "fixed_opex_components": {
+            "maintenance_costs": 1245639903.1451428
+          },
+          "additional_capex_cost": {
+            "electrolyzer_replacement_year_7": 5690197283.142857,
+            "electrolyzer_replacement_year_14": 5690197283.142857
+          },
+          "additional_capex_years": {
+            "electrolyzer_replacement_year_7": 7,
+            "electrolyzer_replacement_year_14": 14
+          },
+          "plant_products": {
+            "乙醇_kg": {
+              "production": 2660273.97260274,
+              "price": 0
+            },
+            "CO_kg": {
+              "production": 153479.45205479453,
+              "price": 0.6
+            },
+            "H2_kg": {
+              "production": 431921.09589041094,
+              "price": 1.9
+            },
+            "乙烯_C2H4_kg": {
+              "production": 72018.07671232877,
+              "price": 0.989
+            },
+            "乙酸_CH3COOH_kg": {
+              "production": 1842691.506849315,
+              "price": 0.6
+            }
+          },
+          "variable_opex_inputs": {}
+        }
+      },
+      {
+        "name": "CO2–HCOOH：直接电合成甲酸，基准情景",
+        "equipment": [
+          {
+            "name": "CO2–HCOOH：直接电合成甲酸，基准情景整套设施汇总资本",
+            "process_type": "Fluids",
+            "category": "Other",
+            "type": "Equipment",
+            "material": "Carbon steel",
+            "purchased_cost": 16230723374,
+            "cost_year": 2018,
+            "target_year": 2018,
+            "erection_factor": 0,
+            "piping_factor": 0,
+            "instrumentation_factor": 0,
+            "electrical_factor": 0,
+            "civil_factor": 0,
+            "structural_factor": 0,
+            "lagging_factor": 0,
+            "material_factor": 1
+          }
+        ],
+        "plant": {
+          "plant_name": "CO2–HCOOH：直接电合成甲酸，基准情景",
+          "process_type": "Fluids",
+          "country": "United States",
+          "region": "Gulf Coast",
+          "currency": "USD",
+          "interest_rate": 0.12,
+          "project_lifetime": 20,
+          "plant_utilization": 1.0,
+          "tax_rate": 0.0,
+          "operators_hired": 0,
+          "operator_hourly_rate": {
+            "rate": 0
+          },
+          "working_weeks_per_year": 52,
+          "working_shifts_per_week": 7,
+          "operating_shifts_per_day": 3,
+          "working_capital": 0,
+          "fixed_capital_factors": {
+            "osbl": 0,
+            "de": 0,
+            "contingency": 0
+          },
+          "fixed_opex_factors": {
+            "supervision": 0,
+            "direct_salary_overhead": 0,
+            "laboratory_charges": 0,
+            "maintenance": 0,
+            "taxes_insurance": 0,
+            "rent_of_land": 0,
+            "environmental_charges": 0,
+            "operating_supplies": 0,
+            "general_plant_overhead": 0,
+            "working_capital": 0,
+            "working_capital_interest": 0,
+            "patents_royalties": 0,
+            "distribution_selling": 0,
+            "rnd": 0
+          },
+          "fixed_opex_components": {
+            "maintenance_costs": 379730277.5085715
+          },
+          "additional_capex_cost": {
+            "electrolyzer_replacement_year_7": 1636594750.8214288,
+            "electrolyzer_replacement_year_14": 1636594750.8214288
+          },
+          "additional_capex_years": {
+            "electrolyzer_replacement_year_7": 7,
+            "electrolyzer_replacement_year_14": 14
+          },
+          "plant_products": {
+            "甲酸_HCOOH_kg": {
+              "production": 8273972.602739726,
+              "price": 0
+            },
+            "CO_kg": {
+              "production": 214871.23287671234,
+              "price": 0.6
+            },
+            "H2_kg": {
+              "production": 7732.602739726028,
+              "price": 1.9
+            }
+          },
+          "variable_opex_inputs": {}
+        }
+      }
+    ],
+    "analysis": {
+      "additional_capex": true,
+      "fixed_capital": {
+        "run": true
+      },
+      "fixed_opex": {
+        "run": true
+      },
+      "variable_opex": {
+        "run": true
+      },
+      "levelized_cost": {
+        "run": true
+      },
+      "direct_costs": {
+        "run": false
+      },
+      "cash_flow": {
+        "run": false
+      },
+      "sensitivity": {
+        "run": false,
+        "cases": [],
+        "plants": []
+      },
+      "monte_carlo": {
+        "run": false,
+        "plants": []
+      },
+      "tornado": {
+        "run": false,
+        "plants": []
+      }
+    },
+    "output": {
+      "save_json": true,
+      "save_plots": false,
+      "plot_format": "png",
+      "dpi": 300
+    }
+  },
+  "evidence": {
+    "routes": [
+      {
+        "name": "CO2–CO–FTL：电解制CO耦合费托柴油，基准情景",
+        "boundary": "作者建模路线：500 MW燃煤电站烟气中的CO2经MEA捕集、CO2电解、气体分离与循环后，与外购清洁电解氢混合，进入费托合成、石脑油升级、余热回收及发电系统。费托含碳副产物燃烧发电抵扣购电；外购氢生产用电已包含在氢价中。柴油按C10H22近似，报告产量331000000 kg/year、117000000 gge/year及9279 bbl/day，经济功能单位为USD/gge。依据：正文图2、表2、Fischer–Tropsch system及Electricity章节，补充材料表S6。本次可核查材料为documents提供的正文与补充材料提取全文，未能核验PDF原件或图像内数值；提取文本未保留可核实页码，故使用表号和章节定位。资本按作者system capital expense原值记录为整套设施固定投资口径，包含设备、安装及列明的间接建设费用；未披露营运资金，不将该值记录为固定资本加营运资金的total_capital。未单列可比ISBL，也未直接报告按固定、变动分类的完整年度运行费用。表S6系统资本比表S1与表S6各系统资本加总少100467 USD，保留报告值，不自行校正。表S1捕集量705600000 kmol/year与表S6的新鲜CO2流量约70600000 kmol/year相差约十倍，未据此前者生成原料投入。",
+        "source_currency": "USD",
+        "currency": "USD",
+        "factor": 1,
+        "cost_year": 2018,
+        "conversion_basis": "原币与目标币均为USD，换算系数1，无汇率转换或额外跨年调整。正文Capital cost analysis、表1及补充材料表S1—S4将资本统一到2018年美元；使用表2基准购电价和购氢价。运行价格采用论文2018年模型口径，原文未逐项披露报价采集年。电量为已披露分项的算术净额；氢质量由已披露摩尔流量按2.016 kg/kmol换算。",
+        "references": [
+          {
+            "metric": "annual_output",
+            "value": 331000000,
+            "unit": "kg/year",
+            "source": "补充材料表S6，Diesel fuel (C10H22) production rate质量行；所提供文本无可核实页码。"
+          },
+          {
+            "metric": "fixed_capital",
+            "value": 6704835252,
+            "unit": "currency",
+            "source": "补充材料表S6，CO2-CO-FTL system capital expense, 2018 $；正文Capital cost analysis、CO2 electrolyzers及补充材料表S2定义设备、安装和间接建设投资。按设施固定投资归类，未披露营运资金；并非已证实包含营运资金的总资本。所提供文本无可核实页码。"
+          }
+        ],
+        "inputs": [
+          {
+            "key": "electricity_kWh",
+            "quantity": 6900315000,
+            "quantity_unit": "kWh",
+            "basis": "year",
+            "price": 0.06,
+            "price_unit": "kWh",
+            "quantity_source": "补充材料表S1捕集耗电1460000000 kWh/year；表S6电解耗电6740000000、分离循环耗电315000、副产物发电抵扣1300000000 kWh/year；净额为1460000000+6740000000+315000-1300000000=6900315000 kWh/year。正文Electricity规定外购氢生产电耗不另加。结果由已取整分项求和，精度受原表限制；文本无可核实页码。",
+            "price_source": "正文表2基准情景及Electricity章节，0.06 USD/kWh；文本无可核实页码。"
+          },
+          {
+            "key": "hydrogen_kg",
+            "quantity": 135273600,
+            "quantity_unit": "kg",
+            "basis": "year",
+            "price": 5,
+            "price_unit": "kg",
+            "quantity_source": "补充材料表S6，外供费托H2为67100000 kmol/year；按H2摩尔质量2.016 kg/kmol换算为135273600 kg/year。电解器自产H2为1400000 kmol/year，未重复列为外购。正文Fischer–Tropsch system说明外供氢来自清洁能源水电解；文本无可核实页码。",
+            "price_source": "正文表2基准情景及Fischer–Tropsch system章节，外购清洁电解氢5 USD/kg；不是补充材料表S5的副产氢销售价1.90 USD/kg。文本无可核实页码。"
+          }
+        ],
+        "coverage": {
+          "feedstock": {
+            "status": "documented",
+            "basis": "正文Power plant、CO2 capture、Fischer–Tropsch system及补充材料表S6披露烟气来源、捕集和循环，以及外购氢数量与价格。CO2为厂内捕集原料，捕集资本和能耗单独建模，未给外购CO2单价，不能赋予虚构的零价采购量。表S1捕集量与表S6物料流存在约十倍差异，见boundary；文本无可核实页码。"
+          },
+          "electricity": {
+            "status": "documented",
+            "basis": "补充材料表S1、S6与正文表2可独立核实捕集、电解、分离循环电耗、费托发电抵扣及统一电价。净电费按已披露取整电量计算为414018900 USD/year，仅为电费，不作为完整variable_opex；文本无可核实页码。"
+          },
+          "steam": {
+            "status": "missing",
+            "basis": "正文CO2 capture提及约120°C的MEA再生；补充材料表S6列余热回收和蒸汽循环资本及汽轮机输出145.3 MW。捕集能耗以电力损失等价量计入，但未披露各压力等级蒸汽流量、采购价或单独蒸汽费用；不能由汽轮机功率反推蒸汽物耗。文本无可核实页码。"
+          },
+          "water": {
+            "status": "missing",
+            "basis": "正文CO2 electrolyzers描述阳极水氧化；表S1—S6未给本路线工艺补水、冷却水、循环水或水处理数量和报价。外购氢的制氢过程在氢采购边界之外；文本无可核实页码。"
+          },
+          "fuel": {
+            "status": "not_applicable",
+            "basis": "正文Fischer–Tropsch system与Byproduct value明确将内部含碳副产物用于燃烧发电，其效益计为表S6发电抵扣；作者基准模型未设置额外外购燃料输入。电站煤耗在上游发电边界之外，外购H2按原料记录；文本无可核实页码。"
+          },
+          "catalyst": {
+            "status": "missing",
+            "basis": "正文CO2 to CO to Fischer–Tropsch diesel指出CO电解采用Ag催化条件，Fischer–Tropsch system指出费托采用铁催化剂。正文CO2 electrolyzers和表S2将电解器主要部件更换作为总包费用，每7年为安装资本的15%，并假定电催化剂稳定性与该周期相容；未拆分Ag催化剂装填量、更新量或单价，费托铁催化剂亦无独立数量、报价或明确费用归属。文本无可核实页码。"
+          },
+          "solvent": {
+            "status": "missing",
+            "basis": "正文CO2 capture明确使用并再生MEA，柴油路线结果章节提及Ag催化剂的离子液体电解质；未披露MEA或离子液体的初装量、补充量、损耗和价格，也未明确将其费用列入某一运行总额。文本无可核实页码。"
+          },
+          "other_consumables": {
+            "status": "included_in_total",
+            "basis": "正文CO2 electrolyzers及补充材料表S2将电解器主要部件更换费用按安装资本15%计入第7、14年的运行费用，未分列膜、电极及其他部件数量和单价。该项为周期性总包更换费，不是每年15%的耗材费；PSA吸附剂及其他日常耗材未另披露。文本无可核实页码。"
+          },
+          "waste": {
+            "status": "missing",
+            "basis": "正文Fischer–Tropsch system说明参考流程副产CO2放空，表S3给出97%的CO2循环回收率；正文和表S1—S6未给废溶剂、废催化剂、废水、固废的处置量和收费。基准碳排放信用为0，不等于废物处置费为0；文本无可核实页码。"
+          },
+          "labor": {
+            "status": "missing",
+            "basis": "正文Operating and maintenance仅给统包年度运维费率，未明确说明人工是否包含其中，也未给人数、工资或单独人工费用，不能将其认定为已披露的人工总额；文本无可核实页码。"
+          },
+          "maintenance": {
+            "status": "included_in_total",
+            "basis": "正文Operating and maintenance：电解器按安装资本的3.2%/year计运维费，捕集、气体分离和费托系统按各自资本总额的3.2%/year计运维费；维修未从统包O&M中拆分。正文CO2 electrolyzers与表S2另规定第7、14年主要部件更换费为电解器安装资本15%，不能以包含间接建设费用的电解器总资本直接替代安装资本基数。文本无可核实页码。"
+          },
+          "overhead": {
+            "status": "missing",
+            "basis": "正文及补充材料未单列管理、保险、一般管理或其他间接运行费用，统包O&M未明确其构成。表S2的工程设计、许可、场地准备和预备费属于建设资本，不能作为年度管理费用。正文Net present value analysis采用税前环境且不计资本折旧；文本无可核实页码。"
+          }
+        },
+        "excluded_capital": [
+          "正文Power plant：不直接纳入500 MW上游燃煤电站本体资本；电站资本与运行成本通过购电价格间接体现，CO2捕集增量资本仍计入本路线。",
+          "正文Fischer–Tropsch system：煤制油参考流程中的煤预处理及将煤转化为净化合成气的上游单元不纳入，仅采用合成气之后的费托岛、石脑油升级、顶部发电单元和余热回收及蒸汽循环单元。"
+        ]
+      },
+      {
+        "name": "CO2–C2H5OH：一步电合成乙醇，基准情景",
+        "boundary": "作者建模路线：500 MW燃煤电站烟气CO2经MEA捕集、单级电解、气体分离及CO2循环，直接生产乙醇，并销售CO、H2和乙烯副产物。报告乙醇产量442000000 kg/year和90100000 gge/year，经济功能单位为USD/gge。依据：正文图5、表4及补充材料表S7。未披露液体产品浓度、纯度或独立乙醇精馏脱水单元，不将电解产量解释为已验证的燃料级乙醇出厂量，也不补造分离设备和公用工程。本次依据documents提供的提取全文，未能核验PDF原件或图像内数值；文本未保留可核实页码。系统资本按设施固定投资归类，营运资金未披露，不能记录为含营运资金的total_capital；未单列ISBL或完整固定、变动年度OPEX。表S7系统资本比表S1与表S7分项加总少100467 USD，保留原报告值。表S1捕集量705600000 kmol/year与表S7进料减循环所得约70600000 kmol/year相差约十倍，未据此前者生成原料投入。",
+        "source_currency": "USD",
+        "currency": "USD",
+        "factor": 1,
+        "cost_year": 2018,
+        "conversion_basis": "原币和目标币均为USD，系数1。正文表1及Capital cost analysis规定2018年成本基准；资本使用作者已经折算到2018年的值，购电采用正文表4基准价0.06 USD/kWh。运行报价采集年未逐项披露，不追加通胀调整。净购电由同一边界的已披露年度分项相加。",
+        "references": [
+          {
+            "metric": "annual_output",
+            "value": 442000000,
+            "unit": "kg/year",
+            "source": "补充材料表S7，C2H5OH production rate from electrolyzer质量行；为电解器乙醇产量，未披露独立精制收率。文本无可核实页码。"
+          },
+          {
+            "metric": "fixed_capital",
+            "value": 26115514534,
+            "unit": "currency",
+            "source": "补充材料表S7，CO2-C2H5OH system capital expense, 2018 $；正文资本方法和表S2定义设备、安装及间接建设投资。按固定投资归类，营运资金未披露；文本无可核实页码。"
+          }
+        ],
+        "inputs": [
+          {
+            "key": "electricity_kWh",
+            "quantity": 26760359000,
+            "quantity_unit": "kWh",
+            "basis": "year",
+            "price": 0.06,
+            "price_unit": "kWh",
+            "quantity_source": "补充材料表S1捕集耗电1460000000 kWh/year，表S7电解耗电25300000000及分离循环耗电359000 kWh/year；相加为26760359000 kWh/year。无本路线内部发电抵扣；结果精度受原表取整限制。文本无可核实页码。",
+            "price_source": "正文表4基准情景及Electricity章节，0.06 USD/kWh；文本无可核实页码。"
+          }
+        ],
+        "coverage": {
+          "feedstock": {
+            "status": "documented",
+            "basis": "正文CO2 capture与补充材料表S7披露厂内捕集CO2及循环流：电解器总CO2进料137000000、循环66400000 kmol/year。没有外购CO2报价；不得将循环流作为外购原料。表S1捕集量存在数量级矛盾，见boundary；文本无可核实页码。"
+          },
+          "electricity": {
+            "status": "documented",
+            "basis": "表S1、S7与正文表4给出捕集、电解和分离循环电量及购电价。按报告取整电量求得电费1605621540 USD/year，属于电费分项，不能代表完整variable_opex。CO、H2和乙烯按正文Byproduct value作为副产物收入，不扣减物理购电量；文本无可核实页码。"
+          },
+          "steam": {
+            "status": "missing",
+            "basis": "正文CO2 capture提及MEA约120°C再生，表S1以等价电耗计捕集能耗；未披露蒸汽等级、数量和价格。表S7亦未提供乙醇精制蒸汽负荷，不能补造；文本无可核实页码。"
+          },
+          "water": {
+            "status": "missing",
+            "basis": "正文CO2 electrolyzers涉及阳极水氧化，但表S1—S3、S7未给工艺补水、冷却水及水处理流量或报价；文本无可核实页码。"
+          },
+          "fuel": {
+            "status": "not_applicable",
+            "basis": "正文图5、表4、Electricity与Byproduct value及表S7所定义基准路线采用购电驱动，未设置外购燃料输入；H2、CO及乙烯为销售副产物。上游燃煤电站不在直接燃料核算边界内；文本无可核实页码。"
+          },
+          "catalyst": {
+            "status": "included_in_total",
+            "basis": "正文CO2 to C2H5OH采用纳米结构Cu阴极性能；正文CO2 electrolyzers和表S2以PEM电解器整机资本及每7年主要部件总包更换费建模，并假定电催化剂稳定性与更换周期相容。未单列Cu催化剂装填量、更换量或单价，不生成独立催化剂输入；文本无可核实页码。"
+          },
+          "solvent": {
+            "status": "missing",
+            "basis": "正文CO2 capture采用MEA吸收再生，未披露MEA补充量或价格；本路线电解液组成、补充量和价格亦未在经济数据中单列，不能确认具体费用已纳入统包O&M；文本无可核实页码。"
+          },
+          "other_consumables": {
+            "status": "included_in_total",
+            "basis": "正文CO2 electrolyzers、Net present value analysis及表S2将电解器主要部件更换费计入第7、14年运行费用，每次为安装资本15%；膜、电极等未独立拆分。PSA吸附剂等其他耗材未披露；文本无可核实页码。"
+          },
+          "waste": {
+            "status": "missing",
+            "basis": "表S3披露CO2循环回收率97%，表S7披露过程流量，但未给废水、废MEA、废催化剂及其他废物流处置价格或费用。基准碳信用为0，不可据此推定处置费用为0；文本无可核实页码。"
+          },
+          "labor": {
+            "status": "missing",
+            "basis": "正文Operating and maintenance仅给3.2%年度统包运维费率，未明确人工包含关系，也未列定员、工资或人工总额；文本无可核实页码。"
+          },
+          "maintenance": {
+            "status": "included_in_total",
+            "basis": "正文Operating and maintenance：电解器安装资本的3.2%/year，以及捕集和气体分离系统各自资本总额的3.2%/year，作为统包O&M；维修不能单独拆分。第7、14年另计电解器安装资本15%的主要部件更换费。表S7电解器total capital包含间接建设费，不能直接替代installed capital计费基数；文本无可核实页码。"
+          },
+          "overhead": {
+            "status": "missing",
+            "basis": "正文及表S1—S3、S7未单列管理、保险和间接运行费用，亦未明确其包含于O&M。表S2的工程、许可和预备费属于资本。正文Net present value analysis按税前分析且不计资本折旧；文本无可核实页码。"
+          }
+        },
+        "excluded_capital": [
+          "正文Power plant：上游500 MW燃煤电站本体资本不直接纳入，电站资本与运行费用通过电价间接体现；CO2捕集增量投资计入本路线。"
+        ]
+      },
+      {
+        "name": "CO2–CO–C2H5OH：两步级联电合成乙醇，基准情景",
+        "boundary": "作者建模路线：500 MW燃煤电站烟气CO2经MEA捕集后，第一电解器制CO，分离并循环CO2；第二电解器将CO转化为乙醇，再分离循环未反应CO。H2、CO、乙烯及乙酸为销售副产物。报告乙醇产量971000000 kg/year和198000000 gge/year，经济功能单位为USD/gge。依据：正文图8、表6及补充材料表S8和续表。未披露乙醇、乙酸的独立液体分离精制负荷、纯度与回收率，不补造相应设备或物耗。本次依据documents中的提取全文，未能核验PDF原件或图像内数值；文本无可核实页码。系统资本按设施固定投资归类；营运资金、可比ISBL及完整年度固定与变动OPEX未单列。表S8系统资本比表S1与表S8分项加总少100467 USD，保留原报告值。表S1捕集量705600000 kmol/year与表S8第一电解器新鲜CO2约70600000 kmol/year相差约十倍，未据此前者生成原料投入。",
+        "source_currency": "USD",
+        "currency": "USD",
+        "factor": 1,
+        "cost_year": 2018,
+        "conversion_basis": "原币和目标币均为USD，换算系数1。正文表1和Capital cost analysis统一资本为2018年美元；电价采用正文表6基准情景0.06 USD/kWh，不追加汇率或通胀处理。运行报价采集年未逐项披露。净电量由捕集、两级电解和两级分离的披露值相加。",
+        "references": [
+          {
+            "metric": "annual_output",
+            "value": 971000000,
+            "unit": "kg/year",
+            "source": "补充材料表S8，C2H5OH production rate from electrolyzer 2质量行；未披露独立精制收率。文本无可核实页码。"
+          },
+          {
+            "metric": "fixed_capital",
+            "value": 54100005928,
+            "unit": "currency",
+            "source": "补充材料表S8续表，CO2-CO-C2H5OH system capital expense, 2018 $；结合正文资本方法及表S2，归类为包含设备、安装和间接建设费的固定投资，营运资金未披露。文本无可核实页码。"
+          }
+        ],
+        "inputs": [
+          {
+            "key": "electricity_kWh",
+            "quantity": 27300651000,
+            "quantity_unit": "kWh",
+            "basis": "year",
+            "price": 0.06,
+            "price_unit": "kWh",
+            "quantity_source": "补充材料表S1捕集1460000000 kWh/year；表S8及续表：第一电解器6740000000、第二电解器19100000000、第一分离循环315000、第二分离循环336000 kWh/year。合计27300651000 kWh/year；结果精度受报告取整限制。文本无可核实页码。",
+            "price_source": "正文表6基准情景及Electricity章节，0.06 USD/kWh；文本无可核实页码。"
+          }
+        ],
+        "coverage": {
+          "feedstock": {
+            "status": "documented",
+            "basis": "表S8披露第一电解器CO2总进料137000000、CO2循环66400000 kmol/year；第二电解器CO总进料133000000、CO循环64500000 kmol/year。CO由厂内第一电解器生产，不是外购物料；未披露外购CO2价格。表S1捕集流量存在约十倍矛盾，见boundary；文本无可核实页码。"
+          },
+          "electricity": {
+            "status": "documented",
+            "basis": "补充材料表S1、S8及续表和正文表6提供完整已建模电耗分项及统一购电价格。按披露取整电量计算电费1638039060 USD/year，仅为电费分项，不记为完整variable_opex。副产物销售不作为电量抵扣；文本无可核实页码。"
+          },
+          "steam": {
+            "status": "missing",
+            "basis": "正文CO2 capture说明MEA再生，表S1用等价电耗表征捕集能源损失；未披露不同等级蒸汽数量和单价。表S8无乙醇或乙酸分离精制蒸汽数据；文本无可核实页码。"
+          },
+          "water": {
+            "status": "missing",
+            "basis": "正文电解器描述涉及水氧化，但表S1—S3及S8未披露两级电解工艺补水、冷却水或水处理量和价格；文本无可核实页码。"
+          },
+          "fuel": {
+            "status": "not_applicable",
+            "basis": "正文图8、表6、Byproduct value及表S8定义两级购电驱动路线，未设置外购燃料。H2及其他可燃副产物作为销售收入，上游电站燃煤在直接核算边界之外；文本无可核实页码。"
+          },
+          "catalyst": {
+            "status": "included_in_total",
+            "basis": "正文两步乙醇路线说明第一电解器采用Ag催化条件，第二电解器采用氧化物衍生Cu阴极条件。正文CO2 electrolyzers及表S2将其纳入整机资本和每7年主要部件总包更换模型，并假定电催化剂寿命与之相容。Ag与Cu催化剂未分别披露装填量、更换量或单价，不能合并虚构催化剂输入；文本无可核实页码。"
+          },
+          "solvent": {
+            "status": "missing",
+            "basis": "正文CO2 capture使用MEA；第一电解器沿用Ag催化CO电合成条件。正文与表S8未披露MEA、离子液体或其他电解液的补充量和采购价，未明确各自运行费用归属；文本无可核实页码。"
+          },
+          "other_consumables": {
+            "status": "included_in_total",
+            "basis": "正文CO2 electrolyzers、两步乙醇路线说明及表S2：CO电解器沿用CO2电解器资本方法，主要部件在第7、14年按安装资本15%总包更换。膜、电极等未拆分数量和价格，两个分离系统的吸附剂补充量亦未披露；文本无可核实页码。"
+          },
+          "waste": {
+            "status": "missing",
+            "basis": "正文Gas separation和表S8披露气体分离与循环以及最终外出CO，但未提供废溶剂、废水、废催化剂或其他废物处置数量和收费。销售副产物流不能替代废物处置清单；文本无可核实页码。"
+          },
+          "labor": {
+            "status": "missing",
+            "basis": "正文Operating and maintenance只给年度统包O&M费率，未明确人工是否包含，未给人员配置、工资或独立人工金额；文本无可核实页码。"
+          },
+          "maintenance": {
+            "status": "included_in_total",
+            "basis": "正文Operating and maintenance按电解器安装资本3.2%/year及捕集、气体分离系统资本总额3.2%/year计统包运维，维修未拆分。表S2另规定第7、14年安装资本15%的部件更换费用；不能将表S8含间接费用的total capital直接作为installed capital基数，也不能把周期性支出无说明地平均为固定年费。文本无可核实页码。"
+          },
+          "overhead": {
+            "status": "missing",
+            "basis": "正文与表S8未单列管理、保险和其他间接运行费用，也未明确其包含于O&M。表S2工程设计、许可及预备费属于资本；正文Net present value analysis不计资本折旧并采用税前环境。文本无可核实页码。"
+          }
+        },
+        "excluded_capital": [
+          "正文Power plant：不直接纳入上游500 MW燃煤电站本体资本，电站资本和运行费用通过电价间接体现；捕集增量资本纳入本路线。"
+        ]
+      },
+      {
+        "name": "CO2–HCOOH：直接电合成甲酸，基准情景",
+        "boundary": "作者建模路线：500 MW燃煤电站烟气CO2经MEA捕集、直接电解制甲酸、气体分离及CO2循环，副产CO和H2销售。报告甲酸产量3020000000 kg/year和122000000 gge/year；正文主要按USD/kg HCOOH比较化学品价格，并给出USD/gge能量等价比较。依据：正文图11、表8及补充材料表S9。未披露产品甲酸浓度、纯度或独立浓缩精制单元，不补造相应资本、蒸汽或溶剂。本次依据documents提供的提取全文，未能核验PDF原件或图像内数值；文本无可核实页码。系统资本按设施固定投资归类，未披露营运资金，不能作为固定资本加营运资金的total_capital；未单列可比ISBL和完整固定、变动年度OPEX。表S9系统资本比表S1与表S9分项加总少100467 USD，保留作者系统报告值。表S1捕集量705600000 kmol/year与表S9进料减循环所得约70600000 kmol/year相差约十倍，未据此前者生成原料投入。",
+        "source_currency": "USD",
+        "currency": "USD",
+        "factor": 1,
+        "cost_year": 2018,
+        "conversion_basis": "原币和目标币均为USD，系数1；正文表1、Capital cost analysis及补充材料资本表使用2018年美元。购电价格使用正文表8基准0.06 USD/kWh，运行报价采集年未逐项披露，不追加汇率或跨年调整。净购电数量为同一系统边界的捕集、电解和分离年度电量之和。",
+        "references": [
+          {
+            "metric": "annual_output",
+            "value": 3020000000,
+            "unit": "kg/year",
+            "source": "补充材料表S9，HCOOH production rate from electrolyzer质量行；未披露产品浓度或精制收率。文本无可核实页码。"
+          },
+          {
+            "metric": "fixed_capital",
+            "value": 16230723374,
+            "unit": "currency",
+            "source": "补充材料表S9，CO2-HCOOH system capital expense, 2018 $；结合正文资本方法及表S2，按设备、安装及间接建设费用构成的固定投资归类，营运资金未披露。文本无可核实页码。"
+          }
+        ],
+        "inputs": [
+          {
+            "key": "electricity_kWh",
+            "quantity": 14560165000,
+            "quantity_unit": "kWh",
+            "basis": "year",
+            "price": 0.06,
+            "price_unit": "kWh",
+            "quantity_source": "补充材料表S1捕集耗电1460000000 kWh/year；表S9电解耗电13100000000和分离循环耗电165000 kWh/year；相加为14560165000 kWh/year。无本路线内部发电抵扣，精度受原表取整限制；文本无可核实页码。",
+            "price_source": "正文表8基准情景及Electricity章节，0.06 USD/kWh；文本无可核实页码。"
+          }
+        ],
+        "coverage": {
+          "feedstock": {
+            "status": "documented",
+            "basis": "正文CO2 capture与表S9披露CO2来自厂内烟气捕集，电解器总进料137000000、CO2循环66400000 kmol/year；未提供外购CO2单价。表S1捕集量存在约十倍矛盾，不能将该值直接转成年度采购量；文本无可核实页码。"
+          },
+          "electricity": {
+            "status": "documented",
+            "basis": "表S1、S9与正文表8披露捕集、电解、分离循环电耗和价格。由取整电量计算电费873609900 USD/year，只是电费分项，不代表完整variable_opex。CO和H2的销售收入不抵扣物理购电量；文本无可核实页码。"
+          },
+          "steam": {
+            "status": "missing",
+            "basis": "正文CO2 capture描述约120°C的MEA再生，表S1以等价电耗计捕集能源损失；未给各等级蒸汽流量和报价。甲酸浓缩精制蒸汽亦未披露；文本无可核实页码。"
+          },
+          "water": {
+            "status": "missing",
+            "basis": "正文CO2 electrolyzers提及水氧化，甲酸路线采用膜电解器；表S1—S3、S9未给工艺补水、冷却水、水处理量及价格，不能依据反应式补造实际水耗；文本无可核实页码。"
+          },
+          "fuel": {
+            "status": "not_applicable",
+            "basis": "正文图11、表8和表S9定义购电驱动的直接电合成路线，未设置外购燃料输入。CO与H2按Byproduct value作为销售副产物；上游电站煤耗在直接边界之外。文本无可核实页码。"
+          },
+          "catalyst": {
+            "status": "included_in_total",
+            "basis": "正文CO2 to HCOOH采用纳米Sn催化剂气体扩散阴极和多组分离子交换膜的性能条件。正文CO2 electrolyzers及表S2将电催化剂稳定性与每7年的主要部件更换周期关联，以整机资本和安装资本15%的总包更换费建模；未单列Sn装填量、年更换量或采购价。文本无可核实页码。"
+          },
+          "solvent": {
+            "status": "missing",
+            "basis": "正文CO2 capture使用MEA并循环再生，但未给补充量、损耗和价格；甲酸电解液及可能的产品分离溶剂数量、报价和费用归属未披露。文本无可核实页码。"
+          },
+          "other_consumables": {
+            "status": "included_in_total",
+            "basis": "正文CO2 electrolyzers、Net present value analysis及表S2将电解器主要部件更换计入第7、14年运行费用，每次为安装资本15%，膜、电极等未分别定价。不能据甲酸电解器膜材料描述推算年膜耗；分离吸附剂等其他耗材未披露。文本无可核实页码。"
+          },
+          "waste": {
+            "status": "missing",
+            "basis": "正文Gas separation与表S3、S9提供循环回收与产物流信息，但未给废水、废溶剂、废膜、废催化剂或其他废物流的处置量和收费。基准碳信用0不构成废物处理零费用证据；文本无可核实页码。"
+          },
+          "labor": {
+            "status": "missing",
+            "basis": "正文Operating and maintenance未拆分人员数、工资和年度人工费，也未明确说明人工已包含于3.2%的统包运维费；文本无可核实页码。"
+          },
+          "maintenance": {
+            "status": "included_in_total",
+            "basis": "正文Operating and maintenance按电解器安装资本3.2%/year及捕集、气体分离系统资本总额3.2%/year计年度统包O&M，维修未分列；表S2另规定第7、14年电解器安装资本15%的主要部件更换费用。表S9电解器total capital包含间接费用，不能直接替代installed capital基数；文本无可核实页码。"
+          },
+          "overhead": {
+            "status": "missing",
+            "basis": "正文与补充材料未披露管理、保险及间接运行费用分项，统包O&M也未明确列出这些内容。表S2的许可、工程、场地及预备费属于资本；正文Net present value analysis采用税前环境且不计资本折旧。文本无可核实页码。"
+          }
+        },
+        "excluded_capital": [
+          "正文Power plant：上游500 MW燃煤电站本体资本不直接纳入，电站资本及运行费用通过购电价格间接体现；CO2捕集增量资本纳入本路线。"
+        ]
+      }
+    ]
+  }
+}

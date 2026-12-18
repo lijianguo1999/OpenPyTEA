@@ -1,0 +1,16 @@
+{
+  "digest": "31ee28ac4febdd52283fd7381becfb2acaef4a265ed7ad9b26bd93e7642aa38e",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "natural_gas",
+    "confidence": 0.99,
+    "reason": "天然气与参数语义匹配；目录含可直接按能量换算的 kWh 报价单位，也含 kg 报价单位。对 kg 按典型低位热值提供工程代理换算。",
+    "conversion_proxy": {
+      "source_unit": "kg",
+      "target_unit": "MWh",
+      "factor": 0.0139,
+      "relative_uncertainty": 0.2,
+      "source": "API 工程代理：采用天然气典型低位热值约 13.9 kWh/kg；实际热值随气体组成变化。"
+    }
+  }
+}

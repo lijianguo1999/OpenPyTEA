@@ -1,0 +1,91 @@
+{
+  "indices": [
+    0,
+    1
+  ],
+  "route_details": {
+    "0": {
+      "product_unit": "kg",
+      "units": {
+        "CO₂_feed": "kg",
+        "solid_carbon_feed": "kg",
+        "conversion_electricity": "kWh",
+        "separation_electricity": "kWh"
+      },
+      "reference": {
+        "capex": 69170575,
+        "fixed_opex": 4724797,
+        "annual_production": 34000000,
+        "absolute_tolerance": 1,
+        "annual_input_costs": {
+          "CO₂_feed": 1135952,
+          "conversion_electricity": 4787251,
+          "separation_electricity": 738363,
+          "solid_carbon_feed": 3311688
+        }
+      }
+    },
+    "1": {
+      "product_unit": "kg",
+      "units": {
+        "CO₂_feed": "kg",
+        "deionised_water": "m3",
+        "conversion_electricity": "kWh",
+        "separation_electricity": "kWh"
+      },
+      "reference": {
+        "capex": 105303909,
+        "fixed_opex": 8349387,
+        "annual_production": 34000000,
+        "absolute_tolerance": 1,
+        "annual_input_costs": {
+          "CO₂_feed": 2223492,
+          "conversion_electricity": 8701299,
+          "separation_electricity": 850820,
+          "deionised_water": 222216
+        }
+      }
+    }
+  },
+  "finance": {
+    "interest_rate": 0.1,
+    "project_lifetime": 20
+  },
+  "scenarios": [
+    {
+      "id": "CN:江苏:2024",
+      "fx": {
+        "CNY": 0.1388888888888889
+      },
+      "fx_note": "Test assumption 7.2 CNY/USD",
+      "quotes": {
+        "electricity": "价格汇总:3637:H"
+      },
+      "proxies": {
+        "CO2": "Generic liquid CO2 price proxy; no logistics or vaporization",
+        "活性炭": "Generic activated carbon as a Norit proxy"
+      },
+      "retain_base": true
+    },
+    {
+      "id": "EU:DEU_2024",
+      "retain_base": true,
+      "proxies": {
+        "CO2": "Workbook CO2 price as a feedstock proxy; supply boundary unverified"
+      }
+    },
+    {
+      "id": "custom",
+      "region": "Contract",
+      "year": 2024,
+      "retain_base": true,
+      "overrides": {
+        "electricity": {
+          "value": 0.05,
+          "unit": "USD/kWh",
+          "note": "Test assumption"
+        }
+      }
+    }
+  ]
+}

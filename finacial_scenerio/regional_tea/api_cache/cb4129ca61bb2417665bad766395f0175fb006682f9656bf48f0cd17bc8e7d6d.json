@@ -1,0 +1,359 @@
+{
+  "digest": "cb4129ca61bb2417665bad766395f0175fb006682f9656bf48f0cd17bc8e7d6d",
+  "model": "gpt-6-astra",
+  "returned": "gpt-6-astra",
+  "result": {
+    "R01/electrolysis_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "physical_input及electricity映射合理；按所引表3电价归类。电耗另由电压及产酯效率推导，电价适用地区、年份和供电边界未明。"
+    },
+    "R01/methanol_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "physical_input及methanol映射合理；单价来自所引表2。采购量由敏感性条宽反推，属于PM-06推导，不能视为独立物料衡算；甲醇等级和交付边界未明。"
+    },
+    "R01/capture_power_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "physical_input及electricity映射合理，沿用所引电价；补电量属于PM-06推导。需确认25%损失的计算基准，以及与电解、分离用电是否重叠。"
+    },
+    "R01/separation_utilities_per_kg_MF": {
+      "kind": "amount",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "specific_cost及commodity为空合理；这是按主产品质量计的综合费用，由图形反推。100000是主产品计费基数，不能解释为蒸汽或电力物耗。"
+    },
+    "R01/hydrogen_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为hydrogen；售价有表2引文。产量依赖电荷分配，全部销售是假设，缺纯度、回收损失及销售处理费用。"
+    },
+    "R01/carbon_monoxide_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为carbon_monoxide；本项来源为空，但同路线氢气记录明确给出CO售价和产量。销售纯度、回收率及净收入边界未明。"
+    },
+    "R01/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "固定资本归PM-07，commodity为空合理；price承载投资总额。仅有引擎汇总，缺设备清单、估算方法、价格基年及安装和间接费用边界。"
+    },
+    "R01/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "沿用fixed_opex；price承载年度固定费用总额，commodity为空合理。仅有引擎汇总，缺人工、维修等明细、估算依据及与资本费用的边界。"
+    },
+    "R02/electrolysis_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "physical_input及electricity映射合理；按所引表3电价归类。与R01相同电耗有相同目标产物效率作为依据，但电价适用条件及辅助用电边界未明。"
+    },
+    "R02/methanol_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "physical_input及methanol映射合理；单价来自所引表2。采购量由图6B反推，属于PM-06推导，与R01的微小差别不足以证明真实物耗差异。"
+    },
+    "R02/separation_utilities_per_kg_MF": {
+      "kind": "amount",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "specific_cost及commodity为空合理；由本路线图形推导综合分离费用，已说明PSA及液相精馏范围。100000是主产品计费基数，缺独立公用工程用量和明细。"
+    },
+    "R02/hydrogen_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为hydrogen；售价有表2引文。产量扣除了ORR电荷，但全部销售仍是假设，混合气分离损失及销售规格未知。"
+    },
+    "R02/carbon_monoxide_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为carbon_monoxide；可由同路线氢气记录追溯CO售价和产量。本项独立来源缺失，且混合气回收与销售费用未计明。"
+    },
+    "R02/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "固定资本归PM-07，commodity为空合理；price为投资总额。引擎汇总未提供设备、安装、间接费用明细及价格基年，无法独立核验。"
+    },
+    "R02/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "沿用fixed_opex；price为年度固定费用总额，commodity为空合理。缺人工、维修等构成、年度估算依据及费用边界。"
+    },
+    "R03/electrolysis_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 2,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "physical_input及electricity映射合理；按所引表3电价归类。电耗推导已计入阴阳两极产酯贡献，属于PM-06数量计算；供电规格及辅助用电边界未明。"
+    },
+    "R03/methanol_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "physical_input及methanol映射合理；单价沿用表2。数量由R01估算量乘正文比值推导，与独立读图结果存在差异，需核对1.34所指是否为相同采购边界。"
+    },
+    "R03/capture_power_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "physical_input及electricity映射合理，沿用所引电价；数量属于PM-06推导。需核对阳极CO2回收抵扣、25%损失基准及与分离费用的重叠。"
+    },
+    "R03/separation_utilities_per_kg_MF": {
+      "kind": "amount",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "specific_cost及commodity为空合理；图形反推费用与正文相对趋势接近，但不能据此确认绝对费用。两侧液流范围已说明，仍缺各公用工程用量和费用拆分。"
+    },
+    "R03/hydrogen_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为hydrogen；售价有表2引文。产量由阴极效率推导，全部生成量可售尚缺纯度、回收及处理费用依据。"
+    },
+    "R03/carbon_monoxide_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为carbon_monoxide；同路线氢气记录提供CO售价和产量依据。本项独立来源为空，销售规格及净回收收益边界未明。"
+    },
+    "R03/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "固定资本归PM-07，commodity为空合理；price为投资总额。仅有引擎汇总，缺双侧反应及分离设备构成、估算方法、价格基年和费用边界。"
+    },
+    "R03/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "沿用fixed_opex；price为年度固定费用总额，commodity为空合理。仅有引擎汇总，缺人工、维修等明细及年度费用估算依据。"
+    },
+    "R04/electrolysis_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "physical_input及electricity映射合理；按所引表3电价归类。电耗由甲酸效率与酯化选择性推导，并依赖脱水无额外酸损失假设，数量边界待核。"
+    },
+    "R04/methanol_kg": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "physical_input及methanol映射合理；单价来自所引表2。数量由敏感性条宽反推，属于PM-06等效净采购估算，不能据此确认循环流量或补充损失。"
+    },
+    "R04/capture_power_kWh": {
+      "kind": "input",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "physical_input及electricity映射合理，沿用所引电价；补电量属于PM-06推导。需确认捕集量口径、25%损失基准及与PSA等分离费用是否重复。"
+    },
+    "R04/acid_distillation_per_kg_MF": {
+      "kind": "amount",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 3
+      },
+      "reason": "specific_cost及commodity为空合理；这是图形推导的单位主产品脱水费用。91.5%工况已说明，但缺蒸汽等级、独立能耗及费用明细，不能映射为蒸汽物理单价。"
+    },
+    "R04/other_separation_per_kg_MF": {
+      "kind": "amount",
+      "matrix": "PM-06",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 3,
+        "B": 3
+      },
+      "reason": "specific_cost及commodity为空合理；由图形推导PSA、产品精制和甲醇回收综合费用，已与甲酸脱水分列。缺各公用工程用量，并需核对捕集补电是否另有重叠。"
+    },
+    "R04/hydrogen_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 2,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为hydrogen；售价有表2引文，给定产量与CO和H2电荷分配相容。全部销售缺纯度、回收损失及销售处理费用依据。"
+    },
+    "R04/carbon_monoxide_kg": {
+      "kind": "credit",
+      "matrix": "PM-05",
+      "scores": {
+        "R": 3,
+        "C": 3,
+        "S": 4,
+        "B": 4
+      },
+      "reason": "sale_price及credit合理，commodity应映射为carbon_monoxide；同路线氢气记录明确提供CO售价及产量。本项独立来源为空，可售规格和净收入边界未明。"
+    },
+    "R04/fixed_capital": {
+      "kind": "fixed_capital",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "固定资本归PM-07，commodity为空合理；price为投资总额。仅有引擎汇总，缺脱水和酯化等设备明细、估算方法、价格基年及安装费用边界。"
+    },
+    "R04/fixed_opex": {
+      "kind": "fixed_opex",
+      "matrix": "PM-07",
+      "scores": {
+        "R": 5,
+        "C": 4,
+        "S": 3,
+        "B": 4
+      },
+      "reason": "沿用fixed_opex；price为年度固定费用总额，commodity为空合理。仅有引擎汇总，缺人员、维修等费用构成、估算依据及与其他年度费用的边界。"
+    }
+  }
+}

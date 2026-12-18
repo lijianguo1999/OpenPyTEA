@@ -1,0 +1,10 @@
+{
+  "digest": "d03473233a148f67f82cf4654c0b63338737dc8c145baa83222a8290b40aef5a",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有钌或钌基催化剂；其他催化剂或金属商品不构成可靠语义匹配。",
+    "conversion_proxy": null
+  }
+}

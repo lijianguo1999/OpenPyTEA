@@ -1,0 +1,10 @@
+{
+  "digest": "3e8399e32f273571b38408842d1eab55c149c3383abc4b3ae013d84259ce96d3",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "论文参数是未拆分的公用工程合计成本（EUR/年），不是目录中的单一经济商品；无法在目录中可靠映射到电力或其他商品。",
+    "conversion_proxy": null
+  }
+}

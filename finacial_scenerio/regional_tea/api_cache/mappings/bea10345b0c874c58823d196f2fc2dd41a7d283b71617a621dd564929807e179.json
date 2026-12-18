@@ -1,0 +1,10 @@
+{
+  "digest": "bea10345b0c874c58823d196f2fc2dd41a7d283b71617a621dd564929807e179",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有小麦秸秆或可确认等价的商品；不能映射到其他商品。",
+    "conversion_proxy": null
+  }
+}

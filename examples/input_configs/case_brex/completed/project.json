@@ -1,0 +1,371 @@
+{
+  "project": {
+    "name": "BREX 电池回收完整路线",
+    "description": "Engineering estimates for pre-tax LCOP. See assumptions. 依据论文文本整理完整电池回收路线族和可核实基准参数。边界从电池包进料至产品回收，包括相关废气和废水处理。论文未披露足以重建各组合的完整逐项物料、产品及成本输入。"
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "湿法冶金路线族占位",
+      "equipment": [
+        {
+          "name": "Estimated installed capital",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 24492613.156769227,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "湿法冶金路线族占位",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.8219178082,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "operators_hired": 0,
+        "plant_products": {
+          "battery packs processed": {
+            "production": 33.3333333333,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "battery packs": {
+            "consumption": 33.3333333333,
+            "price": 0
+          },
+          "electricity": {
+            "consumption": 20833.333333312497,
+            "price": 0.08333333333333333
+          },
+          "硫酸": {
+            "consumption": 14999.999999984999,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 4999.999999995,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 1666.6666666649999,
+            "price": 0.10166666666666666
+          }
+        },
+        "currency": "USD",
+        "loc_factor": 1,
+        "working_capital": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 5161544.16654107
+        }
+      }
+    },
+    {
+      "name": "直接火法冶金路线族占位",
+      "equipment": [
+        {
+          "name": "Estimated installed capital",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 51400655.6427322,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "直接火法冶金路线族占位",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.8219178082,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "operators_hired": 0,
+        "plant_products": {
+          "battery packs processed": {
+            "production": 33.3333333333,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "battery packs": {
+            "consumption": 33.3333333333,
+            "price": 0
+          },
+          "electricity": {
+            "consumption": 39999.99999996,
+            "price": 0.08333333333333333
+          },
+          "硫酸": {
+            "consumption": 11666.666666654999,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 4999.999999995,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 2666.666666664,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 833.3333333324999,
+            "price": 0.9108055555555555
+          }
+        },
+        "currency": "USD",
+        "loc_factor": 1,
+        "working_capital": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 8445752.22201671
+        }
+      }
+    },
+    {
+      "name": "预处理后火法冶金路线族占位",
+      "equipment": [
+        {
+          "name": "Estimated installed capital",
+          "param": 0,
+          "process_type": "Solids",
+          "category": "Other",
+          "type": "Installed plant",
+          "material": "Carbon steel",
+          "purchased_cost": 41705327.543889865,
+          "cost_year": 2024,
+          "target_year": 2024,
+          "material_factor": 1,
+          "erection_factor": 0,
+          "instrumentation_factor": 0,
+          "piping_factor": 0,
+          "electrical_factor": 0,
+          "civil_factor": 0,
+          "structural_factor": 0,
+          "lagging_factor": 0
+        }
+      ],
+      "plant": {
+        "plant_name": "预处理后火法冶金路线族占位",
+        "process_type": "Solids",
+        "country": "China",
+        "region": "indigenous",
+        "interest_rate": 0.1,
+        "project_lifetime": 11,
+        "plant_utilization": 0.8219178082,
+        "tax_rate": 0,
+        "operator_hourly_rate": {
+          "rate": 0
+        },
+        "operators_hired": 0,
+        "plant_products": {
+          "battery packs processed": {
+            "production": 33.3333333333,
+            "price": 0
+          }
+        },
+        "variable_opex_inputs": {
+          "battery packs": {
+            "consumption": 33.3333333333,
+            "price": 0
+          },
+          "electricity": {
+            "consumption": 36666.66666662999,
+            "price": 0.08333333333333333
+          },
+          "硫酸": {
+            "consumption": 5833.3333333274995,
+            "price": 0.2442361111111111
+          },
+          "caustic": {
+            "consumption": 2499.9999999975,
+            "price": 0.3194444444444444
+          },
+          "lime": {
+            "consumption": 1333.333333332,
+            "price": 0.10166666666666666
+          },
+          "gas": {
+            "consumption": 416.66666666624997,
+            "price": 0.9108055555555555
+          }
+        },
+        "currency": "USD",
+        "loc_factor": 1,
+        "working_capital": 0,
+        "capex_ramp": [
+          1
+        ],
+        "production_ramp": [
+          0,
+          1
+        ],
+        "fixed_capital_components": {
+          "osbl": 0,
+          "dne": 0,
+          "contingency": 0
+        },
+        "fixed_opex_components": {
+          "supervision_costs": 0,
+          "direct_salary_overhead": 0,
+          "laboratory_charges": 0,
+          "maintenance_costs": 0,
+          "taxes_insurance_costs": 0,
+          "rent_of_land_costs": 0,
+          "environmental_charges": 0,
+          "operating_supplies": 0,
+          "interest_working_capital": 0,
+          "patents_royalties": 0,
+          "distribution_selling_costs": 0,
+          "RnD_costs": 0,
+          "general_plant_overhead": 6743469.444280355
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "direct_costs": {
+      "run": false,
+      "args": {
+        "pct": false
+      }
+    },
+    "fixed_capital": {
+      "run": false,
+      "args": {
+        "additional_capex": true
+      }
+    },
+    "fixed_opex": {
+      "run": false
+    },
+    "variable_opex": {
+      "run": false
+    },
+    "levelized_cost": {
+      "run": true
+    },
+    "cash_flow": {
+      "run": false
+    },
+    "sensitivity": {
+      "run": false,
+      "cases": [],
+      "plants": []
+    },
+    "tornado": {
+      "run": false,
+      "args": {
+        "plus_minus_value": 0.5,
+        "metric": "LCOP"
+      },
+      "plants": []
+    },
+    "monte_carlo": {
+      "run": false,
+      "args": {
+        "num_samples": 100000,
+        "batch_size": 10000,
+        "additional_capex": true,
+        "random_seed": 42
+      },
+      "metric": [
+        "LCOP"
+      ],
+      "plot_args": {
+        "bins": 30,
+        "label": ""
+      },
+      "plot_inputs": {
+        "category": "economic"
+      },
+      "plants": []
+    }
+  },
+  "output": {
+    "save_json": true,
+    "save_plots": false,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

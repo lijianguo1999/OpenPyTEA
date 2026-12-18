@@ -1,0 +1,10 @@
+{
+  "digest": "eac63bd74eadd53e15454fb37998d02e53c9f10cf56c1e256dcf4210a1e0f610",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "目录中没有生物质商品；电力和天然气均与生物质语义不匹配。",
+    "conversion_proxy": null
+  }
+}

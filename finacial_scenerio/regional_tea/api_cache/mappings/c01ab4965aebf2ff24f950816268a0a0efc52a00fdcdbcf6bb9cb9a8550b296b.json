@@ -1,0 +1,10 @@
+{
+  "digest": "c01ab4965aebf2ff24f950816268a0a0efc52a00fdcdbcf6bb9cb9a8550b296b",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "carbon_monoxide",
+    "confidence": 0.78,
+    "reason": "BOF tailgas is a mixture, not pure CO, but the paper basis values it using the CO content and CO oxidation heat. Carbon monoxide is the closest catalog match and serves as a proxy; the catalog has no separate BOF tailgas commodity.",
+    "conversion_proxy": null
+  }
+}

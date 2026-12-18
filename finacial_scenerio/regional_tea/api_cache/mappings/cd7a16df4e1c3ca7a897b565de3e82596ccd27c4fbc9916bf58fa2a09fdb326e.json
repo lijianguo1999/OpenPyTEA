@@ -1,0 +1,10 @@
+{
+  "digest": "cd7a16df4e1c3ca7a897b565de3e82596ccd27c4fbc9916bf58fa2a09fdb326e",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "模型参数是水（按约1 kg/L折算），但目录中没有水商品；其他商品语义不匹配。",
+    "conversion_proxy": null
+  }
+}

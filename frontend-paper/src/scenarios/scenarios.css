@@ -1,0 +1,78 @@
+.scenario-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.scenario-grid .card {
+  padding: 20px;
+}
+.scenario-grid .paper-stack {
+  min-width: 0;
+}
+.scenario .paper-toolbar select {
+  width: auto;
+  max-width: 330px;
+}
+.scenario label {
+  display: block;
+  font-size: 13px;
+  margin: 7px 0;
+}
+.scenario label input:not([type="checkbox"]) {
+  margin-top: 5px;
+}
+.scenario h2 {
+  font-size: 17px;
+}
+.scenario summary {
+  font-weight: 600;
+  color: var(--ink);
+  padding: 9px 0;
+}
+.scenario details {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+.scenario pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  max-height: 350px;
+  overflow: auto;
+}
+.scenario table {
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.scenario td,
+.scenario th {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.scenario-scroll {
+  overflow: auto;
+}
+.scenario-scroll td {
+  min-width: 145px;
+}
+.scenario-bar {
+  background: var(--ink);
+  border-radius: 2px;
+  height: 9px;
+  margin-top: 8px;
+}
+.scenario .paper-row {
+  flex-wrap: wrap;
+}
+.scenario .paper-row select {
+  flex: 1;
+  min-width: 135px;
+}
+@media (max-width: 800px) {
+  .scenario-grid {
+    grid-template-columns: 1fr;
+  }
+}

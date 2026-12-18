@@ -1,0 +1,10 @@
+{
+  "digest": "f7bb5624dfe70c09b2b4676a3cd64d4b994dd1296ae404acb170507c8ee33267",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "公用工程年费是货币/时间参数，目录中没有对应的货币或年费商品；不能据此映射为电力或其他公用工程商品。",
+    "conversion_proxy": null
+  }
+}

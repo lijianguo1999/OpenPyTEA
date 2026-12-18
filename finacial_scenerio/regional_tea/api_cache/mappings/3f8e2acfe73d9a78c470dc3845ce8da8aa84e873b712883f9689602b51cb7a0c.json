@@ -1,0 +1,10 @@
+{
+  "digest": "3f8e2acfe73d9a78c470dc3845ce8da8aa84e873b712883f9689602b51cb7a0c",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": "hydrogen",
+    "confidence": 0.68,
+    "reason": "参数指氢气年费，目录中氢气语义匹配；但模型单位 year 是时间单位，与报价单位 kg 不兼容，且无法依据物性将氢气质量换算为时间。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "project": {
+    "name": "BREX — Complete battery recycling routes",
+    "description": "Three families process end-of-life battery packs through product recovery and associated waste treatment: pretreatment to black mass followed by hydrometallurgy (24 combinations), direct pack pyrometallurgy by smelting (8), and pretreatment to black mass followed by pyrometallurgy using roasting or carbothermal shock (56). Black mass is an internal intermediate, not a saleable product or purchased feed. The reference pack capacity is 10 kt/yr with 7,200 operating hours per year. These family records are not runnable cost models."
+  },
+  "active_plant": 0,
+  "plants": [
+    {
+      "name": "Pretreatment + hydrometallurgy (battery packs via black mass)",
+      "equipment": [],
+      "plant": {
+        "plant_name": "Pretreatment + hydrometallurgy (battery packs via black mass)",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": null,
+        "tax_rate": null,
+        "operator_hourly_rate": {
+          "rate": null,
+          "rate_uncertainty": {
+            "std": null,
+            "max": null,
+            "min": null
+          }
+        },
+        "plant_products": {},
+        "variable_opex_inputs": {},
+        "operators_hired": null,
+        "additional_capex_cost": {},
+        "additional_capex_years": {}
+      }
+    },
+    {
+      "name": "Direct pyrometallurgy (battery pack smelting)",
+      "equipment": [],
+      "plant": {
+        "plant_name": "Direct pyrometallurgy (battery pack smelting)",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": null,
+        "tax_rate": null,
+        "operator_hourly_rate": {
+          "rate": null,
+          "rate_uncertainty": {
+            "std": null,
+            "max": null,
+            "min": null
+          }
+        },
+        "plant_products": {},
+        "variable_opex_inputs": {},
+        "operators_hired": null,
+        "additional_capex_cost": {},
+        "additional_capex_years": {}
+      }
+    },
+    {
+      "name": "Pretreatment + pyrometallurgy (black mass roasting or carbothermal shock)",
+      "equipment": [],
+      "plant": {
+        "plant_name": "Pretreatment + pyrometallurgy (black mass roasting or carbothermal shock)",
+        "process_type": null,
+        "country": null,
+        "region": null,
+        "interest_rate": 0.1,
+        "project_lifetime": 10,
+        "plant_utilization": null,
+        "tax_rate": null,
+        "operator_hourly_rate": {
+          "rate": null,
+          "rate_uncertainty": {
+            "std": null,
+            "max": null,
+            "min": null
+          }
+        },
+        "plant_products": {},
+        "variable_opex_inputs": {},
+        "operators_hired": null,
+        "additional_capex_cost": {},
+        "additional_capex_years": {}
+      }
+    }
+  ],
+  "analysis": {
+    "additional_capex": false,
+    "direct_costs": {
+      "run": false,
+      "args": {
+        "pct": false
+      }
+    },
+    "fixed_capital": {
+      "run": false,
+      "args": {
+        "additional_capex": false
+      }
+    },
+    "fixed_opex": {
+      "run": false
+    },
+    "variable_opex": {
+      "run": false
+    },
+    "levelized_cost": {
+      "run": false
+    },
+    "cash_flow": {
+      "run": false
+    },
+    "sensitivity": {
+      "run": false,
+      "cases": [],
+      "plants": []
+    },
+    "tornado": {
+      "run": false,
+      "args": {
+        "plus_minus_value": null,
+        "metric": null
+      },
+      "plants": []
+    },
+    "monte_carlo": {
+      "run": false,
+      "args": {
+        "num_samples": null,
+        "batch_size": null,
+        "additional_capex": false,
+        "random_seed": null
+      },
+      "metric": [],
+      "plot_args": {
+        "bins": null,
+        "label": null
+      },
+      "plot_inputs": {
+        "category": null
+      },
+      "plants": []
+    }
+  },
+  "output": {
+    "save_json": false,
+    "save_plots": false,
+    "plot_format": "png",
+    "dpi": 300
+  }
+}

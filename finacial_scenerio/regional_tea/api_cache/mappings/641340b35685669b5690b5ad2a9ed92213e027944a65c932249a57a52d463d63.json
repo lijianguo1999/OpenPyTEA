@@ -1,0 +1,10 @@
+{
+  "digest": "641340b35685669b5690b5ad2a9ed92213e027944a65c932249a57a52d463d63",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "中压蒸汽是公用工程介质；目录中没有蒸汽商品，不能映射为其他仅单位相同的物料。",
+    "conversion_proxy": null
+  }
+}

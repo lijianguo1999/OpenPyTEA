@@ -1,0 +1,10 @@
+{
+  "digest": "db43fc98435091ff2f75ec7ea75f5c3fd54e5b6f069e371e3b4731def8898f29",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "目录中没有冷却水或水这一商品；不能将其映射到其他商品。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "1a2ea2ca79001ca4b0e6189e7931014d37342fc85e91bec64baaba2d434078a3",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "process_water_kg 表示以 kg 计量的工艺用水，目录中没有水或工艺用水等语义匹配的商品，不能用其他商品替代。",
+    "conversion_proxy": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "digest": "5cc569e72d42e01e2c35b448a3b1a79db1e48ae67031aede6c7c37980f124c6e",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "该参数是未拆分费用的原币金额（€/运行日），不是目录中的商品；目录没有可与其语义匹配的商品。",
+    "conversion_proxy": null
+  }
+}

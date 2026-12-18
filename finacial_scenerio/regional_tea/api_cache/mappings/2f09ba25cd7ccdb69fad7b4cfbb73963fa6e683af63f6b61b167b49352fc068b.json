@@ -1,0 +1,10 @@
+{
+  "digest": "2f09ba25cd7ccdb69fad7b4cfbb73963fa6e683af63f6b61b167b49352fc068b",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "mp_steam_kg及论文依据均明确指中压蒸汽，目录中没有蒸汽商品。天然气、电力等能源商品与中压蒸汽语义不匹配，不能替代映射；论文报价的t与模型单位kg虽可直接换算，但不能据此匹配其他商品。",
+    "conversion_proxy": null
+  }
+}

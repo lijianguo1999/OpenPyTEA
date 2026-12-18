@@ -1,0 +1,267 @@
+{
+  "files": {
+    "co2_materials_electricity_2021_2024_completed-allprovience.xlsx": "c5592b60f5356b1857383481230d16d4f3c7fcc5db3ca1ad97a5b0112bc562f8",
+    "europe_co2_scenarios_2021_2024_all_regions_price_filled_copy.xlsx": "c72e105cd1e6f4e10992c5d36b86f5c850fcc18d01e3531f7905c021c7cba7ca",
+    "regional_electricity_2021_2024.xlsx": "f57f460185407c6e99954821ab7ddfddc74ca1c5e7dae88285ab0aebc0f76f08",
+    "calibration_models.yaml": "b41ba30cc5ea6ca7bcbc56fd0497516a6d1b62a55fd3d7864dcad56556eac590",
+    "commodity_mapping.yaml": "d030feb7b600ceefe643281e0b4100884d8af88dde3b3f2cbf56803884934936",
+    "distribution_rules.yaml": "0e8f62082f9fd0b2cb38815fa9d42e9dbd03e80426d18d54fd5d6549851caaee",
+    "pedigree_factors.yaml": "d1f30d8da67a605e3822e2feef787041f69c3185eda7273203c11c0f52a373c2",
+    "pedigree_matrix.yaml": "662e54db15a19d0829fc5b0217ac567fb4f4b56cb26effb1d5c908080ae44f36"
+  },
+  "config": {
+    "calibration_models": {
+      "min_provinces": 6,
+      "min_complete_areas": 3,
+      "anchor_year": 2024
+    },
+    "commodity_mapping": {
+      "regions": {
+        "上海": "SH",
+        "云南": "YN",
+        "内蒙古": "NM",
+        "北京": "BJ",
+        "吉林": "JL",
+        "四川": "SC",
+        "天津": "TJ",
+        "宁夏": "NX",
+        "安徽": "AH",
+        "山东": "SD",
+        "山西": "SX",
+        "广东": "GD",
+        "广西": "GX",
+        "新疆": "XJ",
+        "江苏": "JS",
+        "江西": "JX",
+        "河北": "HE",
+        "河南": "HA",
+        "浙江": "ZJ",
+        "海南": "HI",
+        "湖北": "HB",
+        "湖南": "HN",
+        "甘肃": "GS",
+        "福建": "FJ",
+        "西藏": "XZ",
+        "贵州": "GZ",
+        "辽宁": "LN",
+        "重庆": "CQ",
+        "陕西": "SN",
+        "青海": "QH",
+        "黑龙江": "HL"
+      },
+      "commodities": {
+        "电力": "electricity",
+        "H2": "hydrogen",
+        "CO2": "carbon_dioxide",
+        "液体二氧化碳": "carbon_dioxide_liquid",
+        "KOH": "potassium_hydroxide",
+        "NaOH": "sodium_hydroxide",
+        "一氧化碳": "carbon_monoxide",
+        "三乙醇胺": "triethanolamine",
+        "乙二醇": "ethylene_glycol",
+        "乙烯": "ethylene",
+        "乙腈": "acetonitrile",
+        "乙酸": "acetic_acid",
+        "乙酸乙酯": "ethyl_acetate",
+        "乙醇胺": "ethanolamine",
+        "二乙醇胺": "diethanolamine",
+        "二甲基亚砜": "dimethyl_sulfoxide",
+        "二甲基甲酰胺": "dimethylformamide",
+        "二甲醚": "dimethyl_ether",
+        "分子筛": "molecular_sieve",
+        "哌嗪": "piperazine",
+        "天然气": "natural_gas",
+        "尿素": "urea",
+        "抗坏血酸": "ascorbic_acid",
+        "正丙醇": "n_propanol",
+        "氢氧化钙": "calcium_hydroxide",
+        "氢氧化镁": "magnesium_hydroxide",
+        "氧化钙": "calcium_oxide",
+        "氧化镁": "magnesium_oxide",
+        "氨": "ammonia",
+        "氯化钾": "potassium_chloride",
+        "沸石": "zeolite",
+        "活性炭": "activated_carbon",
+        "环己烷": "cyclohexane",
+        "环氧丙烷": "propylene_oxide",
+        "环氧乙烷": "ethylene_oxide",
+        "甲基二乙醇胺": "methyldiethanolamine",
+        "甲酸": "formic_acid",
+        "甲酸甲酯": "methyl_formate",
+        "甲酸钠": "sodium_formate",
+        "甲醇": "methanol",
+        "盐酸": "hydrochloric_acid",
+        "硫酸": "sulfuric_acid",
+        "硫酸钾": "potassium_sulfate",
+        "碳酸丙烯酯": "propylene_carbonate",
+        "碳酸二甲酯": "dimethyl_carbonate",
+        "碳酸氢钠": "sodium_bicarbonate",
+        "碳酸氢钾": "potassium_bicarbonate",
+        "碳酸钙": "calcium_carbonate",
+        "碳酸钠": "sodium_carbonate",
+        "碳酸钾": "potassium_carbonate",
+        "碳酸镁": "magnesium_carbonate",
+        "磷酸": "phosphoric_acid",
+        "磷酸二氢钾": "monopotassium_phosphate",
+        "草酸二甲酯": "dimethyl_oxalate",
+        "醋酸乙烯酯": "vinyl_acetate",
+        "铁": "iron",
+        "铂": "platinum",
+        "铜": "copper",
+        "银": "silver",
+        "镍": "nickel"
+      }
+    },
+    "distribution_rules": {
+      "version": "1.0",
+      "mode": "hybrid",
+      "log_tail_sigma": 8,
+      "statistics": {
+        "provincial": "mean",
+        "national": "mean",
+        "cn_power": "mean",
+        "eu_power": "mean",
+        "eu_gas": "mean",
+        "imports": "mean",
+        "index": "median",
+        "external": "median"
+      }
+    },
+    "pedigree_factors": {
+      "R": [
+        1,
+        1.03,
+        1.08,
+        1.15,
+        1.3
+      ],
+      "C": [
+        1,
+        1.03,
+        1.08,
+        1.15,
+        1.25
+      ],
+      "T": [
+        1,
+        1.05,
+        1.12,
+        1.2,
+        1.35
+      ],
+      "G": [
+        1,
+        1.04,
+        1.1,
+        1.2,
+        1.4
+      ],
+      "S": [
+        1,
+        1.05,
+        1.12,
+        1.25,
+        1.5
+      ],
+      "B": [
+        1,
+        1.03,
+        1.08,
+        1.15,
+        1.3
+      ]
+    },
+    "pedigree_matrix": {
+      "PM-01": {
+        "provincial": [
+          3,
+          null,
+          null,
+          1,
+          null,
+          null
+        ],
+        "national": [
+          3,
+          null,
+          null,
+          4,
+          null,
+          null
+        ]
+      },
+      "PM-02": {
+        "cn_power": [
+          2,
+          null,
+          null,
+          1,
+          1,
+          3
+        ],
+        "eu_power": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "eu_gas": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      "PM-03": {
+        "imports": [
+          2,
+          null,
+          1,
+          1,
+          4,
+          4
+        ]
+      },
+      "PM-04": {
+        "index": [
+          4,
+          null,
+          null,
+          null,
+          4,
+          4
+        ],
+        "external": [
+          4,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "regions": 82,
+  "scenarios": 328,
+  "prices": 13834,
+  "sources": {
+    "national": 6248,
+    "provincial": 820,
+    "cn_power": 476,
+    "external": 240,
+    "eu_power": 964,
+    "index": 1330,
+    "imports": 3630,
+    "eu_gas": 126
+  },
+  "status": {
+    "prior": 12994,
+    "hybrid": 840
+  },
+  "database_sha256": "abe5046bc3efa8c22b9d14943b8c061805724d7c0e7b983178db18483fbc2e31"
+}

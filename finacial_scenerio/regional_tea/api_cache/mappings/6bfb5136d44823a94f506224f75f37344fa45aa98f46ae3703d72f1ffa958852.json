@@ -1,0 +1,10 @@
+{
+  "digest": "6bfb5136d44823a94f506224f75f37344fa45aa98f46ae3703d72f1ffa958852",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 0.99,
+    "reason": "参数 steam_hp_kg 表示蒸汽投入或会计差额项，但目录中没有蒸汽商品；论文说明该剩余差额是货币会计项，不代表物料流，因此不能映射到目录中的任何商品。",
+    "conversion_proxy": null
+  }
+}
