@@ -31,8 +31,9 @@ from finacial_scenerio.regional_tea.engine import (
     settings as scenario_settings,
 )
 from finacial_scenerio.regional_tea.profile import cases, case_paths, mapping_snapshot
-from economic_uq import EconomicDatabase
+from economic_uq import EconomicDatabase, OpenPyTEAAdapter
 from economic_uq.openpytea_adapter import select_quotes
+from finacial_scenerio.unit_adapter import compatible
 from finacial_scenerio.regional_tea.run import (
     latest,
     region_names,
@@ -53,6 +54,7 @@ class Request(BaseModel):
 
 
 class PaperBatchRequest(BaseModel):
+    acknowledge_uniform: bool = False
     paper_task_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     version_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     years: list[int] = Field(min_length=1, max_length=4)
@@ -163,6 +165,7 @@ def paper_batch_preflight(request, body):
         raise HTTPException(500, "无法保存本批次的经济商品映射") from exc
     errors = list(profile["errors"])
     regions_by_year = {}
+    catalogs = {}
     for year in body.years:
         regions = list(region_names(year))
         regions_by_year[year] = regions
@@ -170,7 +173,7 @@ def paper_batch_preflight(request, body):
             errors.append(f"{year} 年没有可用地区数据")
         try:
             with EconomicDatabase(DB) as db:
-                available = scenario_catalog(db, year)
+                available = catalogs[year] = scenario_catalog(db, year)
             if set(regions) - available.keys():
                 errors.append(f"{year} 年部分地区缺少可用经济情景")
             for route in profile["routes"]:
@@ -178,8 +181,14 @@ def paper_batch_preflight(request, body):
                     factors(route, year)
         except (OSError, KeyError, ValueError, TypeError) as exc:
             errors.append(f"{year} 年前置检查失败：{exc}")
+    profile["variation"] = []
+    profile["economic_mapping"] = mapping_summary(profile)
     try:
-        quote_coverage = regional_quote_coverage(profile, body.years, regions_by_year)
+        quote_coverage = regional_quote_coverage(profile, body.years, regions_by_year, catalogs)
+        profile["variation"] = regional_variation(profile, quote_coverage, regions_by_year)
+        profile["economic_mapping"] = mapping_summary(
+            profile, quote_coverage, sum(map(len, regions_by_year.values())))
+
         for route in profile.get("routes", []):
             for item in route.get("items", []):
                 if item.get("commodity") != "electricity":
@@ -192,8 +201,8 @@ def paper_batch_preflight(request, body):
                         f"{route['id']} · {item['key']} 缺少目标地区电力情景报价或代理"
                         + (f"（{examples} 等）" if examples else "")
                     )
-    except (OSError, KeyError, ValueError, TypeError) as exc:
-        errors.append(f"电力情景报价覆盖检查失败：{exc}")
+    except (OSError, KeyError, ValueError, TypeError, ArithmeticError) as exc:
+        errors.append(f"地区报价检查失败：{exc}")
     return paper, case_path, profile, regions_by_year, list(dict.fromkeys(errors))
 
 
@@ -204,11 +213,13 @@ def mapping_summary(profile, quote_coverage=None, opportunity_count=0):
     for route in profile.get("routes", []):
         for item in route.get("items", []):
             annual_cost = item.get("economic_type") == "annual_amount"
-            if item.get("kind") != "input" and not annual_cost:
+            fixed = item.get("price_mode") == "fixed"
+            if item.get("kind") != "input" and not annual_cost and not fixed:
                 continue
             commodity = item.get("commodity")
             advice = item.get("mapping_advice") or {}
             status = (
+                "fixed" if fixed else
                 "paper_fallback"
                 if item.get("kind") == "input" and not commodity
                 else "paper_migration"
@@ -228,10 +239,14 @@ def mapping_summary(profile, quote_coverage=None, opportunity_count=0):
                     status=status,
                     method=item.get("migration_method", "paper_index"),
                     confidence=advice.get("confidence"),
+                    distinct_by_year={
+                        str(year): len(set(values.values()))
+                        for year, values in coverage.get("quotes", {}).items()
+                    },
                     quote_available=coverage.get("available", 0),
                     quote_total=coverage.get("total", 0),
                     quote_missing_regions=coverage.get("missing_regions", []),
-                    reason=advice.get("reason")
+                    reason="用户固定价，仅按目标年换汇。" if fixed else advice.get("reason")
                     or (
                         "已匹配经济商品；具体地区是否有兼容单位报价需看地区报价覆盖统计，缺价时将沿用论文迁移值。"
                         if commodity
@@ -243,9 +258,11 @@ def mapping_summary(profile, quote_coverage=None, opportunity_count=0):
             )
     quote_available = sum(row["quote_available"] for row in items)
     quote_total = sum(row["quote_total"] for row in items)
-    modeled_quote_total = len(items) * opportunity_count
+    fixed_count = sum(row["status"] == "fixed" for row in items)
+    modeled_quote_total = (len(items) - fixed_count) * opportunity_count
     return dict(
         mapped=sum(row["status"] == "mapped" for row in items),
+        fixed=fixed_count,
         api_suggested=sum(row["status"] == "api_suggested" for row in items),
         paper_fallback=sum(row["status"] == "paper_fallback" for row in items),
         paper_migration=sum(row["status"] == "paper_migration" for row in items),
@@ -263,49 +280,92 @@ def mapping_summary(profile, quote_coverage=None, opportunity_count=0):
     )
 
 
-def regional_quote_coverage(profile, years, regions_by_year):
-    """Count compatible local quotes for each mapped input over the selected grid."""
+def regional_quote_coverage(profile, years, regions_by_year, catalogs=None):
+    """Compare prices after unit, currency and donor conversions in each year."""
     rows = {}
     with EconomicDatabase(DB) as db:
-        jobs_by_year = {year: scenario_catalog(db, year) for year in years}
-        for route in profile.get("routes", []):
-            for item in route.get("items", []):
-                is_cost = (
-                    item.get("kind") == "input" or item.get("economic_type") == "annual_amount"
-                )
-                commodity = item.get("commodity")
-                if not is_cost or not commodity:
+        adapter = OpenPyTEAAdapter(db)
+        for year in years:
+            jobs_by_region = catalogs[year] if catalogs is not None else scenario_catalog(db, year)
+            db.eu_power = {}
+            for route in profile.get("routes", []):
+                items = [item for item in route.get("items", [])
+                         if item.get("commodity") and item.get("price_mode") != "fixed"
+                         and (item.get("kind") == "input" or item.get("economic_type") == "annual_amount")]
+                if not items:
                     continue
-                row = {"available": 0, "total": 0, "missing_regions": []}
-                for year in years:
-                    for region in regions_by_year.get(year, []):
-                        job = jobs_by_year[year].get(region)
-                        if not job:
-                            continue
+                for region in regions_by_year[year]:
+                    job = jobs_by_region.get(region)
+                    opts = scenario_settings(db, job, route, year) if job else {}
+                    for item in items:
+                        key = item["key"]
+                        row = rows.setdefault((route["id"], key), {
+                            "available": 0, "total": 0, "missing_regions": [], "quotes": {}, "effective": {},
+                        })
+                        quotes = row["quotes"].setdefault(year, {})
+                        effective = row["effective"].setdefault(year, {})
                         row["total"] += 1
-                        opts = scenario_settings(db, job, route, year)
-                        selected = opts.get("commodities", {}).get(item["key"], commodity)
-                        donor = (
-                            opts.get("power_region", region)
-                            if selected == "electricity"
-                            else region
-                        )
+                        selected = opts.get("commodities", {}).get(key, item["commodity"])
+                        donor = opts.get("power_region", region) if selected == "electricity" else region
                         proxy = opts.get("proxies", {}).get(selected)
                         if proxy:
                             donor = proxy.get("source", region)
                         variant = opts.get("tariff") if selected == "electricity" else None
-                        candidates = db.get_scenario(donor, year, selected, variant)
-                        target_unit = (
-                            "kg" if item.get("reference_eur_kg") else item.get("target_unit")
-                        )
+                        candidates = db.get_scenario(donor, year, selected, variant) if job else []
+                        ref = item.get("reference_eur_kg")
+                        target = "kg" if ref else item.get("target_unit")
                         conversion = item.get("unit_conversion_proxy")
-                        candidates = select_quotes(candidates, target_unit, conversion)
-                        if candidates:
-                            row["available"] += 1
-                        else:
+                        candidates = select_quotes(candidates, target, conversion)
+                        if len(candidates) > 1:
+                            raise ValueError(f"{region} · {year} · {key} 存在多条适用报价")
+                        if not candidates:
                             row["missing_regions"].append(f"{region} · {year}")
-                rows[(route["id"], item["key"])] = row
+                            if selected != "electricity":
+                                base = item.get("year_info", {}).get("effective_year")
+                                effective[region] = round(item["value"] * factors(
+                                    route, year, operating_year=base)["cpi"], 12)
+                            continue
+                        price = candidates[0]
+                        fx = {"CNY": 1 / opts["cny_per_usd"]} if price.currency == "CNY" else {}
+                        use_proxy = (conversion and conversion.get("source_unit") == price.unit
+                                     and conversion.get("target_unit") == target
+                                     and not compatible(price.unit, target))
+                        config, _ = adapter.convert(price, currency="USD", fx=fx,
+                            unit=price.unit if use_proxy else target, enable_uncertainty=False)
+                        value = config["price"]
+                        if use_proxy:
+                            value /= float(conversion["factor"])
+                        if proxy:
+                            value *= proxy["factor"]
+                        quotes[region] = round(value, 12)
+                        effective[region] = round(item["value"] * value / ref if ref else value, 12)
+                        row["available"] += 1
     return rows
+
+
+def regional_variation(profile, coverage, regions_by_year):
+    """Count distinct full price vectors. Never count a change of year as a regional difference."""
+    result = []
+    for year, regions in regions_by_year.items():
+        by_route = []
+        columns = []
+        missing = False
+        for route in profile.get("routes", []):
+            rid = route.get("id")
+            prices = [v["effective"][year] for (r, _), v in coverage.items() if r == rid]
+            missing |= any(len(v["quotes"][year]) < len(regions)
+                           for (r, _), v in coverage.items() if r == rid)
+            missing |= any(m.get("kind") == "input" and not m.get("commodity")
+                           and m.get("price_mode") != "fixed" for m in route.get("items", []))
+            columns.extend(prices)
+            groups = len({tuple(col.get(region) for col in prices) for region in regions})
+            by_route.append(dict(route=rid, groups=groups))
+        count = len({tuple(col.get(region) for col in columns) for region in regions})
+        # A partial match is still useful, but cannot justify an unattended comparison.
+        level = ("none" if count <= 1 else "limited"
+                 if missing or any(r["groups"] < len(regions) for r in by_route) else "full")
+        result.append(dict(year=year, level=level, groups=count, regions=len(regions), routes=by_route))
+    return result
 
 
 @router.get("")
@@ -444,6 +504,8 @@ def submit_paper_batch(
     paper, case_path, profile, regions_by_year, errors = paper_batch_preflight(request, body)
     if errors:
         raise HTTPException(422, "区域计算前置检查未通过：" + "；".join(errors[:8]))
+    if not body.acknowledge_uniform and any(v["level"] == "none" for v in profile["variation"]):
+        raise HTTPException(409, "存在无地区报价差异的年份，请先确认仍要计算。")
     uid = uuid4().hex
     total = sum(len(regions) for regions in regions_by_year.values())
     with lock:
@@ -471,21 +533,14 @@ def submit_paper_batch(
 @router.post("/batches/preflight")
 def preflight_paper_batch(body: PaperBatchRequest, request: FastAPIRequest):
     paper, _, profile, regions_by_year, errors = paper_batch_preflight(request, body)
-    try:
-        quote_coverage = regional_quote_coverage(profile, body.years, regions_by_year)
-    except (OSError, KeyError, ValueError, TypeError) as exc:
-        raise HTTPException(422, "无法核对所选年份和地区的商品报价覆盖") from exc
     return dict(
         paper=paper,
         years=body.years,
         ready=not errors,
         errors=errors,
         region_counts={str(year): len(regions) for year, regions in regions_by_year.items()},
-        economic_mapping=mapping_summary(
-            profile,
-            quote_coverage,
-            sum(len(regions) for regions in regions_by_year.values()),
-        ),
+        variation=profile["variation"],
+        economic_mapping=profile["economic_mapping"],
         profile={
             key: profile[key]
             for key in ("name", "ready", "grade", "routes", "gaps", "notes", "publication")

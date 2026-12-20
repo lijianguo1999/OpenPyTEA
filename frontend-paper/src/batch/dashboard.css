@@ -150,6 +150,88 @@
 .b-title {
   padding: 24px 0 14px;
 }
+.regional-analysis .b-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+}
+.regional-analysis-title-info {
+  min-width: 0;
+}
+.regional-analysis-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+}
+.regional-analysis .b-title .b-year {
+  margin-block: 0;
+}
+.regional-title-progress {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  color: #3978d4;
+}
+.regional-title-progress svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.regional-title-progress circle {
+  fill: none;
+  stroke-width: 5;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.regional-title-ring-track {
+  stroke: #e3ecef;
+}
+.regional-title-ring-value {
+  stroke: #3978d4;
+  stroke-linecap: round;
+  stroke-dasharray: 144.5;
+  transition: stroke-dashoffset .35s ease;
+}
+.regional-title-ring-loading {
+  stroke: #3978d4;
+  stroke-dasharray: 42 103;
+  stroke-linecap: round;
+}
+.regional-title-progress.is-complete {
+  color: #16845c;
+}
+.regional-title-progress.is-complete .regional-title-ring-value {
+  stroke: #16845c;
+}
+.regional-title-progress.is-complete text {
+  fill: #16845c;
+}
+.regional-title-progress.is-loading svg {
+  animation: regional-title-ring-spin .9s linear infinite;
+}
+.regional-title-progress text {
+  fill: #3978d4;
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.regional-job-error {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-left: 3px solid #c8604c;
+  color: #843d30;
+  background: #fff3ef;
+  font-size: 13px;
+}
+@keyframes regional-title-ring-spin {
+  to { transform: rotate(360deg); }
+}
 .b-title small {
   color: var(--teal);
   font-weight: 600;
@@ -157,20 +239,42 @@
 }
 .batch-app nav {
   overflow: auto;
-  gap: 26px;
-  border-bottom: 1px solid #d3dfea;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #e1e9ed;
+  border-radius: 11px;
+  background: #f5f8fa;
+  scrollbar-width: thin;
 }
 .batch-app nav button {
-  font-weight: 500;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 550;
   color: #53687e;
-  padding: 10px 0 12px;
-  border-radius: 0;
-  border-bottom: 3px solid transparent;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  transition: color .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
 .batch-app nav button[data-active="true"] {
-  color: var(--teal);
-  font-weight: 700;
-  border-color: currentColor;
+  color: #fff;
+  font-weight: 650;
+  border-color: #087771;
+  background: #087771;
+  box-shadow: 0 2px 5px rgba(8, 119, 113, .18);
+}
+.batch-app nav button:not([data-active="true"]):hover {
+  color: #155b58;
+  border-color: #d9e8e5;
+  background: #eaf4f2;
+}
+.batch-app nav button[data-active="true"]:hover {
+  background: #066b65;
+}
+.batch-app nav button:focus-visible {
+  outline: 2px solid #35a59a;
+  outline-offset: 2px;
 }
 .b-filters {
   flex-wrap: wrap;
@@ -244,32 +348,6 @@
   padding: 20px 22px;
   position: relative;
   margin-top: 14px;
-}
-.batch-app .regional-batch-progress {
-  margin: 16px 0 8px;
-  background: #fff;
-  border: 1px solid #dce4ec;
-  border-radius: 13px;
-  box-shadow: 0 3px 8px #243e5004;
-}
-.regional-batch-progress progress {
-  display: block;
-  width: 100%;
-  height: 9px;
-  margin: 8px 0 12px;
-  accent-color: #087771;
-}
-.regional-batch-years {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  padding-top: 8px;
-  border-top: 1px solid #e3eaf0;
-}
-.regional-batch-years span {
-  color: #60748a;
-  font-size: 12px;
 }
 .b-head {
   margin-bottom: 6px;
@@ -558,5 +636,28 @@
   .b-year {
     gap: 7px;
     margin-top: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .regional-analysis .b-title {
+    gap: 6px;
+    padding-top: 16px;
+  }
+  .regional-analysis-heading {
+    min-height: 46px;
+    gap: 10px;
+  }
+  .regional-title-progress {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .regional-title-progress.is-loading svg {
+    animation: none;
+  }
+  .regional-title-ring-value {
+    transition: none;
   }
 }

@@ -271,6 +271,7 @@ export function Stack({
     proxy: "代理",
     spec: "规格代理",
     donor: "地区代理",
+    fixed_price: "用户固定价",
     unassigned: "未分配",
   };
   const keys = [...new Set(rows.flatMap((p) => Object.keys(p.x[kind])))];

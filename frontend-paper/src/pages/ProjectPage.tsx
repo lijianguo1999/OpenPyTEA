@@ -77,7 +77,10 @@ export default function ProjectPage({
         <p className="project-hint">Extract complete technology routes, document assumptions, and compare regional LCOP with the local economic scenarios.</p>
       </div>
       <div className="paper-actions">
-        <button className="btn-primary" onClick={onPaper}>Analyze paper and compare LCOP →</button>
+        <button className="btn-primary paper-entry-action" onClick={onPaper}>
+          <span className="paper-entry-icon" aria-hidden="true">↗</span>
+          <span><strong>开始论文分析</strong><small>提取技术路线并计算地区 LCOP</small></span>
+        </button>
       </div>
     </div>
   );

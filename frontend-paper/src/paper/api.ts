@@ -37,6 +37,7 @@ export type RegionalBatchRequest = {
   version_id: string;
   years: number[];
   samples?: number;
+  acknowledge_uniform?: boolean;
 };
 export type RegionalPreflight = {
   paper: string;
@@ -44,7 +45,12 @@ export type RegionalPreflight = {
   ready: boolean;
   errors: string[];
   region_counts: Record<string, number>;
+  variation?: {
+    year: number; level: "none" | "limited" | "full"; groups: number; regions: number;
+    routes: {route: string; groups: number}[];
+  }[];
   economic_mapping?: {
+    fixed?: number;
     mapped: number;
     api_suggested: number;
     paper_fallback: number;
@@ -63,12 +69,13 @@ export type RegionalPreflight = {
       key: string;
       unit?: string;
       commodity?: string | null;
-      status: "mapped" | "api_suggested" | "paper_fallback" | "paper_migration";
+      status: "fixed" | "mapped" | "api_suggested" | "paper_fallback" | "paper_migration";
       method: string;
       confidence?: number | null;
       quote_available: number;
       quote_total: number;
       quote_missing_regions: string[];
+      distinct_by_year?: Record<string, number>;
       reason: string;
     }[];
   };

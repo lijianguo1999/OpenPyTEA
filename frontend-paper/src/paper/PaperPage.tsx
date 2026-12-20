@@ -20,6 +20,9 @@ import {
 } from "./model";
 import type { Message, Method, Task, Version } from "./model";
 import Results from "./Results";
+import ScenarioEditor from "./ScenarioEditor";
+import type { ScenarioChange } from "./scenario";
+import RegionalDiagnostics from "./RegionalDiagnostics";
 import Scenarios from "../scenarios/Scenarios";
 import "./paper.css";
 
@@ -210,12 +213,14 @@ function AddCases({ task, onImported }: { task: Task; onImported: (o: ProjectOve
 
 function Assistant({
   task,
+  editScenario,
   change,
   review,
   execute,
   upload,
 }: {
   task: Task;
+  editScenario?: (text: string) => Promise<void>;
   change: (t: Task) => void;
   review: () => void;
   execute: (op: string, data?: object) => Promise<boolean>;
@@ -254,7 +259,7 @@ function Assistant({
   const running = task.status === "running";
   const currentRun = task.runs?.find((run) => run.id === task.run_id);
   const inputsChanged = !!currentRun && (currentRun.input_files ?? []).join("|") !== (task.files ?? []).map((f) => f.id).join("|");
-  async function send(input: string) {
+  async function send(input: string, draft = false) {
     const q = input.trim();
     if (!q || sending || loadingHistory || (productionReply && (task.proposal || running))) return;
     setSendError("");
@@ -268,6 +273,14 @@ function Assistant({
     if (task.remote) {
       setSending(true);
       try {
+        const instruction = /^(?:请)?(?:将|把|新增|删除|移除|修改|调整|设置|set |change |add |remove |delete )/i.test(q)
+          && /(?:改为|设为|调整为|单价|用量|折现率|税率|投入|采购|寿命|利用率|删除|移除|price|rate|remove|delete|[0-9] *%)/i.test(q)
+          && !/[?？]|如何|怎么|为何|是否|为什么/.test(q);
+        if (editScenario && (draft || instruction)) {
+          await editScenario(q);
+          write("");
+          return;
+        }
         const result = await askAssistant(task.id, q);
         setAssistantMessages((prev) => [...prev, ...result.messages]);
         write("");
@@ -347,18 +360,18 @@ function Assistant({
               </details>
             )}
             {running && (
-              <button className="paper-link" onClick={() => execute("cancel", { ref: task.job })}>
-                Cancel turn
+              <button className="paper-link paper-cancel-action" onClick={() => execute("cancel", { ref: task.job })}>
+                取消本次分析
               </button>
             )}
             {!running && inputsChanged && !task.proposal && (
               <button className="btn-secondary" onClick={() => execute("reanalyze")}>
-                Run analysis with updated files
+                使用更新后的文件重新分析
               </button>
             )}
             {["cancelled", "failed"].includes(task.status ?? "") && (
-              <button className="paper-link" onClick={() => execute("retry")}>
-                Retry turn
+              <button className="btn-primary" onClick={() => execute("retry")}>
+                重新尝试分析
               </button>
             )}
           </div>
@@ -371,6 +384,10 @@ function Assistant({
       </div>
       <div className="paper-compose">
         {sendError && <p role="alert">{sendError}</p>}
+        {editScenario && (
+          <button className="paper-link ps-suggest" disabled={!question.trim() || sending || loadingHistory}
+            onClick={() => send(question, true)}>生成情景方案</button>
+        )}
         {task.remote && !running && !task.proposal && (
           <button className="paper-link" onClick={upload}>
             ＋ Attach supplement
@@ -401,6 +418,7 @@ function Assistant({
                 ? "Accept or reject the changes first"
                 : task.question && productionReply
                   ? "Choose an option or type your answer…"
+                  : editScenario ? "询问论文，或描述修改后点「生成情景方案」，例如将折现率改为 8%。"
                   : "Ask about the paper, evidence or run status…"
             }
             onKeyDown={(e) => {
@@ -460,6 +478,9 @@ export default function PaperPage({
   const [method, choose] = useState(platform);
   const [instructions, describe] = useState("");
   const [panel, show] = useState("Cases");
+  const [editor, setEditor] = useState<{
+    taskId: string; base: string; query: string; rows?: ScenarioChange[]; pending?: boolean;
+  }>();
   const [popup, dialog] = useState<Popup>();
   const [error, warn] = useState("");
   const [stored, setStored] = useState(true);
@@ -467,6 +488,7 @@ export default function PaperPage({
   const [busy, wait] = useState(false);
   const [width, resize] = useState(43);
   const [regionalYears, setRegionalYears] = useState<number[]>([2024]);
+  const [approvedCheck, approveCheck] = useState<RegionalPreflight>();
   const [regionalCheck, setRegionalCheck] = useState<RegionalPreflight>();
   const [regionalChecking, setRegionalChecking] = useState(false);
   const [regionalError, setRegionalError] = useState("");
@@ -482,16 +504,23 @@ export default function PaperPage({
   const activeVersion = task?.versions.at(-1);
   const regionalTaskId = task?.id ?? "";
   const activeVersionId = activeVersion?.id ?? "";
+  const scenario = activeVersion?.validation?.scenario;
+  const isScenario = !!scenario;
+  const editing = task && editor?.taskId === task.id ? editor : undefined;
+  const scenarioBase = task?.versions.find(v => v.id === editing?.base);
   const regionalVersionKey = task?.remote && activeVersion?.id ? `${task.id}:${activeVersion.id}` : "";
   const regionalEligible = !!(
-    task?.remote && task.status === "completed" && !task.proposal && !task.question &&
+    !editing && task?.remote && task.status === "completed" && !task.proposal && !task.question &&
     activeVersion?.id && activeVersion.validation?.structure && activeVersion.validation.calculated
   );
   const currentRegionalCheck = regionalCheck &&
+    regionalCheck.paper === `paper-${regionalTaskId}-${activeVersionId}` &&
     [...regionalCheck.years].sort((a, b) => a - b).join(",") === regionalYearsKey
     ? regionalCheck
     : undefined;
+  const requiresConsent = currentRegionalCheck?.variation?.some(v => v.level === "none");
   const regionalCanStart = !!(
+    (!requiresConsent || approvedCheck === currentRegionalCheck) &&
     regionalEligible && regionalYears.length && currentRegionalCheck?.ready && !regionalChecking && !regionalSubmitting
   );
   const currentMethod = task?.method ?? method;
@@ -574,7 +603,8 @@ export default function PaperPage({
         if (!active) return;
         setRegionalCheck(result);
         if (
-          result.ready &&
+          !isScenario && result.ready &&
+          result.variation?.length === regionalYears.length && result.variation.every(v => v.level === "full") &&
           result.economic_mapping?.api_suggested === 0 &&
           result.economic_mapping?.paper_fallback === 0 &&
           result.economic_mapping?.paper_migration === 0 &&
@@ -590,7 +620,25 @@ export default function PaperPage({
         if (active) setRegionalChecking(false);
       });
     return () => { active = false; };
-  }, [regionalEligible, regionalVersionKey, regionalYearsKey, regionalYears.length, regionalRetry, regionalTaskId, activeVersionId]);
+  }, [regionalEligible, regionalVersionKey, regionalYearsKey, regionalYears.length, regionalRetry, regionalTaskId, activeVersionId, isScenario]);
+
+  async function editScenario(query = "", row?: ScenarioChange) {
+    if (!task || !activeVersionId || editing || regionalSubmitting) return;
+    autoDismissed.current = regionalVersionKey;
+    setRegionalCountdown(null);
+    const draft = { taskId: task.id, base: activeVersionId, query, pending: !!query, rows: row ? [row] : undefined };
+    setEditor(draft);
+    if (!query) return;
+    try {
+      const result = await action<{ changes: ScenarioChange[] }>(task, "scenario_draft", {
+        ref: activeVersionId, text: query,
+      });
+      setEditor(current => current === draft ? { ...draft, pending: false, rows: result.changes } : current);
+    } catch (e) {
+      setEditor(current => current === draft ? undefined : current);
+      throw e;
+    }
+  }
 
   const launchRegional = async () => {
     if (!task || !activeVersion?.id || !regionalCanStart)
@@ -607,6 +655,7 @@ export default function PaperPage({
         paper_task_id: task.id,
         version_id: activeVersion.id,
         years,
+        acknowledge_uniform: !!requiresConsent && approvedCheck === currentRegionalCheck,
         samples: 2000,
       });
       const query = new URLSearchParams({
@@ -671,6 +720,8 @@ export default function PaperPage({
     return () => clearTimeout(timer);
   }, [notice]);
   function switchTask(next = "") {
+    if (editing && !window.confirm("离开将放弃未保存的情景修改，确定继续吗？")) return;
+    setEditor(undefined);
     open(next);
     setSupplements([]);
     attach(undefined);
@@ -817,7 +868,7 @@ export default function PaperPage({
                 }
                 onClick={() => task.remote ? void launchRegional() : openScenarios(true)}
               >
-                {regionalSubmitting ? "Starting regional analysis…" : "Compare all regions and years →"}
+                {regionalSubmitting ? "正在创建计算任务…" : scenario ? "确认并重新计算 LCOP →" : "Compare all regions and years →"}
               </button>
             )}
           </div>
@@ -831,14 +882,14 @@ export default function PaperPage({
           </div>
           {task && (
             <div className="paper-actions paper-task-actions">
-              <small>{task.remote ? "Saved on server" : stored ? "Saved locally" : "Unsaved"}</small>
+              <small>{editing ? "情景尚未保存" : task.remote ? "Saved on server" : stored ? "Saved locally" : "Unsaved"}</small>
               <button className="btn-secondary" onClick={() => dialog("Save method")}>
                 Save as…
               </button>
               <button
                 className="btn-secondary"
                 disabled={
-                  (task.remote && !latest(task)?.validation?.calculated) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
+                  !!editing || (task.remote && !latest(task)?.validation?.calculated) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
                 }
                 onClick={() => {
                   if (task.remote) {
@@ -854,7 +905,7 @@ export default function PaperPage({
               <button
                 className="btn-secondary"
                 disabled={
-                  (task.remote && !latest(task)?.validation?.calculated) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
+                  !!editing || (task.remote && !latest(task)?.validation?.calculated) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
                 }
                 onClick={() => dialog("Add to project")}
               >
@@ -868,10 +919,15 @@ export default function PaperPage({
         <section className="card paper-regional-setup" aria-label="论文全地区分析设置">
           <div className="paper-row paper-regional-heading">
             <div>
-              <h2>论文全地区分析</h2>
-              <p>选择经济情景年份。每个所选年份将计算全部可用地区。</p>
+              <h2>论文全地区分析{scenario && " · " + scenario.name}</h2>
+              <p>{scenario ? "情景版本已保存。请核对年份与报价，点击顶部「确认并重新计算 LCOP」手动启动。" : "选择经济情景年份。每个所选年份将计算全部可用地区。"}</p>
             </div>
-            {regionalChecking && <small role="status">检查所选年份的计算条件…</small>}
+            {regionalChecking && (
+              <small className="paper-checking-indicator" role="status">
+                <span className="paper-loading-ring" aria-hidden="true" />
+                正在检查所选年份的计算条件…
+              </small>
+            )}
           </div>
           <fieldset className="paper-regional-years" disabled={regionalSubmitting}>
             <legend>分析年份</legend>
@@ -900,6 +956,14 @@ export default function PaperPage({
                   ? `${regionalYearsKey.split(",").map((year) => `${year} 年 ${currentRegionalCheck.region_counts[year] ?? 0} 个地区`).join(" · ")} · 前置检查通过`
                   : "前置检查未通过。请先查看检查错误和经济参数映射。"}
               </p>
+              {activeVersion && <RegionalDiagnostics
+                check={currentRegionalCheck}
+                version={activeVersion}
+                approved={approvedCheck === currentRegionalCheck}
+                approve={v => approveCheck(v ? currentRegionalCheck : undefined)}
+                disabled={regionalSubmitting}
+                edit={row => void editScenario("", row)}
+              />}
               {currentRegionalCheck.profile?.notes?.filter((note) => note.includes("基年")).map((note) => (
                 <p key={note}>{note}</p>
               ))}
@@ -908,6 +972,7 @@ export default function PaperPage({
                   <p>
                     经济参数商品匹配 {currentRegionalCheck.economic_mapping.mapped}/
                     {currentRegionalCheck.economic_mapping.total} 项
+                    {!!currentRegionalCheck.economic_mapping.fixed && ` · ${currentRegionalCheck.economic_mapping.fixed} 项使用固定价`}
                     {currentRegionalCheck.economic_mapping.paper_fallback > 0 &&
                       ` · ${currentRegionalCheck.economic_mapping.paper_fallback} 项沿用论文价格迁移`}
                     {currentRegionalCheck.economic_mapping.paper_migration > 0 &&
@@ -922,7 +987,7 @@ export default function PaperPage({
                       : `${Math.round(currentRegionalCheck.economic_mapping.quote_coverage * 100)}%（${currentRegionalCheck.economic_mapping.quote_available}/${currentRegionalCheck.economic_mapping.quote_total} 项参数-地区-年份组合）`}
                   </p>
                   <p>
-                    全部模型经济项中的地区报价占比
+                    可采用地区报价的经济项中，报价覆盖占比
                     {currentRegionalCheck.economic_mapping.modeled_quote_coverage === null
                       ? "暂无可核对的模型经济项"
                       : `${Math.round(currentRegionalCheck.economic_mapping.modeled_quote_coverage * 100)}%（${currentRegionalCheck.economic_mapping.modeled_quote_available}/${currentRegionalCheck.economic_mapping.modeled_quote_total} 项参数-地区-年份组合）`}
@@ -966,7 +1031,7 @@ export default function PaperPage({
                         <p key={item.route + "/" + item.key}>
                           <strong>{item.route} · {item.key}</strong>
                           {" · "}
-                          {item.status === "mapped"
+                          {item.status === "fixed" ? "固定价格" : item.status === "mapped"
                             ? `匹配 ${item.commodity}（${item.method}）`
                             : item.status === "api_suggested"
                               ? `API 建议匹配 ${item.commodity}（${item.method}）`
@@ -975,6 +1040,8 @@ export default function PaperPage({
                                 : "保留论文价格迁移"}
                           {" · "}
                           {item.reason}
+                          {Object.entries(item.distinct_by_year ?? {}).map(([year, count]) =>
+                            <small key={year}> · {year} 年 {count} 种有效报价</small>)}
                           {item.quote_total > 0 && (
                             <small>
                               {" · 报价覆盖 "}{item.quote_available}/{item.quote_total}
@@ -1004,9 +1071,15 @@ export default function PaperPage({
           )}
           {regionalCountdown !== null && (
             <div className="paper-countdown" role="status">
-              <span>将在 {regionalCountdown} 秒后自动开始区域分析。</span>
+              <div className="paper-countdown-copy">
+                <strong>前置检查已通过</strong>
+                <span>将在 {regionalCountdown} 秒后自动开始全地区 LCOP 计算</span>
+                <div className="paper-countdown-track" aria-hidden="true">
+                  <span style={{ width: ((30 - regionalCountdown) / 30 * 100) + "%" }} />
+                </div>
+              </div>
               <button className="btn-secondary" disabled={!regionalCanStart} onClick={() => void launchRegional()}>
-                立即开始
+                立即开始计算
               </button>
               <button
                 className="paper-link"
@@ -1024,7 +1097,7 @@ export default function PaperPage({
               </button>
             </div>
           )}
-          {autoDismissed.current === regionalVersionKey && regionalCountdown === null && (
+          {!scenario && autoDismissed.current === regionalVersionKey && regionalCountdown === null && (
             <p role="status">已取消自动启动。你可以继续审核结果，需要计算时点击顶部的 Compare all regions and years。</p>
           )}
           {regionalSubmitting && <p role="status">正在创建全地区分析任务…</p>}
@@ -1255,12 +1328,12 @@ export default function PaperPage({
                 </p>
                 <button className="btn-primary" disabled={!source || busy || (automated && !live)} onClick={start}>
                   {busy
-                    ? "Preparing…"
+                    ? "正在准备分析…"
                     : source?.url === sampleUrl
-                      ? "Open saved example"
+                      ? "打开示例分析"
                       : mode === "manual"
-                        ? "Start manual draft"
-                        : "Start full paper analysis"}
+                        ? "创建手动草稿"
+                        : "开始论文分析"}
                 </button>
               </div>
             </div>
@@ -1272,6 +1345,7 @@ export default function PaperPage({
             style={{ gridTemplateColumns: width + "% 14px minmax(0,1fr)" }}
           >
             <Assistant
+              editScenario={regionalEligible && !regionalSubmitting ? editScenario : undefined}
               execute={execute}
               upload={() => picker.current?.click()}
               task={task}
@@ -1301,7 +1375,26 @@ export default function PaperPage({
                 }
               }}
             />
-            <Results
+            {editing && scenarioBase ? editing.pending ? (
+              <section className="card paper-results paper-head" role="status">
+                <span className="paper-loading-ring" /> 正在解析情景要求…
+                <button className="paper-link" onClick={() => setEditor(undefined)}>取消修改</button>
+              </section>
+            ) : <ScenarioEditor
+              key={editing.base}
+              task={task}
+              base={scenarioBase}
+              query={editing.query}
+              initialRows={editing.rows}
+              selectBase={base => setEditor({taskId: task.id, base, query: ""})}
+              cancel={() => setEditor(undefined)}
+              saved={next => {
+                sync(next);
+                setEditor(current => current === editing ? undefined : current);
+                show("Cases");
+              }}
+            /> : <Results
+              editScenario={regionalEligible && !regionalSubmitting ? row => void editScenario("", row) : undefined}
               task={task}
               panel={panel}
               show={show}
@@ -1309,7 +1402,7 @@ export default function PaperPage({
               decide={decide}
               source={currentSource}
               reattach={() => picker.current?.click()}
-            />
+            />}
           </div>
         )}
       </div>

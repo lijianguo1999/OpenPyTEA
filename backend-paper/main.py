@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 import codex_cli
 import paper_assistant
+import paper_scenario
 import responses_api
 from verify import dumps, verify
 from workflow import DEFAULT, Jobs, write
@@ -411,6 +412,8 @@ class Action(BaseModel):
     text: str = ""
     ref: str | None = None
     project: dict | None = None
+    scenario: paper_scenario.Scenario | None = None
+    review: dict | None = None
 
 
 @router.post("/{key}/actions")
@@ -428,6 +431,33 @@ async def action(key: str, body: Action, jobs=Store):
         if body.ref == proposal["id"] and op == "reject":
             return jobs.save(task, proposal=None, progress="Previous verified version retained.")
         raise HTTPException(409, "Review proposed changes first.")
+    if op in ("scenario_draft", "scenario_preview", "scenario"):
+        if task["status"] != "completed" or task.get("question"):
+            raise HTTPException(409, "请先完成论文分析和审核。")
+        try:
+            if op == "scenario_draft":
+                base = paper_scenario.base_version(task, body.ref)
+                if not 1 <= len(body.text.strip()) <= 2000:
+                    raise ValueError("请提供 1–2000 字的情景要求。")
+                changes = await asyncio.to_thread(
+                    paper_scenario.interpret, body.text.strip(), base, compact_version(base))
+                return {"changes": changes}
+            if not body.scenario:
+                raise ValueError("缺少情景设置。")
+            project, review = paper_scenario.preview(task, body.scenario)
+            if op == "scenario_preview":
+                return review
+            if body.review != review:
+                raise HTTPException(409, "情景内容与预览不一致，请重新预览。")
+            candidate = await asyncio.to_thread(
+                paper_scenario.build_version, task, body.scenario, (project, review))
+        except RuntimeError as exc:
+            raise HTTPException(502, str(exc)[:500]) from exc
+        except (ValueError, TypeError, KeyError, ArithmeticError, IndexError, AttributeError) as exc:
+            raise HTTPException(422, str(exc)[:500]) from exc
+        if task["rev"] != body.rev or jobs.tasks.get(key) is not task:
+            raise HTTPException(409, "版本已变化，请重新预览。")
+        return jobs.publish(task, candidate)
     if op == "retry" and task["status"] in ("failed", "cancelled"):
         return jobs.start(task)
     if op == "reanalyze" and task["status"] in ("completed", "failed", "cancelled"):
@@ -450,6 +480,8 @@ async def action(key: str, body: Action, jobs=Store):
                 raise HTTPException(404, "Unknown version.")
         try:
             project, checks = await asyncio.to_thread(verify, body.project if op == "edit" else previous["project"])
+            if op == "restore" and previous["validation"].get("base_trials") == checks["base_trials"]:
+                checks = previous["validation"]
         except Exception as exc:
             raise HTTPException(422, f"OpenPyTEA validation failed: {exc}") from exc
         if body.rev != task["rev"] or key not in jobs.tasks:

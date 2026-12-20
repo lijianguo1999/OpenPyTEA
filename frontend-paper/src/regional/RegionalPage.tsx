@@ -772,11 +772,20 @@ export default function RegionalPage() {
               </button>
             </fieldset>
             {task ? (
-              <progress
-                aria-label="已完成地区"
-                value={task.done}
-                max={regions.length}
-              />
+              <div className="rt-progress-card" role="status" aria-live="polite">
+                <div className="rt-progress-copy">
+                  <strong>正在计算地区 LCOP</strong>
+                  <span>{task.message}</span>
+                  <small>{task.done} / {regions.length} 个地区完成</small>
+                </div>
+                <div className="rt-progress-ring" role="progressbar" aria-label="已完成地区" aria-valuemin={0} aria-valuemax={regions.length || 1} aria-valuenow={task.done} aria-valuetext={`${regions.length ? Math.round(task.done / regions.length * 100) : 0}% · ${task.done} / ${regions.length} 个地区完成`}>
+                  <svg viewBox="0 0 72 72" aria-hidden="true">
+                    <circle className="rt-ring-track" cx="36" cy="36" r="30" />
+                    <circle className="rt-ring-value" cx="36" cy="36" r="30" style={{ strokeDashoffset: 188.5 * (1 - (regions.length ? Math.min(100, task.done / regions.length * 100) : 0) / 100) }} />
+                    <text x="36" y="40">{regions.length ? Math.round(task.done / regions.length * 100) : 0}%</text>
+                  </svg>
+                </div>
+              </div>
             ) : (
               <small>
                 按年度独立计算 · 种子 42
@@ -819,7 +828,10 @@ export default function RegionalPage() {
               )}
             </>
           ) : (
-            !error && <section>正在核查论文输入与模型基准…</section>
+            !error && <section className="rt-preflight-wait" role="status" aria-live="polite">
+              <span className="rt-loading-ring" aria-hidden="true" />
+              <div><strong>正在检查计算条件</strong><small>正在核查论文输入与模型基准，请稍候…</small></div>
+            </section>
           )}
         </article>
       </main>

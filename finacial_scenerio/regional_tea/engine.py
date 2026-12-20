@@ -266,7 +266,15 @@ def localize(db, entry, route, job, year, legacy):
             capital_year=base if additional else None,
             operating_year=base if not additional and key != "fixed_capital" else None,
         )
-        row = migration.resolve(db, paper, region, year, opts, f)
+        locked = item.get("price_mode") == "fixed"
+        if locked:
+            fx = exchange(route, year)
+            row = dict(key=key, route=route["id"], paper_id=item["id"], original=item["value"],
+                       value=item["value"] * fx, kind="C", source=item["source"], price_mode="fixed",
+                       statistic="mean", linked=0, parts=[], scores={}, fixed_fx=fx,
+                       reason=f"用户固定价 · {year} 年换汇系数 {fx:g}，不使用地区报价或价格指数")
+        else:
+            row = migration.resolve(db, paper, region, year, opts, f)
         row["year_info"] = rec
         row["index_factors"] = f
         if key == "fixed_capital":
@@ -299,14 +307,14 @@ def localize(db, entry, route, job, year, legacy):
                 row["scores"] = {}
             if fixed["operating_proxy"] > 0:
                 row["parts"].append(year_noise(proxy_year, "CPI", fixed["operating_proxy"]))
-        elif "audit" not in row and rec["is_proxy"] and row["value"]:
+        elif not locked and "audit" not in row and rec["is_proxy"] and row["value"]:
             row["parts"].append(year_noise(base, "CEPCI" if additional else "CPI"))
         if item.get("commodity") == "electricity" and "audit" not in row:
             raise ValueError(f"{route['id']} · {key} 未取得目标地区情景电价或电力代理，拒绝回退论文电价")
         if additional:
             row.update(key=key, period=item["period"], reason="追加资本按投资指数调整，在原发生期计入一次")
             p["additional_capex_cost"][key.split("/", 1)[1]] = row["value"]
-        if row["value"] == 0 and row["kind"] == "C":
+        if not locked and row["value"] == 0 and row["kind"] == "C":
             row.update(parts=[], reason="有依据的零价，未匹配到地区报价，固定为零")
         if row.get("commodity") in {"hydrogen", "methanol", "ethylene_oxide"} and not annual_ref:
             scores = {"S": 4, "B": 4}
@@ -353,6 +361,8 @@ def localize(db, entry, route, job, year, legacy):
                     )
         proxy = row.get("proxy", {})
         row["match"] = {"A": "A1", "B": "A2", "C": "C"}[row["kind"]]
+        if locked:
+            row["match"] = "固定价"
         if row.get("audit", {}).get("conversion_proxy"):
             row["match"] = "A2"
             row["reason"] = "当地报价经 API 工程单位代理换算。" + row.get("reason", "")

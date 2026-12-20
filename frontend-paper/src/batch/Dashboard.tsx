@@ -96,6 +96,39 @@ type RegionalBatchProgress = {
   message: string;
   results: Record<string, { run: string; analysis_id: string }>;
 };
+function RegionalProgressRing({ progress }: { progress?: RegionalBatchProgress }) {
+  const total = progress?.total ?? 0;
+  const done = progress?.done ?? 0;
+  const complete = progress?.status === "complete";
+  const percent = complete ? 100 : total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  return (
+    <span
+      className={"regional-title-progress " + (complete ? "is-complete" : total ? "" : "is-loading")}
+      role="progressbar"
+      aria-label="LCOP 计算进度"
+      aria-valuemin={0}
+      aria-valuemax={total || 1}
+      aria-valuenow={complete && !total ? 1 : done}
+      aria-valuetext={complete ? `${percent}% · 计算完成` : total ? `${percent}% · ${done} / ${total} 个地区完成` : "正在获取计算进度"}
+    >
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <circle className="regional-title-ring-track" cx="28" cy="28" r="23" />
+        {total || complete ? (
+          <circle
+            className="regional-title-ring-value"
+            cx="28"
+            cy="28"
+            r="23"
+            style={{ strokeDashoffset: 144.5 * (1 - percent / 100) }}
+          />
+        ) : (
+          <circle className="regional-title-ring-loading" cx="28" cy="28" r="23" />
+        )}
+        <text x="28" y="32">{total || complete ? percent + "%" : "…"}</text>
+      </svg>
+    </span>
+  );
+}
 const params = new URLSearchParams(location.search);
 const sourceNames: Record<string, string> = {
   annual: "年度",
@@ -229,6 +262,7 @@ export default function Dashboard() {
           choices[0];
   const active = current?.analysis_id;
   const jobResultForYear = jobProgress?.results?.[String(year)];
+  const showJobRing = !!jobId && jobProgress?.status !== "failed";
   useEffect(() => {
     if (jobResultForYear?.analysis_id) setId(jobResultForYear.analysis_id);
   }, [jobResultForYear?.analysis_id]);
@@ -244,7 +278,7 @@ export default function Dashboard() {
         if (c.signal.aborted) return;
         if (d.analysis_id !== active || d.year !== year || paper !== d.paper)
           throw Error("批次不匹配");
-        document.title = paper + " · 区域生产成本分析 | OpenPyTEA";
+        document.title = (paper.startsWith("paper-") ? d.name : paper) + " · 区域生产成本分析 | OpenPyTEA";
         history.replaceState(
           null,
           "",
@@ -293,7 +327,7 @@ export default function Dashboard() {
         Object.fromEntries(
           [...new Set([paper, ...runs.map((v) => v.paper)])]
             .sort()
-            .map((k) => [k, k]),
+            .map((k) => [k, k.startsWith("paper-") ? "论文版本 · " + k.slice(-8) : k]),
         ),
         (v) => change(v, year),
       )}
@@ -331,39 +365,9 @@ export default function Dashboard() {
   );
   return (
     <div className="batch-app regional-analysis">
-      {jobId && (
-        <div className="b-wrap">
-          <section className="regional-batch-progress" aria-live="polite">
-            <div className="b-head">
-              <h2>{jobProgress?.status === "failed" ? "区域分析未全部完成" : "论文全地区分析"}</h2>
-              <small>
-                {jobProgress?.year ? `当前年份 ${jobProgress.year}` : "准备计算"}
-                {jobProgress?.years?.length ? ` · 所选年份 ${jobProgress.years.join("、")}` : ""}
-                {jobProgress ? ` · ${jobProgress.done} / ${jobProgress.total} 个地区` : ""}
-              </small>
-            </div>
-            <p role="status">{jobError || jobProgress?.message || "正在连接区域分析任务…"}</p>
-            {jobProgress && (
-              <progress value={jobProgress.done} max={Math.max(1, jobProgress.total)} />
-            )}
-            {!!Object.keys(jobProgress?.results || {}).length && (
-              <div className="regional-batch-years">
-                <span>可查看已完成年份</span>
-                {Object.entries(jobProgress!.results).map(([yearKey, result]) => (
-                  <a
-                    key={yearKey}
-                    href={"?" + new URLSearchParams({
-                      analysis: jobProgress!.paper,
-                      year: yearKey,
-                      id: result.analysis_id,
-                    })}
-                  >
-                    {yearKey} 年结果
-                  </a>
-                ))}
-              </div>
-            )}
-          </section>
+      {jobProgress?.status === "failed" && (
+        <div className="b-wrap regional-job-error" role="alert">
+          {jobError || jobProgress.message || "区域 LCOP 计算失败。"}
         </div>
       )}
       {data && (offline || data.analysis_id === active) ? (
@@ -372,22 +376,19 @@ export default function Dashboard() {
           data={data}
           controls={controls}
           trial={trial}
+          progress={showJobRing ? jobProgress : undefined}
         />
       ) : (
         <div className="b-wrap">
           <div className="b-title">
-            <h1>区域生产成本分析</h1>
+            <div className="regional-analysis-heading">
+              <h1>区域生产成本分析</h1>
+              {showJobRing && <RegionalProgressRing progress={jobProgress} />}
+            </div>
             {controls}
           </div>
-          <section>
-            {err ||
-              (jobId && jobProgress?.status === "running"
-                ? "正在逐年计算所选年份的全部地区…"
-                : active
-                  ? "读取分析结果…"
-                  : year + " 年暂无匹配的计算结果。")}{" "}
-            <a href={trial}>进入论文情景试算</a>
-          </section>
+          {err && <section role="alert">{err} <a href={trial}>进入论文情景试算</a></section>}
+          {!err && !jobId && <section>{active ? "读取分析结果…" : year + " 年暂无匹配的计算结果。"} <a href={trial}>进入论文情景试算</a></section>}
         </div>
       )}
     </div>
@@ -397,10 +398,12 @@ function Board({
   data,
   controls,
   trial,
+  progress,
 }: {
   data: Data;
   controls: React.ReactNode;
   trial: string;
+  progress?: RegionalBatchProgress;
 }) {
   const first = data.routes[0].id,
     rank = data.rank;
@@ -716,11 +719,14 @@ function Board({
       </header>
       <div className="b-wrap b-body">
         <div className="b-title">
-          <div>
+          <div className="regional-analysis-title-info">
             <small>
-              {data.paper} / {data.name} / {data.year}
+              {!data.paper.startsWith("paper-") && data.paper + " / "}{data.name} / {data.year}
             </small>
-            <h1>区域生产成本分析</h1>
+            <div className="regional-analysis-heading">
+              <h1>区域生产成本分析</h1>
+              {progress && <RegionalProgressRing progress={progress} />}
+            </div>
             <small>
               {num(data.samples, 0)} 次抽样 · {data.unit} · 证据等级{" "}
               {data.grade} {data.historical ? " · 历史快照" : ""}
@@ -729,9 +735,9 @@ function Board({
           {controls}
         </div>
         <div>
-          <nav>
+          <nav aria-label="LCOP 分析视图">
             {tabs.map((t, i) => (
-              <button key={t} data-active={i === tab} onClick={() => go(i)}>
+              <button key={t} data-active={i === tab} aria-current={i === tab ? "page" : undefined} onClick={() => go(i)}>
                 {t}
               </button>
             ))}
@@ -780,6 +786,7 @@ function Board({
                   A2: "A2 规格代理",
                   B1: "B1 地区代理",
                   C: "C 论文迁移",
+                  ...(data.name.includes(" · 情景 ") ? { 固定价: "用户固定价" } : {}),
                 },
                 setOrigin,
               )}

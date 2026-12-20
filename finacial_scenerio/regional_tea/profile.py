@@ -198,6 +198,24 @@ def record(
     )
 
 
+def mapping_inputs(case):
+    return {
+        k: hashlib.sha256((case / (k + ".json")).read_bytes()).hexdigest()
+        for k in (*FILES, "validation")
+        if (case / (k + ".json")).is_file()
+    }
+
+
+def saved_mappings(case, input_hashes):
+    try:
+        snapshot = json.loads((case / "economic_mapping.json").read_text(encoding="utf-8"))
+        if snapshot.get("version") == 2 and snapshot.get("input_hashes") == input_hashes:
+            return {(row["route_name"], row["key"]): row for row in snapshot["mappings"]}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        pass
+    return {}
+
+
 def load(case):
     """读取论文案例并建立地区 LCOP 计算档案。
 
@@ -210,23 +228,20 @@ def load(case):
     # 统一读取项目、经济参数、来源系谱和论文经济比较结果。
     data = {k: uq.read(case / (k + ".json")) for k in FILES}
     validation = uq.read(case / "validation.json") if (case / "validation.json").is_file() else {}
-    input_hashes = {
-        k: hashlib.sha256((case / (k + ".json")).read_bytes()).hexdigest()
-        for k in (*FILES, "validation")
-        if (case / (k + ".json")).is_file()
-    }
-    # 若相同输入已有映射快照，就复用先前决定，确保预检和正式计算使用同一商品映射。
-    frozen_mappings = {}
-    mapping_file = case / "economic_mapping.json"
-    if mapping_file.is_file():
-        try:
-            snapshot = json.loads(mapping_file.read_text(encoding="utf-8"))
-            if snapshot.get("version") == 2 and snapshot.get("input_hashes") == input_hashes:
-                frozen_mappings = {
-                    (row["route_name"], row["key"]): row for row in snapshot.get("mappings", [])
-                }
-        except (OSError, ValueError, TypeError, KeyError):
-            frozen_mappings = {}
+    input_hashes = mapping_inputs(case)
+    frozen_mappings = saved_mappings(case, input_hashes)
+    # Carry forward only unedited inputs from the immediate parent of a paper scenario.
+    # A new version has a different package hash, even for one added line.
+    scenario = validation.get("scenario") or {}
+    parent = scenario.get("base", "")
+    if (not frozen_mappings and re.fullmatch(r"paper-[a-f0-9]{32}-[a-f0-9]{32}", case.name)
+            and re.fullmatch(r"[a-f0-9]{32}", parent)):
+        previous = case.with_name(case.name.rsplit("-", 1)[0] + "-" + parent)
+        if previous.is_dir():
+            inherited = saved_mappings(previous, mapping_inputs(previous))
+            excluded = {(data["project"]["plants"][c["route"]]["name"], c["key"])
+                        for c in scenario["changes"] if c["op"] != "finance"}
+            frozen_mappings = {k: v for k, v in inherited.items() if k not in excluded}
     # 建立快速查询索引，并检查来源路径、OpenPyTEA 校验和论文经济核对状态。
     project = data["project"]
     prov = economics.provenance_index(data["provenance"])
@@ -246,6 +261,11 @@ def load(case):
     screening = mode == "screening"
     legacy = legacy_scores(case)
     notes = list(NOTES.get(mode, []))
+    if scenario:
+        notes.append(f"用户情景 · {scenario['name']}。{scenario['basis']}")
+        if scenario.get("aggregates"):
+            notes.append("汇总费用已由用户调减。" if scenario["overlap"] == "split"
+                         else "用户假设新增投入未计入原汇总费用，按额外支出试算。")
     gaps = validation.get("gaps", [])
     general = not mode and not legacy
     # 项目路线必须与经济证据路线一一对应，不能按数组位置猜测路线身份。
@@ -386,6 +406,8 @@ def load(case):
                 if key == product and field == "plant_products":
                     continue
                 path = prefix + field + "." + key
+                price_mode = (scenario.get("modes", {}).get(str(i), {}).get(key)
+                              if field == "variable_opex_inputs" else None)
                 # 查找该字段的系谱依据，并在存在原始量价记录时核对数量和价格。
                 source_daily = None
                 conversion_audit = {}
@@ -401,8 +423,10 @@ def load(case):
                         )
                     except ValueError as ex:
                         stop(key + " " + str(ex))
+                # Scenario entries have their own exact record. Group/wildcard values
+                # belong to the paper version and are not evidence for a new quote.
                 info = economics.evidence(
-                    prov,
+                    {path: prov[path]} if price_mode and path in prov else prov,
                     path,
                     v,
                     stop,
@@ -430,9 +454,17 @@ def load(case):
                 ):
                     continue
                 # 先按名称、单位和证据语境确定经济类型及可能对应的经济库商品。
-                kind, unit, commodity, semantics = economics.classify(
-                    key, field, v, currency, info, catalog, stop
-                )
+                retained_credit = (field == "plant_products" and scenario.get("retain_credit")
+                                   and any(c["route"] == i and c["key"] == key and
+                                           c["price"] == v["price"] and c["production"] == v["production"]
+                                           for c in scenario.get("credits", [])))
+                if retained_credit and key.rsplit("_", 1)[-1] in economics.UNITS:
+                    kind, unit, commodity, semantics = "credit", key.rsplit("_", 1)[-1], None, "policy_credit"
+                    notes.append(f"{route} · {key} 按用户确认保留原政策收入，按原运营价格口径迁移。")
+                else:
+                    kind, unit, commodity, semantics = economics.classify(
+                        key, field, v, currency, info, catalog, stop
+                    )
                 mapping_advice = None
                 unit_conversion_proxy = None
                 # 映射快照仅在单位、证据依据及商品目录仍匹配时复用。
@@ -447,7 +479,10 @@ def load(case):
                     or frozen.get("commodity") not in (None, *catalog)
                 ):
                     frozen = None
-                if frozen:
+                if price_mode == "fixed":
+                    commodity = None
+                    notes.append(f"{route} · {key} 使用用户固定价，仅按目标年换汇，不套用地区报价或价格指数。")
+                elif frozen:
                     commodity = frozen["commodity"]
                     mapping_advice = frozen.get("mapping_advice")
                     unit_conversion_proxy = frozen.get("unit_conversion_proxy")
@@ -543,7 +578,7 @@ def load(case):
                 price = v["price"]
                 if price < 0 or not math.isfinite(price):
                     stop(key + " 单价无效")
-                if price == 0:
+                if price == 0 and price_mode != "fixed":
                     if "price" not in info["numeric"] and key not in raw:
                         stop(key + " 零价格缺少原文或结构化依据")
                     notes.append(key + " 原模型为零价。地区模型优先匹配库价，缺价保留零值，不对零值拟合对数正态。")
@@ -581,6 +616,8 @@ def load(case):
                     evidence=info,
                 )
                 it["commodity"] = commodity
+                if price_mode:
+                    it["price_mode"] = price_mode
                 if unit_conversion_proxy:
                     it["unit_conversion_proxy"] = unit_conversion_proxy
                 if mapping_advice:
@@ -673,6 +710,7 @@ def load(case):
             else:
                 it["year_info"] = dict(default, inherited=True)
             it["migration_method"] = (
+                "fixed" if it.get("price_mode") == "fixed" else
                 "capital_index"
                 if it["kind"] in ("fixed_capital", "additional_capex")
                 else "linked_cost"

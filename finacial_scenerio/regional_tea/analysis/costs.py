@@ -53,6 +53,9 @@ def breakdown(entry, route, row):
         group = {"A1": "local", "A2": "spec", "B1": "donor", "C": "paper"}.get(
             m["match"], "unassigned"
         )
+        if m["match"] == "固定价":
+            group = "fixed_price"
+            amounts.setdefault(group, 0.0)
         amounts[group] += max(value, 0)
     gross = sum(amounts.values())
     coverage = {k: v / gross for k, v in amounts.items()} if gross else {}
@@ -92,7 +95,7 @@ def waterfall(route, cost, weights, params):
         if item["kind"] == "credit":
             changes["副产收入"] = changes.get("副产收入", 0) + cost[k] - ref * fx
         else:
-            factor = by_key[k].get("index_factors", f)["cpi"]
+            factor = by_key[k].get("fixed_fx", by_key[k].get("index_factors", f)["cpi"])
             changes["运行指数与汇率"] = changes.get("运行指数与汇率", 0) + ref * (factor - fx)
             price += cost[k] - ref * factor
     changes["地区换价"] = price

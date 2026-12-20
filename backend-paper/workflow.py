@@ -42,11 +42,11 @@ class Jobs:
             if task["status"] == "running":
                 self.save(task, status="failed", progress="Service restarted. Retry the analysis.")
 
-    def save(self, task, **changes):
+    def save(self, task, *, update_run=True, **changes):
         before_status = task.get("status")
         before_progress = task.get("progress")
         task.update(changes)
-        run = next((item for item in task.get("runs", []) if item["id"] == task.get("run_id")), None)
+        run = next((item for item in task.get("runs", []) if item["id"] == task.get("run_id")), None) if update_run else None
         if run:
             now = int(time.time() * 1000)
             status = task.get("status")
@@ -105,7 +105,8 @@ class Jobs:
             write(folder / "parameters.json", dumps(candidate["economic_evidence"]))
         task["versions"].append(candidate)
         label = review_label(candidate)
-        return self.save(task, proposal=None, status="completed", progress=f"{label} · OpenPyTEA passed")
+        return self.save(task, update_run="scenario" not in candidate["validation"],
+                         proposal=None, status="completed", progress=f"{label} · OpenPyTEA passed")
 
     async def run(self, task):
         key = task["id"]

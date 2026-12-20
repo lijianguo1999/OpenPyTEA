@@ -1,3 +1,4 @@
+import type { ScenarioReview } from "./scenario";
 import sample from "./data/project.json";
 import template from "./data/template.json";
 import prompt from "./data/paper_to_project.md?raw";
@@ -39,12 +40,16 @@ export type Evidence = {
   url?: string;
 };
 export type Version = {
+  economic_evidence?: {
+    routes: {name: string; coverage?: Record<string, {status: string; basis: string}>}[];
+  };
   id?: string;
   report?: string;
   scenario_settings?: unknown;
   provenance?: Evidence[];
   estimated?: boolean;
   validation?: {
+    scenario?: ScenarioReview & { base: string; name: string; basis: string; overlap?: string };
     gaps: string[];
     structure: boolean;
     calculated?: boolean;
@@ -247,6 +252,8 @@ export function parseProject(raw: string): Project {
       "fixed_capital_factors",
       "working_weeks_per_year",
       "working_shifts_per_week",
+      "operating_shifts_per_day",
+      "production_type",
       "loc_factor",
       "exchange_rate",
     ])

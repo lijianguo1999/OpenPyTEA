@@ -99,7 +99,7 @@ def render(data):
                 info = row["year_info"]
                 year_note = (
                     ""
-                    if "audit" in row or row["key"].startswith("fixed_")
+                    if "audit" in row or row["key"].startswith("fixed_") or row.get("price_mode") == "fixed"
                     else (
                         f" 采用 {info['effective_year']} 年" + ("代理。" if info["is_proxy"] else "价格。")
                     )

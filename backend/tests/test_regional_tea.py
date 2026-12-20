@@ -231,6 +231,18 @@ class RegionalAPI(unittest.TestCase):
         self.assertEqual(route_hydrogen["quote_total"], 82)
         self.assertIn("CN-JS · 2024", route_hydrogen["quote_missing_regions"])
 
+    def test_distinct_prices_by_year_and_route(self):
+        profile = {"routes": [{"id": "R01", "items": []}]}
+        regions = {year: ["a", "b", "c"] for year in [2022, 2023, 2024]}
+        values = {2022: {"a": 1, "b": 1, "c": 1}, 2023: {"a": 3, "b": 3, "c": 4},
+                  2024: {"a": 4, "b": 5, "c": 6}}
+        coverage = {("R01", "CO2_kg"): {"quotes": values, "effective": values}}
+        stats = regional_tea.regional_variation(profile, coverage, regions)
+        self.assertEqual([(v["level"], v["groups"]) for v in stats],
+                         [("none", 1), ("limited", 2), ("full", 3)])
+        profile["routes"].append({"id": "R02", "items": []})
+        self.assertEqual(regional_tea.regional_variation(profile, coverage, regions)[2]["level"], "limited")
+
     def test_limit(self):
         body = dict(paper="D09", regions=["CN-JS"], year=2024, samples=200)
         for bad in [
@@ -296,7 +308,9 @@ class RegionalAPI(unittest.TestCase):
                 self.assertEqual(data["region_counts"], {"2024": 2, "2023": 2})
                 self.assertIn(data["paper"], regional_tea.case_paths())
 
-                submitted = client.post("/regional-tea/batches", json=body)
+                self.assertEqual([v["level"] for v in data["variation"]], ["none", "none"])
+                self.assertEqual(client.post("/regional-tea/batches", json=body).status_code, 409)
+                submitted = client.post("/regional-tea/batches", json={**body, "acknowledge_uniform": True})
                 self.assertEqual(submitted.status_code, 202)
                 job = submitted.json()
                 self.assertEqual(job["years"], [2024, 2023])
@@ -358,6 +372,71 @@ class RegionalAPI(unittest.TestCase):
             self.assertEqual(snapshot["version"], 2)
             self.assertEqual(snapshot["input_hashes"], profile["hashes"])
             self.assertTrue(snapshot["mappings"])
+
+    def test_fixed_scenario_input_uses_no_regional_quote_or_price_draw(self):
+        import json
+        from finacial_scenerio.regional_tea import run as runner
+        from finacial_scenerio.regional_tea.analysis import readers
+
+        source = regional_tea.case_paths()["D01"]
+        with TemporaryDirectory() as tmp, patch.object(runner, "OUT", Path(tmp) / "results"):
+            case = Path(tmp) / "scenario"
+            case.mkdir()
+            for filename in ("project", "parameters", "provenance", "comparison", "validation"):
+                data = json.loads((source / (filename + ".json")).read_text())
+                if filename == "validation":
+                    data["scenario"] = dict(name="Fixed CO2", basis="Test", modes={"0": {"co2_kg": "fixed"}})
+                if filename == "project":
+                    price = data["plants"][0]["plant"]["variable_opex_inputs"]["co2_kg"]["price"]
+                (case / (filename + ".json")).write_text(json.dumps(data))
+            _, profile = regional_tea.prepare(case)
+            self.assertTrue(profile["ready"], profile["errors"])
+            summary = regional_tea.mapping_summary(profile, opportunity_count=2)
+            self.assertEqual(summary["fixed"], 1)
+            self.assertEqual(summary["modeled_quote_total"], 2 * (summary["total"] - 1))
+            result = readers.regional(runner.run(case, 2024, ["CN-JS", "EU-DEU"], 100))
+            for region in result["regions"]:
+                row = region["rows"][0]
+                item = next(v for v in row["params"] if v["key"] == "co2_kg")
+                self.assertEqual(item["match"], "固定价")
+                self.assertEqual(item["value"], price)
+                self.assertEqual(item["parts"], [])
+                self.assertGreater(row["coverage"]["fixed_price"], 0)
+
+    def test_scenario_reuses_unmodified_mappings_only(self):
+        import json
+        import shutil
+        from finacial_scenerio.regional_tea import profile as profiles
+
+        source = regional_tea.case_paths()["D01"]
+        prefix = "paper-" + "a" * 32 + "-"
+        with TemporaryDirectory() as tmp:
+            parent = Path(tmp) / (prefix + "b" * 32)
+            child = Path(tmp) / (prefix + "c" * 32)
+            parent.mkdir()
+            for filename in (*profiles.FILES, "validation"):
+                shutil.copy(source / (filename + ".json"), parent)
+            shutil.copytree(parent, child)
+            _, original = regional_tea.prepare(parent)
+            saved = regional_tea.mapping_snapshot(original)
+            route_name = original["routes"][0]["name"]
+            for row in saved["mappings"]:
+                if row["route_name"] == route_name and row["key"] in ("electricity_kWh", "co2_kg"):
+                    row["mapping_advice"] = dict(commodity_id=row["commodity"], confidence=0.98,
+                                                 reason="prior verified match")
+            (parent / "economic_mapping.json").write_text(json.dumps(saved))
+            validation = json.loads((child / "validation.json").read_text())
+            validation["scenario"] = dict(base="b"*32, name="Test", basis="Test",
+                                           changes=[dict(route=0, op="edit", key="co2_kg")],
+                                           modes={"0": {"co2_kg": "fixed"}})
+            (child / "validation.json").write_text(json.dumps(validation))
+            _, profile = regional_tea.prepare(child)
+            items = {item["key"]: item for item in profile["routes"][0]["items"]}
+            self.assertEqual(items["electricity_kWh"]["commodity"], "electricity")
+            self.assertEqual(items["electricity_kWh"]["mapping_advice"]["reason"], "prior verified match")
+            self.assertIsNone(items["co2_kg"]["commodity"])
+            self.assertNotIn("mapping_advice", items["co2_kg"])
+            self.assertEqual(profile["routes"][0]["band"], original["routes"][0]["band"])
 
     def test_preflight_matches_routes_by_name_when_evidence_order_differs(self):
         import json

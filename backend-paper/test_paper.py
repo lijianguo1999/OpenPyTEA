@@ -91,6 +91,107 @@ print('{"type":"turn.completed"}')
         self.assertEqual(response.status_code, 202, response.text)
         return API + "/" + response.json()["id"]
 
+    async def test_reviewed_scenario_creates_an_independent_version(self):
+        key = await self.submit()
+        await self.client.get(key + "/events")
+        task = (await self.client.get(key)).json()
+        original = task["versions"][0]
+
+        async def post(op, **body):
+            return await self.client.post(key + "/actions", json=dict(op=op, rev=task["rev"], **body))
+
+        row = dict(route=0, op="add", key="CO2_kg", value=0.255,
+                   consumption=423600, mode="fixed")
+        with patch("paper_assistant.request_text", return_value=(
+                json.dumps({"changes": [row], "retain_credit": True}), {}, "test")):
+            draft = await post("scenario_draft", ref=original["id"], text="第一条路线增加外购 CO₂，固定价格")
+        self.assertEqual(draft.json(), {"changes": [row]})
+        scenario = dict(base=original["id"], name="测试外购", basis="单独计费",
+                        changes=[row, dict(route=0, op="finance", key="interest_rate", value=0.08)])
+        duplicate = dict(scenario, changes=[row, row])
+        self.assertEqual((await post("scenario_preview", scenario=duplicate)).status_code, 422)
+        preview = await post("scenario_preview", scenario=scenario)
+        self.assertEqual(preview.status_code, 200, preview.text)
+        self.assertGreater(preview.json()["costs"][0]["delta"], 0)
+        self.assertEqual((await self.client.get(key)).json(), task)
+        self.assertEqual((await post("scenario", scenario=scenario)).status_code, 409)
+        response = await post("scenario", scenario=scenario, review=preview.json())
+        self.assertEqual(response.status_code, 200, response.text)
+        saved = response.json()
+        self.assertEqual(saved["versions"][0], original)
+        self.assertEqual(saved["runs"], task["runs"])
+        self.assertEqual(len(saved["versions"]), 2)
+        current = saved["versions"][1]
+        self.assertNotEqual(current["id"], original["id"])
+        self.assertEqual(current["validation"]["scenario"]["modes"]["0"]["CO2_kg"], "fixed")
+        self.assertTrue(current["validation"]["calculated"])
+        self.assertNotEqual(current["validation"]["base_trials"][0]["lcop"],
+                            original["validation"]["base_trials"][0]["lcop"])
+        self.assertEqual((await post("scenario", scenario=scenario, review=preview.json())).status_code, 409)
+        task = saved
+        scenario.update(base=current["id"], changes=[dict(row, op="edit", value=0.2, mode="regional")])
+        preview = await post("scenario_preview", scenario=scenario)
+        updated = (await post("scenario", scenario=scenario, review=preview.json())).json()
+        self.assertEqual(updated["versions"][-1]["validation"]["scenario"]["modes"]["0"]["CO2_kg"], "regional")
+        task = updated
+        scenario.update(base=task["versions"][-1]["id"], changes=[dict(route=0, op="remove", key="CO2_kg")])
+        preview = await post("scenario_preview", scenario=scenario)
+        deleted = (await post("scenario", scenario=scenario, review=preview.json())).json()
+        self.assertNotIn("CO2_kg", deleted["versions"][-1]["project"]["plants"][0]["plant"]["variable_opex_inputs"])
+        self.assertEqual(deleted["versions"][1], current)
+
+    def test_purchase_draft_and_accounting_consent(self):
+        from paper_scenario import Scenario, build_version, interpret, preview
+        project = json.loads((self.root / "answer.json").read_text())["project"]
+        project["plants"] = project["plants"][:1]
+        plant = project["plants"][0]["plant"]
+        plant["currency"] = "EUR"
+        plant["variable_opex_inputs"] = {"reported_variable_opex_EUR_per_operating_day":
+                                        {"consumption": 1, "price": 201150}}
+        plant["plant_products"]["CO2_emissions_allowance_kg"] = {"production": 10, "price": 0.01}
+        base = dict(id="original", project=project, validation=dict(calculated=True))
+        task = {"versions": [base]}
+        self.assertEqual(interpret("将折现率改为 8%", base, {})[0].value, 0.08)
+        rows = interpret("将外购 CO₂ 价格修改为 0.255 EUR/kg，用量 17,650 kg/h", base, {})
+        self.assertEqual(rows[0].consumption, 423600)
+        self.assertEqual(rows[0].key, "CO2_kg")
+        self.assertEqual(rows[0].mode, "regional")
+        self.assertEqual(interpret("外购 CO₂ 固定价 0.255 EUR/kg", base, {})[0].mode, "fixed")
+        with patch("paper_assistant.request_text", return_value=(json.dumps({"changes": [
+            dict(route=0, op="add", key="electricity_kWh", value=0.06, consumption=240, mode="fixed")
+        ]}), {}, "test")):
+            self.assertEqual(interpret("新增购电", base, {})[0].mode, "regional")
+        manual = Scenario(base="original", name="用电", basis="测试", changes=[
+            dict(route=0, op="add", key="electricity_kWh", value=0.06, consumption=240),
+            dict(route=0, op="edit", key="reported_variable_opex_EUR_per_operating_day", value=200000),
+        ])
+        self.assertEqual(preview(task, manual)[1]["modes"]["0"],
+                         {"electricity_kWh": "regional", "reported_variable_opex_EUR_per_operating_day": "original"})
+        manual.changes[-1].value = 201150
+        _, unchanged = preview(task, manual)
+        self.assertEqual(unchanged["modes"], {"0": {"electricity_kWh": "regional"}})
+        self.assertEqual([r["key"] for r in unchanged["changes"]], ["electricity_kWh"])
+        base["economic_evidence"] = {"routes": [dict(name=project["plants"][0]["name"],
+            coverage={"electricity": {"status": "included_in_total"}})]}
+        self.assertEqual(preview(task, manual)[1]["power_in_total"], [0])
+        manual.changes[-1].value = 200000
+        self.assertTrue(preview(task, manual)[1]["split"])
+        draft = Scenario(base="original", name="采购", basis="假设", changes=rows)
+        self.assertTrue(preview(task, draft)[1]["credits"])
+        with self.assertRaisesRegex(ValueError, "汇总费用"):
+            build_version(task, draft)
+        draft.overlap = "split"
+        with self.assertRaisesRegex(ValueError, "调减"):
+            build_version(task, draft)
+        draft.overlap = "additional"
+        with self.assertRaisesRegex(ValueError, "政策抵扣"):
+            build_version(task, draft)
+        draft.changes = interpret("采购 CO₂ 价格 0.255 EUR/kg", base, {})
+        self.assertIsNone(draft.changes[0].consumption)
+        with self.assertRaisesRegex(ValueError, "日用量"):
+            preview(task, draft)
+        self.assertNotIn("CO2_kg", plant["variable_opex_inputs"])
+
     async def test_api_conversion_is_checked_against_source_units_and_production_basis(self):
         evidence = {"routes": [{
             "name": "D09 route", "currency": "EUR", "factor": 1,

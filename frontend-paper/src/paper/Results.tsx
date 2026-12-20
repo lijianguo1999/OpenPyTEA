@@ -1,3 +1,5 @@
+import { ScenarioSummary } from "./ScenarioEditor";
+import { scenarioField, type ScenarioChange } from "./scenario";
 import { useState } from "react";
 import {
   fields,
@@ -16,6 +18,7 @@ import type { Evidence, Task, Version, Project, Field } from "./model";
 import report from "./data/missing_inputs.md?raw";
 
 interface Props {
+  editScenario?: (row?: ScenarioChange) => void;
   task: Task;
   panel: string;
   show: (panel: string) => void;
@@ -91,7 +94,14 @@ function EvidenceList({ version, go }: { version?: Version; go: (page: number) =
   );
 }
 const tabs = ["Cases", "Parameters", "JSON", "Template", "Missing inputs", "Source", "Changes"];
-export default function Results({ task, panel, show, propose, decide, source, reattach }: Props) {
+const taskStatusLabel: Record<string, string> = {
+  running: "分析中",
+  waiting: "待补充",
+  completed: "已完成",
+  failed: "失败",
+  cancelled: "已取消",
+};
+export default function Results({ editScenario, task, panel, show, propose, decide, source, reattach }: Props) {
   const [index, select] = useState(0);
   const [page, setPage] = useState(task.demo ? 14 : 1);
   const [raw, write] = useState<string>();
@@ -103,11 +113,24 @@ export default function Results({ task, panel, show, propose, decide, source, re
   const version = task.proposal ?? latest(task);
   const locked = !!task.proposal || task.status === "running" || !!task.question;
   if (!version) {
+    const progressText = task.progress || "正在连接分析任务…";
+    const stageNames = ["读取论文", "提取证据", "构建路线与参数", "运行 OpenPyTEA 校验"];
+    const progressLower = progressText.toLowerCase();
+    const stage = progressLower.includes("reading") || progressLower.includes("document")
+      ? 0
+      : progressLower.includes("evidence") || progressLower.includes("responses api")
+        ? 1
+        : progressLower.includes("openpytea") || progressLower.includes("verifying") || progressLower.includes("discrepanc")
+          ? 3
+          : 2;
+    const stopped = task.status === "failed" || task.status === "cancelled";
     return (
       <section className="card paper-results">
         <div className="paper-row paper-head">
           <h2>Extraction results</h2>
-          <span className="paper-tag">{task.status}</span>
+          <span className={"paper-tag " + (task.status === "failed" || task.status === "cancelled" ? "paper-tag-warn" : "")}>
+            {taskStatusLabel[task.status || ""] || "草稿"}
+          </span>
         </div>
         <div className="paper-tabs">
           {["Cases", "Template", "Source", "Evidence"].map((t) => (
@@ -125,13 +148,35 @@ export default function Results({ task, panel, show, propose, decide, source, re
             <p>Evidence will appear with the extracted parameters.</p>
           ) : (
             <>
-              <h3>{task.progress}</h3>
+              <div className={"paper-analysis-progress " + (stopped ? "is-stopped" : "")} role="status" aria-live="polite">
+                <div className="paper-progress-heading">
+                  <span className={"paper-progress-mark " + (stopped ? "is-stopped" : "")} aria-hidden="true">
+                    {stopped ? "!" : task.status === "waiting" ? "?" : "↻"}
+                  </span>
+                  <div>
+                    <strong>{task.status === "waiting" ? "需要你补充信息" : stopped ? (task.status === "failed" ? "分析遇到问题" : "分析已取消") : "正在分析论文"}</strong>
+                    <p>{progressText}</p>
+                  </div>
+                </div>
+                {!stopped && task.status !== "waiting" && (
+                  <ol className="paper-progress-steps">
+                    {stageNames.map((name, index) => (
+                      <li key={name} className={index < stage ? "is-done" : index === stage ? "is-active" : ""}>
+                        <span aria-hidden="true">{index < stage ? "✓" : String(index + 1).padStart(2, "0")}</span>
+                        {name}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
               <p>
                 {task.question
-                  ? "Reply in the conversation to continue."
-                  : "Cases, missing inputs and project.json will appear here when a draft is available."}
+                  ? "请在左侧对话中回答问题，分析将从此处继续。"
+                  : stopped
+                    ? "可以在左侧查看运行记录，修正输入后重试。"
+                    : "路线、缺失参数和 project.json 将在分析完成后显示。"}
               </p>
-              <p>Evidence will appear with the extracted parameters.</p>
+              {task.status === "running" && <div className="paper-progress-track" aria-hidden="true"><span /></div>}
             </>
           )}
         </div>
@@ -184,6 +229,7 @@ export default function Results({ task, panel, show, propose, decide, source, re
     <section className="card paper-results">
       <div className="paper-row paper-head">
         <h2>Extraction results</h2>
+        {editScenario && <button className="btn-primary" onClick={() => editScenario()}>情景修改</button>}
         <button className="paper-link" onClick={() => navigate("Changes")}>
           v{v} · {task.proposal ? "Review pending" : "Version history"} ▾
         </button>
@@ -231,21 +277,36 @@ export default function Results({ task, panel, show, propose, decide, source, re
                 {issueCount} input gaps →
               </button>
             </div>
+            {version.validation?.scenario && <details className="ps-version">
+              <summary>{version.title} · 基于 v{task.versions.findIndex(item => item.id === version.validation?.scenario?.base) + 1} · 查看修改</summary>
+              <p>{version.validation.scenario.basis}</p>
+              {version.validation.scenario.overlap && <p>{version.validation.scenario.overlap === "split"
+                ? "已调减原汇总费用" : "假设原汇总费用不包含新增投入"}</p>}
+              {!!version.validation.scenario.credits.length && <p>已确认保留原政策收入</p>}
+              <ScenarioSummary review={version.validation.scenario} version={version} />
+            </details>}
             {task.remote && <p>{project.project.description}</p>}
             {plants.map((entry, j) => {
               const info = task.demo ? routeFor(entry) : undefined;
               const trial = version.validation?.base_trials?.[j];
+              const parent = version.validation?.scenario &&
+                task.versions.find(v => v.id === version.validation?.scenario?.base);
+              const previousTrial = parent?.validation?.base_trials?.[j];
               return (
                 <div className="paper-case" key={entry.name}>
                   <small>
                     CASE {String(j + 1).padStart(2, "0")} {info && " · " + info.count + " combinations"}
                   </small>
                   <strong>{info?.name || entry.name}</strong>
-                  {version.estimated && <span className="paper-warn">Estimated inputs</span>}
+                  {previousTrial && trial && <p>
+                    基准 LCOP {previousTrial.lcop.toLocaleString(undefined, { maximumSignificantDigits: 6 })}
+                    {" → "}{trial.lcop.toLocaleString(undefined, { maximumSignificantDigits: 6 })} {trial.currency} / {trial.product}
+                  </p>}
+                  {version.estimated && <span className="paper-warn">{previousTrial ? "用户情景假设" : "Estimated inputs"}</span>}
                   {info && <p>{info.steps}</p>}
                   <div className="paper-row">
                     <span className={missing(entry).length ? "paper-warn" : ""}>
-                      {trial ? `Verified · LCOP ${trial.lcop.toLocaleString(undefined, { maximumSignificantDigits: 6 })} ${trial.currency} / ${trial.product}`
+                      {previousTrial ? "OpenPyTEA 基准计算完成" : trial ? `Verified · LCOP ${trial.lcop.toLocaleString(undefined, { maximumSignificantDigits: 6 })} ${trial.currency} / ${trial.product}`
                         : missing(entry).length ? "Incomplete" : "Ready to validate"}
                     </span>
                     <button
@@ -289,7 +350,7 @@ export default function Results({ task, panel, show, propose, decide, source, re
               {locked
                 ? "Review the pending turn before editing."
                 : "Click a value to edit it. Leave the input empty to mark it missing."}{" "}
-              {task.remote && "See Evidence for units. Edit additional fields in JSON."}
+              {editScenario ? "投入和经济参数会打开情景修改，其他参数仍使用原编辑流程。" : task.remote && "See Evidence for units. Edit additional fields in JSON."}
             </p>
             <table>
               <thead>
@@ -342,6 +403,8 @@ export default function Results({ task, panel, show, propose, decide, source, re
                             className="paper-link"
                             aria-label={"Edit " + f.label}
                             onClick={() => {
+                              const row = editScenario && scenarioField(version, i, f.path);
+                              if (row && editScenario) return editScenario(row);
                               edit(f);
                               set(n === null ? "" : String(n * (f.fraction ? 100 : 1)));
                               warn("");
