@@ -37,7 +37,7 @@ export default function AnalysisFileBar({ setError, setNotice, onImported }: Pro
   return (
     <div className="card plant-picker">
       <label>Analysis file</label>
-      <button className="btn-secondary" onClick={importFile} title="Read the settings of an analysis input file (the format openpytea.io.load_analysis_config reads); nothing is run">
+      <button className="btn-secondary" onClick={importFile} title="Read the settings of an analysis input file (the format Tea Audit Agent analysis configuration format reads); nothing is run">
         Import JSON…
       </button>
       <button className="btn-secondary" onClick={saveResults} title="Write <plant>_analysis_results.json, as run_tea does, with the analyses run for the open plant">

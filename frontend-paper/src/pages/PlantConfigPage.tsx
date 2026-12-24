@@ -4,6 +4,7 @@ import { getPlantConfig, setPlantConfig, getLocations, importPlant, exportPlantI
 import type { PlantConfig, DependencyBlock, UncertaintyBlock, ProjectOverview } from "../types";
 import UncertaintyEditor, { DISTRIBUTIONS, paramSummary } from "../components/UncertaintyEditor";
 import HelpTip from "../components/HelpTip";
+import { tr, useLocale } from "../i18n";
 import { openJsonFile, saveJsonFile } from "../jsonFiles";
 import { nameLabel } from "../format";
 import NumberInput from "../components/NumberInput";
@@ -157,6 +158,8 @@ interface Props {
 }
 
 export default function PlantConfigPage({ setError, setNotice, markDirty, project, onSwitchPlant, onAddPlant }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [config, setConfig] = useState<PlantConfig>({ ...defaultConfig });
   // Config as last loaded from / saved to the backend — the form has
   // unsaved edits whenever it differs.
@@ -519,25 +522,25 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
       {/* General */}
       <div className="card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
-          <h2 style={{ margin: 0 }}>General</h2>
+          <h2 style={{ margin: 0 }}>{l("常规", "General")}</h2>
           <div className="json-actions">
-            <button className="btn-secondary" onClick={startImport} title="Read a plant input file (the format openpytea.io.load_plant_config reads)">Import JSON…</button>
-            <button className="btn-secondary" onClick={exportInput} title="Write this plant's settings as a file load_plant_config reads back">Save input JSON…</button>
+            <button className="btn-secondary" onClick={startImport} title={l("读取 Tea Audit Agent 工厂配置格式 格式的工厂输入文件", "Read a plant input file (the format Tea Audit Agent 工厂配置格式 reads)")}>{l("导入 JSON…", "Import JSON…")}</button>
+            <button className="btn-secondary" onClick={exportInput} title={l("将工厂设置保存为可由 load_plant_config 读取的文件", "Write this plant's settings as a file load_plant_config reads back")}>{l("保存输入 JSON…", "Save input JSON…")}</button>
           </div>
         </div>
         <div className="form-grid">
           <div className="form-group">
-            <label>Plant Name<HelpTip id="plant.plant_name" /></label>
+            <label>{l("工厂名称", "Plant Name")}<HelpTip id="plant.plant_name" /></label>
             <input value={config.plant_name} onChange={(e) => u("plant_name", e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Process Type<HelpTip id="plant.process_type" /></label>
+            <label>{l("流程类型", "Process Type")}<HelpTip id="plant.process_type" /></label>
             <select value={config.process_type} onChange={(e) => u("process_type", e.target.value)}>
-              <option>Solids</option><option>Fluids</option><option>Mixed</option>
+              <option>{l("固体", "Solids")}</option><option>{l("流体", "Fluids")}</option><option>{l("混合", "Mixed")}</option>
             </select>
           </div>
           <div className="form-group">
-            <label>Country<HelpTip id="plant.country" /></label>
+            <label>{l("国家/地区", "Country")}<HelpTip id="plant.country" /></label>
             <select value={config.country} onChange={(e) => {
               const loc = locations[e.target.value];
               u("country", e.target.value);
@@ -548,18 +551,18 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
           </div>
           {regions.length > 0 && (
             <div className="form-group">
-              <label>Region<HelpTip id="plant.region" /></label>
+              <label>{l("地区", "Region")}<HelpTip id="plant.region" /></label>
               <select value={config.region} onChange={(e) => u("region", e.target.value)}>
                 {regions.map((r) => <option key={r}>{r}</option>)}
               </select>
             </div>
           )}
           <div className="form-group">
-            <label>Currency<HelpTip id="plant.currency" /></label>
+            <label>{l("币种", "Currency")}<HelpTip id="plant.currency" /></label>
             <input value={config.currency} onChange={(e) => u("currency", e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Exchange Rate<HelpTip id="plant.exchange_rate" /></label>
+            <label>{l("汇率", "Exchange Rate")}<HelpTip id="plant.exchange_rate" /></label>
             <input type="number" step="0.01" value={config.exchange_rate} onChange={(e) => u("exchange_rate", +e.target.value)} />
           </div>
         </div>
@@ -567,26 +570,26 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
 
       {/* Financial */}
       <div className="card">
-        <h2>Financial Parameters</h2>
+        <h2>{l("财务参数", "Financial Parameters")}</h2>
         <div className="form-grid">
           <div className="form-group">
-            <label>Interest Rate<HelpTip id="plant.interest_rate" /></label>
+            <label>{l("利率", "Interest Rate")}<HelpTip id="plant.interest_rate" /></label>
             <input type="number" step="0.01" value={config.interest_rate} onChange={(e) => u("interest_rate", +e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Project Lifetime (years)<HelpTip id="plant.project_lifetime" /></label>
+            <label>{l("项目寿命（年）", "Project Lifetime (years)")}<HelpTip id="plant.project_lifetime" /></label>
             <input type="number" value={config.project_lifetime} onChange={(e) => u("project_lifetime", +e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Plant Utilization (0-1)<HelpTip id="plant.plant_utilization" /></label>
+            <label>{l("工厂利用率（0–1）", "Plant Utilization (0-1)")}<HelpTip id="plant.plant_utilization" /></label>
             <input type="number" step="0.01" value={config.plant_utilization} onChange={(e) => u("plant_utilization", +e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Tax Rate<HelpTip id="plant.tax_rate" /></label>
+            <label>{l("税率", "Tax Rate")}<HelpTip id="plant.tax_rate" /></label>
             <input type="number" step="0.01" value={config.tax_rate} onChange={(e) => u("tax_rate", +e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Working Capital (blank=auto)<HelpTip id="plant.working_capital" /></label>
+            <label>{l("营运资本（留空自动计算）", "Working Capital (blank=auto)")}<HelpTip id="plant.working_capital" /></label>
             <input type="number" value={config.working_capital ?? ""} onChange={(e) => u("working_capital", e.target.value ? +e.target.value : null)} />
           </div>
         </div>
@@ -594,14 +597,14 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
 
       {/* Depreciation */}
       <div className="card">
-        <h2>Depreciation<HelpTip id="plant.depreciation" /></h2>
+        <h2>{l("折旧", "Depreciation")}<HelpTip id="plant.depreciation" /></h2>
         <div className="form-grid">
           <div className="form-group">
-            <label>Method</label>
+            <label>{l("方法", "Method")}</label>
             <select value={depMethod} onChange={(e) => setDep("method", e.target.value === "straight_line" ? null : e.target.value)}>
-              <option value="straight_line">Straight line</option>
-              <option value="declining_balance">Declining balance</option>
-              <option value="macrs">MACRS (US)</option>
+              <option value="straight_line">{l("直线法", "Straight line")}</option>
+              <option value="declining_balance">{l("余额递减法", "Declining balance")}</option>
+              <option value="macrs">MACRS（美国）</option>
             </select>
           </div>
           {depMethod !== "macrs" && (
@@ -639,7 +642,7 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
 
       {/* Labor */}
       <div className="card">
-        <h2>Labor & Operations</h2>
+        <h2>{l("人工与运营", "Labor & Operations")}</h2>
         <div className="form-grid">
           <div className="form-group">
             <label>Operator Hourly Rate ($)<HelpTip id="plant.operator_hourly_rate" /></label>
@@ -675,7 +678,7 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
 
       {/* Additional CAPEX */}
       <div className="card">
-        <h2>Additional Capital Cost<HelpTip id="plant.additional_capex" /></h2>
+        <h2>{l("额外资本成本", "Additional Capital Cost")}<HelpTip id="plant.additional_capex" /></h2>
         {capex.length === 0 ? (
           <p style={{ color: "#868e96", fontSize: 13 }}>No additional capital costs. Add one-off investments during the project, such as an equipment replacement.</p>
         ) : (
@@ -733,7 +736,7 @@ export default function PlantConfigPage({ setError, setNotice, markDirty, projec
 
       {/* Products */}
       <div className="card">
-        <h2>Plant Products<HelpTip id="plant.plant_products" /></h2>
+        <h2>{l("工厂产品", "Plant Products")}<HelpTip id="plant.plant_products" /></h2>
         {Object.keys(config.plant_products).length === 0 ? (
           <p style={{ color: "#868e96", fontSize: 13 }}>No products defined. First product is the main product.</p>
         ) : (

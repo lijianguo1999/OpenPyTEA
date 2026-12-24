@@ -41,6 +41,13 @@
   font-size: 12px;
   color: var(--sub);
 }
+.batch-app .b-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.batch-app .b-breadcrumb a { padding: 0; color: var(--teal); }
 .batch-app :is(button, a, select, input) {
   font: inherit;
   color: inherit;
@@ -632,6 +639,28 @@
 .b-provenance p:last-child {
   margin-bottom: 0;
 }
+.b-result-summary {
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+.b-result-summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.b-result-summary-head h2,
+.b-result-summary h3 { margin: 0 0 5px; }
+.b-result-summary-head small,
+.b-result-summary > small { color: var(--sub); }
+.b-result-summary-head [role="status"] { color: var(--sub); font-size: 12px; }
+.b-result-summary-title { display: block; margin: 12px 0; }
+.b-result-summary ul { margin: 5px 0 12px; padding-left: 20px; }
+.b-result-summary li { margin: 5px 0; }
+.b-result-summary-warning { border-left: 3px solid #e67700; padding-left: 11px; margin: 12px 0; }
 @media (max-width: 600px) {
   .b-year {
     gap: 7px;

@@ -14,6 +14,7 @@ import HelpTip from "../components/HelpTip";
 import ComparePlants from "../components/ComparePlants";
 import AnalysisFileBar from "../components/AnalysisFileBar";
 import { usePlantSelection, type PlantsRequest } from "../plantSources";
+import { tr, useLocale } from "../i18n";
 
 const METRICS = ["LCOP", "NPV", "IRR", "ROI", "PBT"];
 const COLORS = ["#4361ee", "#e63946", "#06d6a0", "#f77f00", "#7209b7", "#4cc9f0", "#d62828", "#2a9d8f", "#e9c46a", "#264653"];
@@ -84,6 +85,8 @@ const newPanel = (parameter = "", metric = "LCOP", plus_minus_value = 0.2, x_axi
 });
 
 export default function AnalysisPage({ setError, setNotice, project, active, autoRun, onRan }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [parameters, setParameters] = useState<string[]>([]);
   const [sensPoints, setSensPoints] = useState(21);
   const [panels, setPanels] = useState<Panel[]>([newPanel()]);
@@ -429,7 +432,7 @@ export default function AnalysisPage({ setError, setNotice, project, active, aut
 
       {/* Sensitivity */}
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>Sensitivity Analysis</h2>
+        <h2 style={{ marginTop: 0 }}>{l("敏感性分析", "Sensitivity Analysis")}</h2>
 
         <ComparePlants project={project} isTicked={sensPlants.isTicked} onToggle={toggleSensPlant} />
 
@@ -512,27 +515,27 @@ export default function AnalysisPage({ setError, setNotice, project, active, aut
 
       {/* Tornado */}
       <div className="card">
-        <h2>Tornado Analysis</h2>
+        <h2>{l("龙卷风分析", "Tornado Analysis")}</h2>
 
         <ComparePlants project={project} isTicked={tornSelection.isTicked} onToggle={toggleTornPlant} />
 
         <div className="form-grid" style={{ marginBottom: 16 }}>
           <div className="form-group">
-            <label>+/- Variation<HelpTip id="analysis.tornado_plus_minus" /></label>
+            <label>{l("变化幅度（±）", "+/- Variation")}<HelpTip id="analysis.tornado_plus_minus" /></label>
             <input type="number" step="0.05" value={tornPM} onChange={(e) => setTornPM(+e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Metric<HelpTip id="metric" /></label>
+            <label>{l("指标", "Metric")}<HelpTip id="metric" /></label>
             <select value={tornMetric} onChange={(e) => setTornMetric(e.target.value)}>
               {METRICS.map((m) => <option key={m}>{m}</option>)}
             </select>
           </div>
           <div className="form-group">
-            <label>Parameters<HelpTip id="analysis.tornado_category" /></label>
+            <label>{l("参数类别", "Parameters")}<HelpTip id="analysis.tornado_category" /></label>
             <select value={tornCategory} onChange={(e) => setTornCategory(e.target.value as TornadoCategory)}>
-              <option value="economic">Economic</option>
-              <option value="process">Process</option>
-              <option value="both">Both</option>
+              <option value="economic">{l("经济", "Economic")}</option>
+              <option value="process">{l("流程", "Process")}</option>
+              <option value="both">{l("两者", "Both")}</option>
             </select>
           </div>
         </div>

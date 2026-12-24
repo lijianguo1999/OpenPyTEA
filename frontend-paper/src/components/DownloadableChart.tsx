@@ -156,7 +156,7 @@ export default function DownloadableChart({
         onClick={download}
         disabled={busy}
         title={serverPlot
-          ? "Download publication figure (rendered by the OpenPyTEA library, as in Jupyter)"
+          ? "Download publication figure (rendered by the Tea Audit Agent library, as in Jupyter)"
           : "Download as PNG"}
       >
         {busy ? "⏳" : "⬇"}

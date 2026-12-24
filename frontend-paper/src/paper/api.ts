@@ -110,9 +110,9 @@ export function getAssistantMessages(id: string) {
   return request<{ messages: AssistantMessage[] }>("/paper-projects/" + id + "/assistant/messages");
 }
 
-export function askAssistant(id: string, text: string) {
+export function askAssistant(id: string, text: string, language: "zh-CN" | "en") {
   return request<{ messages: AssistantMessage[]; assistant: AssistantMessage }>(
-    "/paper-projects/" + id + "/assistant/messages", { text },
+    "/paper-projects/" + id + "/assistant/messages", { text, language },
   );
 }
 

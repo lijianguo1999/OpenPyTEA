@@ -198,7 +198,7 @@ export default function ScenarioEditor({
                 </label>
               </div>
             )}
-            <p>确认后运行 OpenPyTEA 基准校验，成功后保存为独立版本。地区计算需另行手动启动。</p>
+            <p>确认后运行 Tea Audit Agent 基准校验，成功后保存为独立版本。地区计算需另行手动启动。</p>
           </div>
         ) : (
           <fieldset className="paper-stack" disabled={locked}>

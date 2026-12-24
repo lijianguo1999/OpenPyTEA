@@ -5,7 +5,7 @@ import prompt from "./data/paper_to_project.md?raw";
 
 export const sampleFile = "ssrn-7757180.pdf";
 export const sampleUrl = "/paper/" + sampleFile;
-export const platform = { name: "OpenPyTEA default", kind: "Prompt", text: prompt, id: "default" };
+export const platform = { name: "Tea Audit Agent default", kind: "Prompt", text: prompt, id: "default" };
 export const schema = JSON.stringify(template, null, 2);
 export type Method = typeof platform;
 type Scalar = string | number | null;
@@ -156,7 +156,7 @@ export function newTask(file: string, demo: boolean, method: Method, instruction
   }
   const text = demo
     ? "The BREX study compares 3 route families. All start with battery packs. The paper reports 88 combinations but does not list each configuration. Review the missing equipment and product yields before importing."
-    : "This local draft starts with one empty plant. Review the source, add parameters or paste a project in JSON. Choose Codex when starting a new extraction for automated processing.";
+    : "This local draft starts with one empty plant. Review the source, add parameters or paste a project in JSON. Choose Tea Audit Agent when starting a new extraction for automated processing.";
   const messages: Message[] = instructions ? [{ user: true, text: instructions }] : [];
   messages.push({ text });
   return {

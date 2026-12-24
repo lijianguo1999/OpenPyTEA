@@ -1,6 +1,6 @@
 /** Open the bundled documentation, optionally at a page/section
     ("user_guide/plant.html#configuration-reference"). Desktop: the docs
-    window (OpenPyTEA ▸ Documentation). Browser dev: a new tab. */
+    window (Tea Audit Agent ▸ Documentation). Browser dev: a new tab. */
 export async function openDocs(path = "index.html"): Promise<void> {
   try {
     const { isTauri, invoke } = await import("@tauri-apps/api/core");

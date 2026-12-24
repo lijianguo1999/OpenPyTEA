@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from app.extraction.service import Service
 from app.scenarios.catalog import catalog
 from app.scenarios.service import prepare, preview, start_batch, export
+from app.scenarios.summary import generate_summary
 from .extractions import svc
 
 router = APIRouter()
@@ -66,6 +67,10 @@ class Batch(BaseModel):
     finance: Finance = Field(default_factory=Finance)
 
 
+class SummaryRequest(BaseModel):
+    language: str = Field(default="zh-CN", pattern="^(zh-CN|en)$")
+
+
 @router.get("/scenarios")
 async def list_catalog(s: Service = svc):
     scenarios, prices = await asyncio.to_thread(catalog)
@@ -114,6 +119,20 @@ async def history(s: Service = svc):
 @router.get("/scenario-runs/{id}")
 async def result(id: str, s: Service = svc):
     return preview(s.store.get(id, "scenario"))
+
+
+@router.post("/scenario-runs/{id}/summary")
+async def summary(id: str, body: SummaryRequest, s: Service = svc):
+    task = s.store.get(id, "scenario")
+    if task.get("status") == "running":
+        raise HTTPException(409, "LCOP calculation is still running.")
+    if not any(row.get("status") == "completed" for row in task.get("rows", [])):
+        raise HTTPException(422, "No completed LCOP results are available for a summary.")
+    result = await asyncio.to_thread(generate_summary, task, body.language)
+    task["summary"] = result
+    task.setdefault("metadata", {})["summary"] = result
+    s.store.save(task, "scenario")
+    return {"id": id, "summary": result}
 
 
 @router.get("/scenario-runs/{id}/export")

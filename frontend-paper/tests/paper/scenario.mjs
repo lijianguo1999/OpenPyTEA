@@ -121,6 +121,7 @@ globalThis.fetch = async (url, opts = {}) => {
       return json(task);
     }
   }
+  if (url.includes("/regional-tea/analyses?paper=")) return json([]);
   if (url.endsWith("/batches/preflight"))
     return json({
       paper: "paper-test-" + body.version_id,
@@ -173,13 +174,13 @@ async function fill(selector, value) {
 
 await import(resolve("dist" + html.match(/src="(.*?\.js)"/)[1]));
 await wait(350);
-const start = [...document.querySelectorAll("button")].find((e) => e.textContent.includes("Get Started"));
+const start = [...document.querySelectorAll("button")].find((e) => /Get Started|开始使用/.test(e.textContent));
 assert(start, document.body.textContent.slice(0, 250));
 start.click();
 await wait(200);
 await click(".paper-entry-action");
 await click(".paper-history .paper-item");
-el(".paper-countdown");
+assert(!document.querySelector(".paper-countdown"));
 assert.match(el(".ps-evidence").textContent, /3,106,080 kWh/);
 await click(".ps-evidence summary");
 await click(".ps-evidence button");
@@ -249,14 +250,18 @@ assert.equal(calls[2].scenario.retain_credit, true);
 assert.equal(calls[2].scenario.overlap, "additional");
 assert(!document.querySelector(".paper-countdown"));
 el(".ps-version");
-assert.match(el(".paper-topbar-action").textContent, /确认并重新计算/);
-assert(el(".paper-topbar-action").disabled);
-assert.match(el(".ps-none").textContent, /无地区报价差异/);
-await click(".ps-consent input");
+assert.match(el(".paper-topbar-action").textContent, /自动区域分析/);
+assert(!el(".paper-topbar-action").disabled);
 await click(".paper-topbar-action");
+assert.equal(document.querySelector(".lcop-path strong")?.textContent, "设置");
+assert.match(document.body.textContent, /批量 LCOP 设置/);
+assert.match(el(".ps-none").textContent, /无地区报价差异/);
+assert.equal(calls.length, 3);
+await click(".ps-consent input");
+await click(".lcop-actions .btn-primary");
 assert.equal(calls[3].acknowledge_uniform, true);
 assert.equal(calls[3].version_id, "b");
 assert.equal(calls[3].samples, 2000);
-console.log("PASS scenario draft, cancel, confirmations, independent save and manual launch");
+console.log("PASS scenario review, separate batch setup, explicit submission and consent");
 w.close();
 process.exit(0);

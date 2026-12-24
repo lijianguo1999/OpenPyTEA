@@ -1,0 +1,10 @@
+{
+  "digest": "9021e1b217dd6fd3e55dad9821d9695e3879f6feb24c4919d6ee3da4241da957",
+  "model": "gpt-6-astra",
+  "result": {
+    "commodity_id": null,
+    "confidence": 1.0,
+    "reason": "目录中没有水或可合理代表水的商品，不能将水映射到其他化学品或材料。",
+    "conversion_proxy": null
+  }
+}

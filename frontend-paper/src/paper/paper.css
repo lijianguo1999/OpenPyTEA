@@ -133,7 +133,45 @@
 }
 .paper-header-main {
   grid-area: main;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   min-width: 0;
+}
+.paper-header-main .paper-breadcrumb {
+  flex: 1 1 auto;
+}
+.paper-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #b9cfdb;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.breadcrumb-mark {
+  display: inline-block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 6px solid #5bdcc6;
+  border-top-color: #eefaf9;
+  transform: rotate(30deg);
+  border-radius: 55% 55% 55% 15%;
+  margin: 5px;
+  flex-shrink: 0;
+}
+.paper-breadcrumb .paper-page-title {
+  padding-left: 0;
+  border-left: 0;
+}
+.paper-breadcrumb strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
 }
 .paper-brand,
 .paper-topbar-action {
@@ -147,23 +185,26 @@
 }
 .paper-brand {
   flex: none;
-  font-size: 19px !important;
-  font-weight: 700;
-  letter-spacing: -.4px;
+  color: #dcebf4;
+  font-size: 17px !important;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 .paper-page-title {
   padding-left: 15px;
   border-left: 1px solid #446278;
-  color: #ced9e4;
-  font-size: 13px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
 }
 .paper-topbar-action {
-  margin-left: auto;
+  margin-left: 0;
+  flex: 0 0 auto;
   padding: 8px 14px;
-  border: 1px solid #0d8980;
+  border: 1px solid #10a99e;
   border-radius: 7px;
   color: #fff;
-  background: #0d8980;
+  background: #0d9f95;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
@@ -172,12 +213,15 @@
   transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 .paper-topbar-action:not(:disabled):hover {
-  border-color: #08766f;
-  background: #08766f;
+  border-color: #12b7aa;
+  background: #12b7aa;
   box-shadow: 0 2px 7px rgba(0, 0, 0, .14);
 }
 .paper-topbar-action:disabled {
-  opacity: .55;
+  border-color: #344a5c;
+  color: #9badba;
+  background: #263746;
+  opacity: 1;
   cursor: not-allowed;
 }
 .paper-toolbar-links {
@@ -262,55 +306,6 @@
 .paper-regional-error {
   color: #804419 !important;
   margin: 7px 0 !important;
-}
-.paper-countdown {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-}
-.paper-countdown-copy {
-  flex: 1 1 240px;
-  display: grid;
-  gap: 3px;
-}
-.paper-countdown-copy strong {
-  color: var(--success-text);
-  font-size: 13px;
-}
-.paper-countdown-copy > span {
-  margin-right: auto;
-  color: #19374b;
-  font-size: 12px;
-}
-.paper-countdown-track {
-  height: 4px;
-  overflow: hidden;
-  margin-top: 5px;
-  border-radius: 99px;
-  background: #e3efec;
-}
-.paper-countdown-track span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #078176;
-  transition: width 1s linear;
-}
-.paper-countdown > .btn-secondary {
-  border: 1px solid #badbd5;
-  border-radius: 7px;
-  color: #086c66;
-  background: #f4faf8;
-  padding: 7px 11px;
-  font-weight: 600;
-}
-.paper-countdown > .paper-link {
-  padding: 7px 9px;
-  border-radius: 7px;
 }
 .paper-item,
 .paper-tabs button,
@@ -664,7 +659,7 @@
   color: var(--ink);
   background: #def4ed;
   padding: 3px 8px;
-  border-radius: 5px;
+  border-radius: 12px;
   font-size: 12px;
 }
 .paper-messages,
@@ -905,7 +900,7 @@
 }
 .paper p[role="alert"] {
   padding: 10px;
-  border-radius: 5px;
+  border-radius: 12px;
   background: var(--error-bg);
   color: var(--error-text);
 }
@@ -1001,7 +996,7 @@
   height: 4px;
   overflow: hidden;
   margin-top: 16px;
-  border-radius: 5px;
+  border-radius: 12px;
   background: #e5efed;
 }
 .paper-progress-track span {
@@ -1133,12 +1128,6 @@
   .paper-toolbar .paper-actions {
     gap: 7px 10px;
   }
-  .paper-brand {
-    font-size: 16px !important;
-  }
-  .paper-page-title {
-    font-size: 13px;
-  }
   .paper-task-actions .btn-secondary,
   .paper-topbar-action,
   .paper-toolbar-links .paper-link {
@@ -1230,16 +1219,6 @@
   margin: 8px 0;
   line-height: 1.5;
 }
-.paper-regional-setup .paper-countdown {
-  padding-top: 15px;
-}
-.paper-regional-setup > [role="status"]:last-child {
-  padding: 9px 12px;
-  border-radius: 7px;
-  color: #155d59;
-  background: #eff8f6;
-}
-
 /* Scenario edits occupy the existing results column. */
 .ps-editor fieldset {
   min-width: 0;

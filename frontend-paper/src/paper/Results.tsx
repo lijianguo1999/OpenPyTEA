@@ -1,6 +1,7 @@
 import { ScenarioSummary } from "./ScenarioEditor";
 import { scenarioField, type ScenarioChange } from "./scenario";
 import { useState } from "react";
+import { useLocale, tr } from "../i18n";
 import {
   fields,
   getValue,
@@ -102,6 +103,34 @@ const taskStatusLabel: Record<string, string> = {
   cancelled: "已取消",
 };
 export default function Results({ editScenario, task, panel, show, propose, decide, source, reattach }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
+  const panelLabel = (key: string) => ({
+    Cases: l("案例", "Cases"), Template: l("模板", "Template"), Source: l("原文", "Source"),
+    Evidence: l("证据", "Evidence"), Parameters: l("参数", "Parameters"),
+    JSON: "JSON", "Missing inputs": l("缺失输入", "Missing inputs"), Changes: l("变更", "Changes"),
+  }[key] ?? key);
+  const progressLabel = (value: string) => {
+    if (locale === "en") return value.replace(/Codex/gi, "Tea Audit Agent").replace(/OpenPyTEA/gi, "Tea Audit Agent");
+    const known: Record<string, string> = {
+      "Codex is building the project from paper evidence…": "正在根据论文证据构建项目…",
+      "Codex is building the project from paper evidence...": "正在根据论文证据构建项目…",
+      "Reading uploaded documents…": "正在读取上传的文档…",
+      "Running OpenPyTEA for all routes…": "正在校验所有技术路线…",
+      "Running OpenPyTEA for all routes...": "正在校验所有技术路线…",
+      "More information needed": "需要补充更多信息",
+      "Analysis cancelled": "分析已取消",
+    };
+    if (known[value]) return known[value];
+    return value.replace(/Codex is building the project from paper evidence…?/gi, "正在根据论文证据构建项目…")
+      .replace(/Codex is repairing the project\s*·\s*(\d+\/\d+)/gi, "正在修复项目（第 $1 次）")
+      .replace(/Extracting paper evidence with Responses API\s*·\s*(\d+\/\d+)/gi, "正在提取论文证据（第 $1 次）")
+      .replace(/Running OpenPyTEA for all routes…?/gi, "正在校验所有技术路线…")
+      .replace(/Reading uploaded documents…?/gi, "正在读取上传的文档…")
+      .replace(/Converting inputs locally with Pint and verifying OpenPyTEA…?/gi, "正在本地换算输入并校验计算结果…")
+      .replace(/Detected (\d+) economic discrepancies/gi, "发现 $1 项经济参数差异")
+      .replace(/Codex/gi, "Tea Audit Agent").replace(/OpenPyTEA/gi, "Tea Audit Agent");
+  };
   const [index, select] = useState(0);
   const [page, setPage] = useState(task.demo ? 14 : 1);
   const [raw, write] = useState<string>();
@@ -113,21 +142,21 @@ export default function Results({ editScenario, task, panel, show, propose, deci
   const version = task.proposal ?? latest(task);
   const locked = !!task.proposal || task.status === "running" || !!task.question;
   if (!version) {
-    const progressText = task.progress || "正在连接分析任务…";
-    const stageNames = ["读取论文", "提取证据", "构建路线与参数", "运行 OpenPyTEA 校验"];
+    const progressText = progressLabel(task.progress || l("正在连接分析任务…", "Connecting to analysis…"));
+    const stageNames = ["读取论文", "提取证据", "构建路线与参数", "运行 Tea Audit Agent 校验"];
     const progressLower = progressText.toLowerCase();
     const stage = progressLower.includes("reading") || progressLower.includes("document")
       ? 0
       : progressLower.includes("evidence") || progressLower.includes("responses api")
         ? 1
-        : progressLower.includes("openpytea") || progressLower.includes("verifying") || progressLower.includes("discrepanc")
+        : progressLower.includes("Tea Audit Agent") || progressLower.includes("verifying") || progressLower.includes("discrepanc")
           ? 3
           : 2;
     const stopped = task.status === "failed" || task.status === "cancelled";
     return (
       <section className="card paper-results">
         <div className="paper-row paper-head">
-          <h2>Extraction results</h2>
+          <h2>{l("论文提取结果", "Extraction results")}</h2>
           <span className={"paper-tag " + (task.status === "failed" || task.status === "cancelled" ? "paper-tag-warn" : "")}>
             {taskStatusLabel[task.status || ""] || "草稿"}
           </span>
@@ -135,7 +164,7 @@ export default function Results({ editScenario, task, panel, show, propose, deci
         <div className="paper-tabs">
           {["Cases", "Template", "Source", "Evidence"].map((t) => (
             <button key={t} className={panel === t ? "chosen" : ""} onClick={() => show(t)}>
-              {t}
+              {panelLabel(t)}
             </button>
           ))}
         </div>
@@ -143,9 +172,9 @@ export default function Results({ editScenario, task, panel, show, propose, deci
           {panel === "Template" ? (
             <pre>{task.method.text}</pre>
           ) : panel === "Source" ? (
-            <iframe src={source?.url} title="Paper" />
+            <iframe src={source?.url} title={l("论文原文", "Paper")} />
           ) : panel === "Evidence" ? (
-            <p>Evidence will appear with the extracted parameters.</p>
+            <p>{l("提取出参数后，这里会显示对应证据。", "Evidence will appear with the extracted parameters.")}</p>
           ) : (
             <>
               <div className={"paper-analysis-progress " + (stopped ? "is-stopped" : "")} role="status" aria-live="polite">
@@ -171,10 +200,10 @@ export default function Results({ editScenario, task, panel, show, propose, deci
               </div>
               <p>
                 {task.question
-                  ? "请在左侧对话中回答问题，分析将从此处继续。"
+                  ? l("请在左侧对话中回答问题，分析将从此处继续。", "Answer the question in the conversation on the left to continue.")
                   : stopped
-                    ? "可以在左侧查看运行记录，修正输入后重试。"
-                    : "路线、缺失参数和 project.json 将在分析完成后显示。"}
+                    ? l("可以在左侧查看运行记录，修正输入后重试。", "Review the run log on the left, correct the inputs, and retry.")
+                    : l("路线、缺失参数和 project.json 将在分析完成后显示。", "Routes, missing inputs, and project.json will appear when analysis is complete.")}
               </p>
               {task.status === "running" && <div className="paper-progress-track" aria-hidden="true"><span /></div>}
             </>
@@ -228,7 +257,7 @@ export default function Results({ editScenario, task, panel, show, propose, deci
   return (
     <section className="card paper-results">
       <div className="paper-row paper-head">
-        <h2>Extraction results</h2>
+        <h2>{l("论文提取结果", "Extraction results")}</h2>
         {editScenario && <button className="btn-primary" onClick={() => editScenario()}>情景修改</button>}
         <button className="paper-link" onClick={() => navigate("Changes")}>
           v{v} · {task.proposal ? "Review pending" : "Version history"} ▾
@@ -237,7 +266,7 @@ export default function Results({ editScenario, task, panel, show, propose, deci
       <div className="paper-tabs">
         {(task.remote ? [...tabs, "Evidence"] : tabs).map((t) => (
           <button key={t} className={panel === t ? "chosen" : ""} onClick={() => navigate(t)}>
-            {t}
+            {panelLabel(t)}
           </button>
         ))}
       </div>
@@ -306,7 +335,7 @@ export default function Results({ editScenario, task, panel, show, propose, deci
                   {info && <p>{info.steps}</p>}
                   <div className="paper-row">
                     <span className={missing(entry).length ? "paper-warn" : ""}>
-                      {previousTrial ? "OpenPyTEA 基准计算完成" : trial ? `Verified · LCOP ${trial.lcop.toLocaleString(undefined, { maximumSignificantDigits: 6 })} ${trial.currency} / ${trial.product}`
+                      {previousTrial ? "Tea Audit Agent 基准计算完成" : trial ? `Verified · LCOP ${trial.lcop.toLocaleString(undefined, { maximumSignificantDigits: 6 })} ${trial.currency} / ${trial.product}`
                         : missing(entry).length ? "Incomplete" : "Ready to validate"}
                     </span>
                     <button
@@ -525,7 +554,7 @@ export default function Results({ editScenario, task, panel, show, propose, deci
               <div className="paper-evidence" role="status">
                 <strong>
                   Engineering estimates ·{" "}
-                  {version.validation?.calculated ? "OpenPyTEA trial passed" : "review before use"}
+                  {version.validation?.calculated ? "Tea Audit Agent trial passed" : "review before use"}
                 </strong>
                 <p>
                   Estimated values are assumptions, not values reported by the paper. Check the report
@@ -536,7 +565,7 @@ export default function Results({ editScenario, task, panel, show, propose, deci
             )}
             {task.remote && (
               <div className="paper-stack">
-                <strong>{version.validation?.calculated ? "All routes passed OpenPyTEA" : "Calculation requires validation"}</strong>
+                <strong>{version.validation?.calculated ? "All routes passed Tea Audit Agent" : "Calculation requires validation"}</strong>
                 <div className="paper-actions">
                   <button
                     className="paper-link"

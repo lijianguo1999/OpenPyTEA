@@ -40,6 +40,7 @@ from finacial_scenerio.regional_tea.run import (
     prepare,
     run,
 )
+from app.scenarios.summary import generate_summary
 
 router = APIRouter(prefix="/regional-tea")
 jobs = {}
@@ -700,6 +701,39 @@ def analysis_region(analysis_id: str, region_id: str):
         if reg["id"] == region_id:
             return reg
     raise HTTPException(404, "未找到地区")
+
+
+@router.post("/analyses/{analysis_id}/summary")
+def analysis_summary(analysis_id: str, language: Literal["zh-CN", "en"] = "zh-CN"):
+    """Summarize a completed regional LCOP analysis without changing its data."""
+    analysis_info(analysis_id)
+    data = publish.read(publish.BASE / analysis_id / "data.json")
+    rows = []
+    for region in data.get("regions", []):
+        # New analysis artifacts store route rows under ``rows``. Keep
+        # compatibility with the older ``routes`` shape as well.
+        for route in region.get("routes", []) or region.get("rows", []):
+            stat = (route.get("stats") or {}).get("E4") or (route.get("stats") or {}).get("mean")
+            if not stat:
+                continue
+            costs = route.get("costs") or route.get("cost") or {}
+            rows.append({
+                "status": "completed" if stat else route.get("status", "completed"),
+                "route": route.get("id") or route.get("route", ""),
+                "scenario": {"region": region.get("name", region.get("id", "")), "year": data.get("year")},
+                "unit": f"{route.get('currency', data.get('currency', 'USD'))}/t",
+                "product": route.get("product", ""),
+                "gaps": [],
+                "result": {
+                    "lcop": stat.get("p50", stat.get("mean")),
+                    "capex": costs.get("capital", costs.get("fixed_capital")),
+                    "fixed_opex": costs.get("operation", costs.get("fixed_opex")),
+                    "variable_opex": costs.get("credit", costs.get("electricity_kWh")),
+                },
+            })
+    if not rows:
+        raise HTTPException(422, "没有可用于总结的地区 LCOP 结果")
+    return generate_summary({"status": "completed", "rows": rows}, language)
 
 
 @router.get("/analyses/{analysis_id}/files/{kind}")

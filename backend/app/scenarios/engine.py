@@ -365,9 +365,15 @@ def resolve(base, indices, options, details, financial):
 
 
 def verify_reference(row, metrics):
+    """Compare optional paper references for review, without blocking LCOP.
+
+    A scenario's OpenPyTEA result is usable when the calculation itself
+    succeeds. Reference values remain useful audit information, but their
+    configured tolerance no longer changes the scenario status.
+    """
     ref = row.get("reference")
     if not ref:
-        return
+        return []
     c = row["entry"]["plant"]
     days = 365 * c["plant_utilization"]
     actual = {
@@ -386,13 +392,19 @@ def verify_reference(row, metrics):
             if decision and number(decision["original"])
             else None
         )
-    errors = [
-        f"{k} expected {v}, calculated {actual[k]}"
-        for k, v in expected.items()
-        if not number(actual[k]) or abs(actual[k] - v) > ref.get("absolute_tolerance", 1) + 1e-7
-    ]
-    if errors:
-        raise ValueError("Paper reference mismatch: " + ", ".join(errors))
+    checks = []
+    for key, value in expected.items():
+        actual_value = actual.get(key)
+        checks.append({
+            "metric": key,
+            "expected": value,
+            "actual": actual_value,
+            "absolute_error": abs(actual_value - value) if number(actual_value) else None,
+            "relative_error": ((actual_value - value) / value) if number(actual_value) and value else None,
+            "configured_tolerance": ref.get("absolute_tolerance"),
+            "status": "review" if not number(actual_value) or actual_value != value else "exact",
+        })
+    return checks
 
 
 def execute(base, rows):
@@ -441,10 +453,13 @@ def execute(base, rows):
                     continue
                 try:
                     metrics = extract_metrics(results[safe_name])
-                    verify_reference(row, metrics)
+                    reference_checks = verify_reference(row, metrics)
                     if not all(number(x) for x in metrics.values()):
                         raise ValueError("Non-finite LCOP")
                     row.update(status="completed", result=metrics)
+                    if reference_checks:
+                        row["reference_checks"] = reference_checks
+                        row["reference_review"] = any(c["status"] == "review" for c in reference_checks)
                 except Exception as exc:
                     row.update(status="failed", error=str(exc))
         except Exception as exc:

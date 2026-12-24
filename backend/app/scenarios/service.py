@@ -112,9 +112,12 @@ def prepare(request, store):
 
 
 def preview(task):
-    return {k: v for k, v in task.items() if k not in ("metadata", "base", "request", "rows")} | {
+    result = {k: v for k, v in task.items() if k not in ("metadata", "base", "request", "rows", "summary")} | {
         "rows": [{k: v for k, v in r.items() if k != "entry"} for r in task["rows"]]
     }
+    if task.get("summary") is not None:
+        result["summary"] = task["summary"]
+    return result
 
 
 async def run_batch(task, service):

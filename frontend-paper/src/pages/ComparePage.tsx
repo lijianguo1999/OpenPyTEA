@@ -10,6 +10,7 @@ import { fetchPlotPng, type PlotOptions } from "../api/client";
 import { fixedOpexLabel, fmtPct, nameLabel } from "../format";
 import PctToggle from "../components/PctToggle";
 import CashFlowChart from "../components/CashFlowChart";
+import { tr, useLocale } from "../i18n";
 
 const COLORS = ["#4361ee", "#e63946", "#06d6a0", "#f77f00", "#7209b7", "#4cc9f0", "#d62828", "#2a9d8f", "#e9c46a", "#264653"];
 
@@ -43,6 +44,8 @@ interface Props {
 export default function ComparePage({
   projectPlants, notCalculated, hidden, onToggle, colorIndex,
 }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   // Breakdown charts shown as % of each plant's total, by chart
   const [pctOn, setPctOn] = useState<Record<string, boolean>>({});
   const pctSet = (k: string) => (on: boolean) => setPctOn((prev) => ({ ...prev, [k]: on }));
@@ -209,7 +212,7 @@ export default function ComparePage({
         </span>
       </div>
       <div className="card compare-plants">
-        <span className="compare-plants-label">Plants</span>
+        <span className="compare-plants-label">{l("工厂", "Plants")}</span>
         <div className="compare-plants-list">
           {all.map((p) => (
             <label key={p.id}>
@@ -229,7 +232,7 @@ export default function ComparePage({
       <div>
         {toolbar}
         <div className="card">
-          <p className="compare-plants-empty">No plants ticked. Tick a plant above to compare it.</p>
+          <p className="compare-plants-empty">{l("未选择工厂。请勾选上方工厂进行对比。", "No plants ticked. Tick a plant above to compare it.")}</p>
         </div>
       </div>
     );
@@ -241,13 +244,13 @@ export default function ComparePage({
 
       {/* Metrics table */}
       <div className="card">
-        <h2>Metrics Overview</h2>
+        <h2>{l("指标总览", "Metrics Overview")}</h2>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
               <tr>
-                <th>Plant</th><th>Currency</th><th>Fixed Capital</th>
-                <th>Fixed OPEX</th><th>Variable OPEX</th><th>Revenue</th>
+                <th>{l("工厂", "Plant")}</th><th>{l("币种", "Currency")}</th><th>{l("固定资本", "Fixed Capital")}</th>
+                <th>{l("固定 OPEX", "Fixed OPEX")}</th><th>{l("变动 OPEX", "Variable OPEX")}</th><th>{l("收入", "Revenue")}</th>
                 <th>LCOP</th><th>NPV</th><th>IRR</th><th>ROI</th><th>PBT</th>
               </tr>
             </thead>
@@ -279,7 +282,7 @@ export default function ComparePage({
       {capexData.length > 0 && (
         <div className="card">
           <div className="card-head">
-            <h2>Capital Cost ({currencyLabel})</h2>
+            <h2>{l("资本成本", "Capital Cost")} ({currencyLabel})</h2>
             <PctToggle pct={!!pctOn.capital} onChange={pctSet("capital")} />
           </div>
           <DownloadableChart filename="compare_capex" height={350} serverPlot={libraryPlot("capital", !!pctOn.capital)}>
@@ -305,7 +308,7 @@ export default function ComparePage({
       {varOpexData.length > 0 && (
         <div className="card">
           <div className="card-head">
-            <h2>Annual Variable OPEX ({currencyLabel})</h2>
+            <h2>{l("年度变动 OPEX", "Annual Variable OPEX")} ({currencyLabel})</h2>
             <PctToggle pct={!!pctOn.variable_opex} onChange={pctSet("variable_opex")} />
           </div>
           <DownloadableChart filename="compare_variable_opex" height={400} serverPlot={libraryPlot("variable_opex", !!pctOn.variable_opex)}>
@@ -329,7 +332,7 @@ export default function ComparePage({
       {fixedOpexData.length > 0 && (
         <div className="card">
           <div className="card-head">
-            <h2>Annual Fixed OPEX ({currencyLabel})</h2>
+            <h2>{l("年度固定 OPEX", "Annual Fixed OPEX")} ({currencyLabel})</h2>
             <PctToggle pct={!!pctOn.fixed_opex} onChange={pctSet("fixed_opex")} />
           </div>
           <DownloadableChart filename="compare_fixed_opex" height={400} serverPlot={libraryPlot("fixed_opex", !!pctOn.fixed_opex)}>
@@ -355,7 +358,7 @@ export default function ComparePage({
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
         {/* Levelized Cost */}
         <div className="card">
-          <h2>Levelized Cost</h2>
+          <h2>{l("平准化成本", "Levelized Cost")}</h2>
           <DownloadableChart filename="compare_lcop" height={250} serverPlot={libraryPlot("levelized_cost")}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={lcopBars} margin={{ top: 10, right: 20, bottom: 10, left: 20 }}>
@@ -416,7 +419,7 @@ export default function ComparePage({
         {/* Cumulative cash flow, rebuilt from the plants' saved inputs */}
         {plants.length > 0 && plants.every((p) => p.source) && (
           <div className="card" style={{ gridColumn: "1 / -1" }}>
-            <h2>Cumulative Cash Flow ({currencyLabel})</h2>
+            <h2>{l("累计现金流", "Cumulative Cash Flow")} ({currencyLabel})</h2>
             <CashFlowChart
               body={{ extra_plants: plants.map((p) => ({ ...p.source!, name: dn(p) })), include_active: false }}
               colors={plants.map(colorOf)}

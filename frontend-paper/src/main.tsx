@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import { LanguageSwitch, LocaleProvider } from "./i18n";
 
 const query = new URLSearchParams(location.search);
 const root = createRoot(document.getElementById("root")!);
@@ -13,7 +14,10 @@ screen
   .then(({ default: Page }) =>
     root.render(
       <StrictMode>
-        <Page />
+        <LocaleProvider>
+          <Page />
+          <LanguageSwitch />
+        </LocaleProvider>
       </StrictMode>,
     ),
   )

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import type { ReactNode } from "react";
-import { request, action, watch, askAssistant, getAssistantMessages, regionalPreflight, startRegionalBatch, type AssistantMessage, type History, type RegionalPreflight, type RegionalBatchRequest } from "./api";
+import { request, action, watch, askAssistant, getAssistantMessages, type AssistantMessage, type History } from "./api";
 import { confirmPaperDraft, getBase } from "../api/client";
 import type { ProjectOverview } from "../types";
 import {
@@ -11,7 +11,6 @@ import {
   storageKey,
   readLibrary,
   newTask,
-  pretty,
   latest,
   missing,
   rules,
@@ -22,11 +21,15 @@ import type { Message, Method, Task, Version } from "./model";
 import Results from "./Results";
 import ScenarioEditor from "./ScenarioEditor";
 import type { ScenarioChange } from "./scenario";
-import RegionalDiagnostics from "./RegionalDiagnostics";
+import BatchSetup from "../batch/BatchSetup";
+import { setupUrl } from "../batch/workflow";
 import Scenarios from "../scenarios/Scenarios";
+import { tr, useLocale } from "../i18n";
 import "./paper.css";
 
 function Dialog({ title, close, children }: { title: string; close: () => void; children: ReactNode }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -37,7 +40,7 @@ function Dialog({ title, close, children }: { title: string; close: () => void; 
     <dialog className="paper-dialog" ref={ref} aria-label={title} onCancel={close}>
       <div className="paper-row">
         <h2>{title}</h2>
-        <button className="paper-link" aria-label="Close" onClick={close}>
+        <button className="paper-link" aria-label={l("关闭", "Close")} onClick={close}>
           ✕
         </button>
       </div>
@@ -46,11 +49,45 @@ function Dialog({ title, close, children }: { title: string; close: () => void; 
   );
 }
 
+
+function paperProgressText(text: string | undefined, locale: "zh-CN" | "en") {
+  if (!text) return "";
+  if (locale === "en") return text.replace(/Codex/gi, "Tea Audit Agent").replace(/OpenPyTEA/gi, "Tea Audit Agent");
+  const exact: Record<string, string> = {
+    "Codex is building the project from paper evidence…": "正在根据论文证据构建项目…",
+    "Codex is building the project from paper evidence...": "正在根据论文证据构建项目…",
+    "Reading uploaded documents…": "正在读取上传的文档…",
+    "More information needed": "需要补充更多信息",
+    "Analysis cancelled": "分析已取消",
+    "Running OpenPyTEA for all routes…": "正在校验所有技术路线…",
+    "Running OpenPyTEA for all routes...": "正在校验所有技术路线…",
+    "Waiting for your answer": "等待您回答问题",
+  };
+  if (exact[text]) return exact[text];
+  return text
+    .replace(/Codex is building the project from paper evidence…?/gi, "正在根据论文证据构建项目…")
+    .replace(/Codex is repairing the project\s*·\s*(\d+\/\d+)/gi, "正在修复项目（第 $1 次）")
+    .replace(/Extracting paper evidence with Responses API\s*·\s*(\d+\/\d+)/gi, "正在提取论文证据（第 $1 次）")
+    .replace(/Running OpenPyTEA for all routes…?/gi, "正在校验所有技术路线…")
+    .replace(/Reading uploaded documents…?/gi, "正在读取上传的文档…")
+    .replace(/Converting inputs locally with Pint and verifying OpenPyTEA…?/gi, "正在本地换算输入并校验计算结果…")
+    .replace(/Detected (\d+) economic discrepancies/gi, "发现 $1 项经济参数差异")
+    .replace(/Service restarted\. Retry the analysis\./gi, "服务已重启，请重新尝试分析。")
+    .replace(/Analysis cancelled/gi, "分析已取消")
+    .replace(/More information needed/gi, "需要补充更多信息")
+    .replace(/Verified · Review changes/gi, "校验完成 · 请查看变更")
+    .replace(/Review changes/gi, "查看变更")
+    .replace(/Codex/gi, "Tea Audit Agent")
+    .replace(/OpenPyTEA/gi, "Tea Audit Agent");
+}
+
 function isAssistantMessage(message: Message | AssistantMessage): message is AssistantMessage {
   return "role" in message && typeof message.role === "string";
 }
 
 function SaveMethod({ task, save }: { task: Task; save: (method: Method) => void }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [kind, setKind] = useState("Prompt");
   const [name, setName] = useState("");
   const reusable = [...new Set([...rules, ...task.versions.flatMap((v) => (v.rule ? [v.rule] : []))])];
@@ -78,24 +115,24 @@ function SaveMethod({ task, save }: { task: Task; save: (method: Method) => void
     <div className="paper-stack">
       <div className="paper-row">
         <input
-          aria-label="Method name"
-          placeholder="Method name"
+          aria-label={l("方法名称", "Method name")}
+          placeholder={l("方法名称", "Method name")}
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-        <select aria-label="Method type" value={kind} onChange={(e) => setKind(e.target.value)}>
-          <option>Prompt</option>
-          <option>Skill</option>
+        <select aria-label={l("方法类型", "Method type")} value={kind} onChange={(e) => setKind(e.target.value)}>
+          <option>{l("提示词", "Prompt")}</option>
+          <option>{l("技能", "Skill")}</option>
         </select>
       </div>
-      <p>Select reusable rules and requests. Remove paper-specific assumptions before saving.</p>
+      <p>{l("选择可复用的规则和要求。保存前请移除仅适用于当前论文的假设。", "Select reusable rules and requests. Remove paper-specific assumptions before saving.")}</p>
       {task.remote && (
         <button
           className="btn-secondary"
           disabled={generating || !!task.proposal || task.status === "running"}
           onClick={distill}
         >
-          {generating ? "Drafting…" : "Copy requests from conversation"}
+          {generating ? l("正在整理…", "Drafting…") : l("从对话中整理要求", "Copy requests from conversation")}
         </button>
       )}
       {error && <p role="alert">{error}</p>}
@@ -114,32 +151,33 @@ function SaveMethod({ task, save }: { task: Task; save: (method: Method) => void
         ))}
       </div>
       <details>
-        <summary>Edit base instructions</summary>
+        <summary>{l("编辑基础指令", "Edit base instructions")}</summary>
         <textarea rows={7} value={base} onChange={(e) => edit(e.target.value)} />
       </details>
       <textarea
         rows={generating || notes ? 7 : 2}
-        placeholder="Additional rules or workflow steps"
+        placeholder={l("补充规则或工作步骤", "Additional rules or workflow steps")}
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
       />
       <details>
-        <summary>Preview {kind}</summary>
+        <summary>{l("预览", "Preview")} {kind}</summary>
         <pre>{text}</pre>
       </details>
-      {kind === "Skill" && <p>Skills are stored as instruction drafts. Scripts are not executed.</p>}
+      {kind === "Skill" && <p>{l("技能会保存为指令草稿，不会执行其中的脚本。", "Skills are stored as instruction drafts. Scripts are not executed.")}</p>}
       <button
         className="btn-primary"
         disabled={generating || !name.trim() || !text}
         onClick={() => save({ name: name.trim(), kind, text, id: crypto.randomUUID() })}
-      >
-        Save method
+      >{l("保存方法", "Save method")}
       </button>
     </div>
   );
 }
 
 function AddCases({ task, onImported }: { task: Task; onImported: (o: ProjectOverview) => void }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [selected, set] = useState<number[]>([]);
   const [busy, wait] = useState(false);
   const [error, warn] = useState("");
@@ -150,7 +188,7 @@ function AddCases({ task, onImported }: { task: Task; onImported: (o: ProjectOve
     verified("");
     try {
       await action(task, "validate", { selected });
-      verified("Selected cases passed the OpenPyTEA calculation check.");
+      verified("Selected cases passed the Tea Audit Agent calculation check.");
     } catch (e) {
       warn(String(e));
     } finally {
@@ -175,8 +213,7 @@ function AddCases({ task, onImported }: { task: Task; onImported: (o: ProjectOve
   return (
     <div className="paper-stack">
       <p>
-        Add complete cases as plants in the current project. To compare regional LCOP, close this dialog
-        and choose Apply scenarios. You can use a draft before importing it.
+        {l("将完整案例作为工厂添加到当前项目。比较区域 LCOP 时，请关闭此对话框并选择“应用情景”。草稿也可以先使用，再导入项目。", "Add complete cases as plants in the current project. To compare regional LCOP, close this dialog and choose Apply scenarios. You can use a draft before importing it.")}
       </p>
       {plants.map((p, i) => {
         const gaps = missing(p);
@@ -193,19 +230,18 @@ function AddCases({ task, onImported }: { task: Task; onImported: (o: ProjectOve
               )}
             />
             {p.name}
-            <small>{gaps.length ? "Incomplete · " + gaps.join(", ") : "Ready for validation"}</small>
+            <small>{gaps.length ? l("信息不完整 · ", "Incomplete · ") + gaps.join(", ") : l("可进行校验", "Ready for validation")}</small>
           </label>
         );
       })}
       {error && <p role="alert">{error}</p>}
       {task.remote && (
-        <button className="btn-secondary" disabled={!selected.length || busy} onClick={validate}>
-          Validate without importing
+        <button className="btn-secondary" disabled={!selected.length || busy} onClick={validate}>{l("仅校验，不导入", "Validate without importing")}
         </button>
       )}
       {checked && <p role="status">{checked}</p>}
       <button className="btn-primary" disabled={!selected.length || busy} onClick={confirm}>
-        {busy ? "Validating…" : "Add selected cases (" + selected.length + ")"}
+        {busy ? l("正在校验…", "Validating…") : l("添加所选案例（", "Add selected cases (") + selected.length + ")"}
       </button>
     </div>
   );
@@ -226,6 +262,8 @@ function Assistant({
   execute: (op: string, data?: object) => Promise<boolean>;
   upload: () => void;
 }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [question, write] = useState("");
   const [assistantMessages, setAssistantMessages] = useState<AssistantMessage[]>([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -281,7 +319,7 @@ function Assistant({
           write("");
           return;
         }
-        const result = await askAssistant(task.id, q);
+        const result = await askAssistant(task.id, q, locale === "en" ? "en" : "zh-CN");
         setAssistantMessages((prev) => [...prev, ...result.messages]);
         write("");
       } catch (e) {
@@ -303,41 +341,41 @@ function Assistant({
   return (
     <section className="card paper-chat">
       <div className="paper-row paper-head">
-        <h2>Extraction assistant</h2>
-        <span className="paper-tag">{task.remote ? "Paper Assistant · Responses API" : "Simulated"}</span>
+        <h2>{l("论文提取助手", "Extraction assistant")}</h2>
+        <span className="paper-tag">{task.remote ? l("论文助手", "Paper Assistant") : l("模拟模式", "Simulated")}</span>
       </div>
       <div className="paper-messages" ref={list} aria-live="polite">
         <div className="paper-file">
           {task.file}
           <small>
             {task.remote
-              ? "Paper Assistant answers from the paper and saved run records. Codex CLI is used by the production workflow."
+              ? l("论文助手根据论文和已保存的运行记录作答。正式工作流由 Tea Audit Agent 执行。", "Paper Assistant answers from the paper and saved run records. Tea Audit Agent CLI is used by the production workflow.")
               : task.demo
-                ? "BREX · Saved extraction"
-                : "Local file · Manual draft"}
+                ? l("BREX · 已保存的提取", "BREX · Saved extraction")
+                : l("本地文件 · 手动草稿", "Local file · Manual draft")}
           </small>
         </div>
         {(task.remote ? assistantMessages : task.messages).map((m, i) => (
           <div key={isAssistantMessage(m) ? m.id : i} className={(isAssistantMessage(m) ? m.role === "user" : m.user) ? "paper-user" : "paper-answer"}>
-            <strong>{(isAssistantMessage(m) ? m.role === "user" : m.user) ? "You" : "Assistant"}</strong>
+            <strong>{(isAssistantMessage(m) ? m.role === "user" : m.user) ? l("你", "You") : l("助手", "Assistant")}</strong>
             <div>{m.text}</div>
             {isAssistantMessage(m) && !!m.citations?.length && (
-              <small className="paper-citations">Sources · {m.citations.map((source) =>
+              <small className="paper-citations">{l("来源", "Sources")} · {m.citations.map((source) =>
                 [source.path || source.file || source.id, source.page ? "p. " + source.page : ""].filter(Boolean).join(" · ")
               ).join("; ")}</small>
             )}
           </div>
         ))}
-        {task.remote && loadingHistory && <p role="status">Loading conversation…</p>}
+        {task.remote && loadingHistory && <p role="status">{l("正在加载对话…", "Loading conversation…")}</p>}
         {task.remote && (
           <div className="paper-evidence" role="status">
-            <strong>{task.progress}</strong>
+            <strong>{paperProgressText(task.progress, locale)}</strong>
             {task.question && (
               <>
                 <p>{task.question.text}</p>
                 <div className="paper-actions">
-                  <button className={!productionReply ? "btn-secondary" : "paper-link"} onClick={() => setProductionReply(false)}>Ask about paper</button>
-                  <button className={productionReply ? "btn-secondary" : "paper-link"} onClick={() => setProductionReply(true)}>Answer production question</button>
+                  <button className={!productionReply ? "btn-secondary" : "paper-link"} onClick={() => setProductionReply(false)}>{l("询问论文", "Ask about paper")}</button>
+                  <button className={productionReply ? "btn-secondary" : "paper-link"} onClick={() => setProductionReply(true)}>{l("回答项目问题", "Answer production question")}</button>
                 </div>
                 {productionReply && <div className="paper-chips">
                   {task.question.options.map((o, i) => (
@@ -348,11 +386,11 @@ function Assistant({
             )}
             {currentRun && (
               <details className="paper-run-log">
-                <summary>Run {currentRun.id.slice(0, 8)} · {currentRun.events.length} events</summary>
+                <summary>{l("运行", "Run")} {currentRun.id.slice(0, 8)} · {currentRun.events.length} {l("条事件", "events")}</summary>
                 <ol>
                   {currentRun.events.map((event, index) => (
                     <li key={index}>
-                      <strong>{event.status}</strong> · {event.progress}
+                      <strong>{paperProgressText(event.status, locale)}</strong> · {paperProgressText(event.progress, locale)}
                       <small>{new Date(event.at).toLocaleString()}</small>
                     </li>
                   ))}
@@ -377,8 +415,7 @@ function Assistant({
           </div>
         )}
         {task.proposal && (
-          <button className="btn-secondary" onClick={review}>
-            Review changes →
+          <button className="btn-secondary" onClick={review}>{l("查看变更 →", "Review changes →")}
           </button>
         )}
       </div>
@@ -389,8 +426,7 @@ function Assistant({
             onClick={() => send(question, true)}>生成情景方案</button>
         )}
         {task.remote && !running && !task.proposal && (
-          <button className="paper-link" onClick={upload}>
-            ＋ Attach supplement
+          <button className="paper-link" onClick={upload}>{l("＋ 添加补充文件", "＋ Attach supplement")}
           </button>
         )}
         {!task.remote && !task.proposal && (
@@ -408,18 +444,18 @@ function Assistant({
         )}
         <div className="paper-input">
           <textarea
-            aria-label="Message"
+            aria-label={l("消息", "Message")}
             disabled={loadingHistory || sending || (productionReply && (running || !!task.proposal))}
             value={question}
             rows={3}
             onChange={(e) => write(e.target.value)}
             placeholder={
               task.proposal
-                ? "Accept or reject the changes first"
+                ? l("请先接受或拒绝这些变更", "Accept or reject the changes first")
                 : task.question && productionReply
-                  ? "Choose an option or type your answer…"
+                  ? l("请选择一项或输入回答…", "Choose an option or type your answer…")
                   : editScenario ? "询问论文，或描述修改后点「生成情景方案」，例如将折现率改为 8%。"
-                  : "Ask about the paper, evidence or run status…"
+                  : l("询问论文内容、证据或运行状态…", "Ask about the paper, evidence or run status…")
             }
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -431,7 +467,7 @@ function Assistant({
           <button
             className="btn-primary"
             disabled={loadingHistory || sending || (productionReply && (running || !!task.proposal)) || !question.trim()}
-            aria-label="Send"
+            aria-label={l("发送", "Send")}
             onClick={() => send(question)}
           >
             ↑
@@ -445,17 +481,6 @@ function Assistant({
 type Popup = "Prompt" | "JSON template" | "Save method" | "Add to project" | "My Prompts" | "My Skills";
 type Attachment = { file?: File; name: string; url: string; markdown?: string };
 const example = { name: sampleFile, url: sampleUrl };
-const REGIONAL_YEARS = [2021, 2022, 2023, 2024];
-const dismissedRegionalKey = (key: string) => "openpytea.paper.regional-dismissed." + key;
-function regionalAutoDismissed(key: string, current: string) {
-  if (!key) return false;
-  if (current === key) return true;
-  try {
-    return sessionStorage.getItem(dismissedRegionalKey(key)) === "1";
-  } catch {
-    return false;
-  }
-}
 export default function PaperPage({
   standalone = false,
   onBack,
@@ -465,16 +490,17 @@ export default function PaperPage({
   onBack: () => void;
   onImported: (o: ProjectOverview) => void;
 }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [scenarios, openScenarios] = useState(standalone);
   const [supplements, setSupplements] = useState<File[]>([]);
   const [library, setLibrary] = useState(readLibrary);
   const [backend, connect] = useState<History>();
   const [mode, setMode] = useState("auto");
   const [base, setBase] = useState("");
-  const [id, open] = useState("");
+  const [id, open] = useState(() => new URLSearchParams(location.search).get("paperTask") || "");
   const [source, attach] = useState<Attachment>();
   const [files, setFiles] = useState<Record<string, Attachment>>({});
-  const [collapsed, collapse] = useState(false);
   const [method, choose] = useState(platform);
   const [instructions, describe] = useState("");
   const [panel, show] = useState("Cases");
@@ -487,42 +513,28 @@ export default function PaperPage({
   const [notice, notify] = useState("");
   const [busy, wait] = useState(false);
   const [width, resize] = useState(43);
-  const [regionalYears, setRegionalYears] = useState<number[]>([2024]);
-  const [approvedCheck, approveCheck] = useState<RegionalPreflight>();
-  const [regionalCheck, setRegionalCheck] = useState<RegionalPreflight>();
-  const [regionalChecking, setRegionalChecking] = useState(false);
-  const [regionalError, setRegionalError] = useState("");
-  const [regionalSubmitting, setRegionalSubmitting] = useState(false);
-  const [regionalCountdown, setRegionalCountdown] = useState<number | null>(null);
-  const [regionalRetry, setRegionalRetry] = useState(0);
-  const autoDismissed = useRef("");
-  const regionalLaunchKey = useRef("");
-  const regionalYearsKey = [...regionalYears].sort((a, b) => a - b).join(",");
+  const [setup, setSetup] = useState(() => new URLSearchParams(location.search).get("setup"));
+  useEffect(() => {
+    function restore() {
+      const query = new URLSearchParams(location.search);
+      open(query.get("paperTask") || "");
+      setSetup(query.get("setup"));
+    }
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, []);
   const urls = useRef<string[]>([]);
   const picker = useRef<HTMLInputElement>(null);
   const task = backend?.tasks.find((t) => t.id === id) ?? library.tasks.find((t) => t.id === id);
   const activeVersion = task?.versions.at(-1);
-  const regionalTaskId = task?.id ?? "";
   const activeVersionId = activeVersion?.id ?? "";
-  const scenario = activeVersion?.validation?.scenario;
-  const isScenario = !!scenario;
   const editing = task && editor?.taskId === task.id ? editor : undefined;
   const scenarioBase = task?.versions.find(v => v.id === editing?.base);
-  const regionalVersionKey = task?.remote && activeVersion?.id ? `${task.id}:${activeVersion.id}` : "";
   const regionalEligible = !!(
     !editing && task?.remote && task.status === "completed" && !task.proposal && !task.question &&
     activeVersion?.id && activeVersion.validation?.structure && activeVersion.validation.calculated
   );
-  const currentRegionalCheck = regionalCheck &&
-    regionalCheck.paper === `paper-${regionalTaskId}-${activeVersionId}` &&
-    [...regionalCheck.years].sort((a, b) => a - b).join(",") === regionalYearsKey
-    ? regionalCheck
-    : undefined;
-  const requiresConsent = currentRegionalCheck?.variation?.some(v => v.level === "none");
-  const regionalCanStart = !!(
-    (!requiresConsent || approvedCheck === currentRegionalCheck) &&
-    regionalEligible && regionalYears.length && currentRegionalCheck?.ready && !regionalChecking && !regionalSubmitting
-  );
+  const caseId = `paper-${id}-${activeVersionId}`;
   const currentMethod = task?.method ?? method;
   const doc = task?.files?.[0];
   const docRoot = base + "/paper-projects/" + id + "/files/";
@@ -576,56 +588,8 @@ export default function PaperPage({
     if (!isRemote) return;
     return watch(id, sync, notify);
   }, [isRemote, id, task?.job, sync]);
-  useEffect(() => {
-    if (autoDismissed.current && autoDismissed.current !== regionalVersionKey)
-      autoDismissed.current = "";
-    if (regionalLaunchKey.current && !regionalLaunchKey.current.startsWith(regionalVersionKey + ":"))
-      regionalLaunchKey.current = "";
-  }, [regionalVersionKey]);
-  useEffect(() => {
-    setRegionalCountdown(null);
-    setRegionalCheck(undefined);
-    setRegionalError("");
-    if (!regionalEligible || !regionalVersionKey || !regionalYears.length) {
-      setRegionalChecking(false);
-      return;
-    }
-    let active = true;
-    setRegionalChecking(true);
-    const body: RegionalBatchRequest = {
-      paper_task_id: regionalTaskId,
-      version_id: activeVersionId,
-      years: regionalYearsKey.split(",").map(Number),
-      samples: 2000,
-    };
-    regionalPreflight(body)
-      .then((result) => {
-        if (!active) return;
-        setRegionalCheck(result);
-        if (
-          !isScenario && result.ready &&
-          result.variation?.length === regionalYears.length && result.variation.every(v => v.level === "full") &&
-          result.economic_mapping?.api_suggested === 0 &&
-          result.economic_mapping?.paper_fallback === 0 &&
-          result.economic_mapping?.paper_migration === 0 &&
-          result.economic_mapping?.quote_coverage === 1 &&
-          !regionalAutoDismissed(regionalVersionKey, autoDismissed.current)
-        )
-          setRegionalCountdown(30);
-      })
-      .catch((e: unknown) => {
-        if (active) setRegionalError(e instanceof Error ? e.message : String(e));
-      })
-      .finally(() => {
-        if (active) setRegionalChecking(false);
-      });
-    return () => { active = false; };
-  }, [regionalEligible, regionalVersionKey, regionalYearsKey, regionalYears.length, regionalRetry, regionalTaskId, activeVersionId, isScenario]);
-
   async function editScenario(query = "", row?: ScenarioChange) {
-    if (!task || !activeVersionId || editing || regionalSubmitting) return;
-    autoDismissed.current = regionalVersionKey;
-    setRegionalCountdown(null);
+    if (!task || !activeVersionId || editing) return;
     const draft = { taskId: task.id, base: activeVersionId, query, pending: !!query, rows: row ? [row] : undefined };
     setEditor(draft);
     if (!query) return;
@@ -640,51 +604,6 @@ export default function PaperPage({
     }
   }
 
-  const launchRegional = async () => {
-    if (!task || !activeVersion?.id || !regionalCanStart)
-      return;
-    const years = [...regionalYears].sort((a, b) => a - b);
-    const key = `${regionalVersionKey}:${years.join(",")}`;
-    if (regionalLaunchKey.current === key) return;
-    regionalLaunchKey.current = key;
-    setRegionalCountdown(null);
-    setRegionalError("");
-    setRegionalSubmitting(true);
-    try {
-      const job = await startRegionalBatch({
-        paper_task_id: task.id,
-        version_id: activeVersion.id,
-        years,
-        acknowledge_uniform: !!requiresConsent && approvedCheck === currentRegionalCheck,
-        samples: 2000,
-      });
-      const query = new URLSearchParams({
-        analysis: job.paper,
-        year: String(years[0]),
-        job: job.id,
-        years: years.join(","),
-      });
-      window.location.assign("?" + query.toString());
-    } catch (e: unknown) {
-      regionalLaunchKey.current = "";
-      setRegionalError(e instanceof Error ? e.message : String(e));
-      setRegionalSubmitting(false);
-    }
-  };
-  const launchRegionalRef = useRef(launchRegional);
-  launchRegionalRef.current = launchRegional;
-  useEffect(() => {
-    if (regionalCountdown === null) return;
-    if (regionalCountdown === 0) {
-      void launchRegionalRef.current();
-      return;
-    }
-    const timer = window.setTimeout(
-      () => setRegionalCountdown((value) => value === null ? null : Math.max(0, value - 1)),
-      1000,
-    );
-    return () => window.clearTimeout(timer);
-  }, [regionalCountdown]);
   async function execute(op: string, data?: object) {
     if (!task) return false;
     warn("");
@@ -723,6 +642,7 @@ export default function PaperPage({
     if (editing && !window.confirm("离开将放弃未保存的情景修改，确定继续吗？")) return;
     setEditor(undefined);
     open(next);
+    setSetup(null);
     setSupplements([]);
     attach(undefined);
     show("Cases");
@@ -730,13 +650,7 @@ export default function PaperPage({
     dialog(undefined);
     warn("");
     wait(false);
-    setRegionalYears([2024]);
-    setRegionalCheck(undefined);
-    setRegionalCountdown(null);
-    setRegionalError("");
-    autoDismissed.current = "";
-    regionalLaunchKey.current = "";
-    setRegionalSubmitting(false);
+    history.replaceState(null, "", next ? "?paperTask=" + encodeURIComponent(next) : "?paperAnalysis=1");
   }
   function change(next: Task) {
     setLibrary((prev) => ({ ...prev, tasks: prev.tasks.map((t) => (t.id === next.id ? next : t)) }));
@@ -832,6 +746,23 @@ export default function PaperPage({
       wait(false);
     }
   }
+  if (setup) {
+    const version = task?.versions.find(v => v.id === setup);
+    if (task?.remote && task.status === "completed" && !task.proposal && !task.question &&
+        version?.validation?.structure && version.validation.calculated) {
+      return <BatchSetup key={task.id + setup} task={task} version={version}
+        edit={row => {
+          history.replaceState(null, "", "?paperTask=" + task.id);
+          setSetup(null);
+          setEditor({ taskId: task.id, base: setup, query: "", rows: [row] });
+        }} />;
+    }
+    return <div className="paper"><div className="lcop-stage">
+      {!backend && !error ? <p role="status">{l("正在读取论文版本…", "Loading paper version…")}</p> :
+        <p role="alert">{error || l("此论文版本不可用或尚未通过审核。请返回论文分析核对。", "Paper version unavailable or awaiting review.")}</p>}
+      <a href={task ? "?paperTask=" + task.id : "?paperAnalysis=1"}>{l("返回论文分析", "Back to paper analysis")}</a>
+    </div></div>;
+  }
   if (scenarios)
     return (
       <Scenarios
@@ -858,251 +789,23 @@ export default function PaperPage({
       <header className="paper-toolbar">
         <div className="paper-toolbar-inner">
           <div className="paper-actions paper-header-main">
-            <button className="paper-brand" onClick={onBack}>← Project</button>
-            <span className="paper-page-title">Paper analysis</span>
-            {task && (
-              <button
-                className="paper-topbar-action"
-                disabled={
-                  (task.remote && (!regionalCanStart || !latest(task)?.validation?.calculated)) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
-                }
-                onClick={() => task.remote ? void launchRegional() : openScenarios(true)}
-              >
-                {regionalSubmitting ? "正在创建计算任务…" : scenario ? "确认并重新计算 LCOP →" : "Compare all regions and years →"}
-              </button>
-            )}
+            <nav className="paper-breadcrumb" aria-label={l("页面路径", "Breadcrumb")}>
+              <i className="breadcrumb-mark" aria-hidden="true" />
+              <a className="paper-brand" href="/">{l("项目", "Project")}</a>
+              <span aria-hidden="true">›</span>
+              <strong className="paper-page-title" aria-current="page">{l("论文分析", "Paper analysis")}</strong>
+            </nav>
+            {task?.remote && <button className="paper-topbar-action" disabled={!regionalEligible}
+              onClick={() => {
+                history.replaceState(null, "", "?paperTask=" + task.id);
+                history.pushState(null, "", setupUrl(caseId, [2024]));
+                setSetup(activeVersionId);
+              }}>
+              {l("自动区域分析", "Automatic regional analysis")}
+            </button>}
           </div>
-          <div className="paper-actions paper-toolbar-links">
-            <a className="paper-link" href="?regional=D09" target="_blank" rel="noreferrer">论文情景试算 ↗</a>
-            <a className="paper-link" href="?analysis=D04" target="_blank" rel="noreferrer">论文全地区分析 ↗</a>
-            <a className="paper-link" href="?batch=D01" target="_blank" rel="noreferrer">D01 区域成本分析 ↗</a>
-            <button className="paper-link" onClick={() => collapse(!collapsed)}>
-              {collapsed ? "Show sidebar" : "Hide sidebar"}
-            </button>
-          </div>
-          {task && (
-            <div className="paper-actions paper-task-actions">
-              <small>{editing ? "情景尚未保存" : task.remote ? "Saved on server" : stored ? "Saved locally" : "Unsaved"}</small>
-              <button className="btn-secondary" onClick={() => dialog("Save method")}>
-                Save as…
-              </button>
-              <button
-                className="btn-secondary"
-                disabled={
-                  !!editing || (task.remote && !latest(task)?.validation?.calculated) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
-                }
-                onClick={() => {
-                  if (task.remote) {
-                    const link = document.createElement("a");
-                    link.href = base + "/paper-projects/" + task.id + "/project.json";
-                    link.download = "project.json";
-                    link.click();
-                  } else download("draft.json", pretty(latest(task).project));
-                }}
-              >
-                {task.remote ? "Export verified project.json" : "Export draft"}
-              </button>
-              <button
-                className="btn-secondary"
-                disabled={
-                  !!editing || (task.remote && !latest(task)?.validation?.calculated) || !task.versions.length || !!task.proposal || task.status === "running" || !!task.question
-                }
-                onClick={() => dialog("Add to project")}
-              >
-                Add to project
-              </button>
-            </div>
-          )}
         </div>
       </header>
-      {regionalEligible && (
-        <section className="card paper-regional-setup" aria-label="论文全地区分析设置">
-          <div className="paper-row paper-regional-heading">
-            <div>
-              <h2>论文全地区分析{scenario && " · " + scenario.name}</h2>
-              <p>{scenario ? "情景版本已保存。请核对年份与报价，点击顶部「确认并重新计算 LCOP」手动启动。" : "选择经济情景年份。每个所选年份将计算全部可用地区。"}</p>
-            </div>
-            {regionalChecking && (
-              <small className="paper-checking-indicator" role="status">
-                <span className="paper-loading-ring" aria-hidden="true" />
-                正在检查所选年份的计算条件…
-              </small>
-            )}
-          </div>
-          <fieldset className="paper-regional-years" disabled={regionalSubmitting}>
-            <legend>分析年份</legend>
-            {REGIONAL_YEARS.map((year) => (
-              <label key={year}>
-                <input
-                  type="checkbox"
-                  checked={regionalYears.includes(year)}
-                  onChange={(e) => {
-                    setRegionalYears((current) => e.target.checked
-                      ? [...current, year].sort((a, b) => a - b)
-                      : current.filter((value) => value !== year));
-                  }}
-                />
-                {year}
-              </label>
-            ))}
-          </fieldset>
-          {currentRegionalCheck && (
-            <>
-              <p
-                className={currentRegionalCheck.ready ? "paper-regional-summary" : "paper-regional-error"}
-                role={currentRegionalCheck.ready ? "status" : "alert"}
-              >
-                {currentRegionalCheck.ready
-                  ? `${regionalYearsKey.split(",").map((year) => `${year} 年 ${currentRegionalCheck.region_counts[year] ?? 0} 个地区`).join(" · ")} · 前置检查通过`
-                  : "前置检查未通过。请先查看检查错误和经济参数映射。"}
-              </p>
-              {activeVersion && <RegionalDiagnostics
-                check={currentRegionalCheck}
-                version={activeVersion}
-                approved={approvedCheck === currentRegionalCheck}
-                approve={v => approveCheck(v ? currentRegionalCheck : undefined)}
-                disabled={regionalSubmitting}
-                edit={row => void editScenario("", row)}
-              />}
-              {currentRegionalCheck.profile?.notes?.filter((note) => note.includes("基年")).map((note) => (
-                <p key={note}>{note}</p>
-              ))}
-              {currentRegionalCheck.economic_mapping && (
-                <section className="paper-regional-mapping" aria-label="经济商品映射检查">
-                  <p>
-                    经济参数商品匹配 {currentRegionalCheck.economic_mapping.mapped}/
-                    {currentRegionalCheck.economic_mapping.total} 项
-                    {!!currentRegionalCheck.economic_mapping.fixed && ` · ${currentRegionalCheck.economic_mapping.fixed} 项使用固定价`}
-                    {currentRegionalCheck.economic_mapping.paper_fallback > 0 &&
-                      ` · ${currentRegionalCheck.economic_mapping.paper_fallback} 项沿用论文价格迁移`}
-                    {currentRegionalCheck.economic_mapping.paper_migration > 0 &&
-                      ` · ${currentRegionalCheck.economic_mapping.paper_migration} 项年度费用按论文基准迁移`}
-                    {currentRegionalCheck.economic_mapping.api_suggested > 0 &&
-                      ` · ${currentRegionalCheck.economic_mapping.api_suggested} 项为 API 映射建议`}
-                  </p>
-                  <p>
-                    已匹配商品的兼容报价可用率
-                    {currentRegionalCheck.economic_mapping.quote_coverage === null
-                      ? "暂无可核对的已匹配商品报价"
-                      : `${Math.round(currentRegionalCheck.economic_mapping.quote_coverage * 100)}%（${currentRegionalCheck.economic_mapping.quote_available}/${currentRegionalCheck.economic_mapping.quote_total} 项参数-地区-年份组合）`}
-                  </p>
-                  <p>
-                    可采用地区报价的经济项中，报价覆盖占比
-                    {currentRegionalCheck.economic_mapping.modeled_quote_coverage === null
-                      ? "暂无可核对的模型经济项"
-                      : `${Math.round(currentRegionalCheck.economic_mapping.modeled_quote_coverage * 100)}%（${currentRegionalCheck.economic_mapping.modeled_quote_available}/${currentRegionalCheck.economic_mapping.modeled_quote_total} 项参数-地区-年份组合）`}
-                  </p>
-                  {currentRegionalCheck.economic_mapping.paper_fallback > 0 && (
-                    <>
-                      <p className="paper-regional-error">
-                        沿用论文价格的参数不会体现地区价格差异。请检查映射明细，再手动启动计算。
-                      </p>
-                      <p>存在未映射参数时不会自动启动全地区计算。</p>
-                    </>
-                  )}
-                  {currentRegionalCheck.economic_mapping.paper_migration > 0 && (
-                    <>
-                      <p className="paper-regional-error">
-                        年度费用未使用对应的地区商品报价，而是按论文成本基准迁移。请检查明细后再启动计算。
-                      </p>
-                      <p>存在按论文基准迁移的年度费用时不会自动启动全地区计算。</p>
-                    </>
-                  )}
-                  {currentRegionalCheck.economic_mapping.quote_missing > 0 && (
-                    <>
-                      <p className="paper-regional-error">
-                        部分已匹配商品在所选地区或年份没有单位兼容的报价，这些组合运行时会回退到论文迁移价格。
-                      </p>
-                      <p>报价覆盖不完整时不会自动启动全地区计算。</p>
-                    </>
-                  )}
-                  {currentRegionalCheck.economic_mapping.api_suggested > 0 && (
-                    <>
-                      <p className="paper-regional-error">
-                        API 映射为建议结果。请查看明细；点击手动启动表示确认采用本次映射。
-                      </p>
-                      <p>存在待审阅的 API 映射时不会自动启动全地区计算。</p>
-                    </>
-                  )}
-                  <details>
-                    <summary>查看路线级经济参数映射</summary>
-                    <div className="paper-regional-mapping-list">
-                      {currentRegionalCheck.economic_mapping.items.map((item) => (
-                        <p key={item.route + "/" + item.key}>
-                          <strong>{item.route} · {item.key}</strong>
-                          {" · "}
-                          {item.status === "fixed" ? "固定价格" : item.status === "mapped"
-                            ? `匹配 ${item.commodity}（${item.method}）`
-                            : item.status === "api_suggested"
-                              ? `API 建议匹配 ${item.commodity}（${item.method}）`
-                              : item.status === "paper_migration"
-                                ? `年度费用按论文基准迁移（${item.method}）`
-                                : "保留论文价格迁移"}
-                          {" · "}
-                          {item.reason}
-                          {Object.entries(item.distinct_by_year ?? {}).map(([year, count]) =>
-                            <small key={year}> · {year} 年 {count} 种有效报价</small>)}
-                          {item.quote_total > 0 && (
-                            <small>
-                              {" · 报价覆盖 "}{item.quote_available}/{item.quote_total}
-                              {item.quote_missing_regions.length > 0 &&
-                                ` · 缺价 ${item.quote_missing_regions.slice(0, 4).join("、")}${item.quote_missing_regions.length > 4 ? " 等" : ""}`}
-                            </small>
-                          )}
-                        </p>
-                      ))}
-                    </div>
-                  </details>
-                </section>
-              )}
-            </>
-          )}
-          {currentRegionalCheck?.errors.map((item) => (
-            <p className="paper-regional-error" role="alert" key={item}>{item}</p>
-          ))}
-          {regionalError && <p className="paper-regional-error" role="alert">{regionalError}</p>}
-          {regionalError && (
-            <button className="btn-secondary" disabled={regionalChecking} onClick={() => setRegionalRetry((n) => n + 1)}>
-              Retry checks
-            </button>
-          )}
-          {regionalYears.length === 0 && (
-            <p className="paper-regional-error" role="alert">至少选择一个年份。</p>
-          )}
-          {regionalCountdown !== null && (
-            <div className="paper-countdown" role="status">
-              <div className="paper-countdown-copy">
-                <strong>前置检查已通过</strong>
-                <span>将在 {regionalCountdown} 秒后自动开始全地区 LCOP 计算</span>
-                <div className="paper-countdown-track" aria-hidden="true">
-                  <span style={{ width: ((30 - regionalCountdown) / 30 * 100) + "%" }} />
-                </div>
-              </div>
-              <button className="btn-secondary" disabled={!regionalCanStart} onClick={() => void launchRegional()}>
-                立即开始计算
-              </button>
-              <button
-                className="paper-link"
-                onClick={() => {
-                  autoDismissed.current = regionalVersionKey;
-                  try {
-                    sessionStorage.setItem(dismissedRegionalKey(regionalVersionKey), "1");
-                  } catch {
-                    // Keep the cancellation in memory if session storage is unavailable.
-                  }
-                  setRegionalCountdown(null);
-                }}
-              >
-                取消自动开始
-              </button>
-            </div>
-          )}
-          {!scenario && autoDismissed.current === regionalVersionKey && regionalCountdown === null && (
-            <p role="status">已取消自动启动。你可以继续审核结果，需要计算时点击顶部的 Compare all regions and years。</p>
-          )}
-          {regionalSubmitting && <p role="status">正在创建全地区分析任务…</p>}
-        </section>
-      )}
       {!stored && (
         <p role="alert">Local storage is unavailable or full. Export your draft before leaving.</p>
       )}
@@ -1113,14 +816,13 @@ export default function PaperPage({
         </div>
       )}
       <div className="paper-grid">
-        {!collapsed && (
-          <aside className="card paper-side">
+        <aside className="card paper-side">
             <button className="btn-primary" onClick={() => switchTask()}>
-              ＋ New extraction
+              {l("＋ 新建提取", "＋ New extraction")}
             </button>
             {task && (
               <>
-                <h3>Source file</h3>
+                <h3>{l("源文件", "Source file")}</h3>
                 <button className="paper-item" onClick={() => show("Source")}>
                   {task.file}
                 </button>
@@ -1129,15 +831,15 @@ export default function PaperPage({
                     {f.name} ↗
                   </a>
                 ))}
-                <h3>Template</h3>
+                <h3>{l("模板", "Template")}</h3>
                 <button className="paper-item" onClick={() => show("Template")}>
                   {task.method.name}
                 </button>
               </>
             )}
-            <h3>History</h3>
+            <h3>{l("历史记录", "History")}</h3>
             <div className="paper-history">
-              {!tasks.length && <p>Your saved drafts will appear here.</p>}
+              {!tasks.length && <p>{l("已保存的草稿会显示在这里。", "Your saved drafts will appear here.")}</p>}
               {tasks.map((t) => (
                 <div key={t.id} className="paper-record">
                   <button
@@ -1155,8 +857,8 @@ export default function PaperPage({
                   </button>
                   <button
                     className="paper-link"
-                    title="Delete draft"
-                    aria-label={"Delete draft " + t.file}
+                    title={l("删除草稿", "Delete draft")}
+                    aria-label={l("删除草稿 ", "Delete draft ") + t.file}
                     onClick={async () => {
                       if (
                         !confirm(
@@ -1195,24 +897,23 @@ export default function PaperPage({
                 </button>
               ))}
             </div>
-          </aside>
-        )}
+        </aside>
         {!task ? (
           <section className="card paper-start">
             <div>
-              <div className="paper-flow-steps" aria-label="Analysis workflow">
-                <span className="active">1 · Upload paper</span>
-                <span>2 · Extract and complete routes</span>
-                <span>3 · Verify and export project.json</span>
+              <div className="paper-flow-steps" aria-label={l("分析流程", "Analysis workflow")}>
+                <span className="active">1 · {l("上传论文", "Upload paper")}</span>
+                <span>2 · {l("提取并补全路线", "Extract and complete routes")}</span>
+                <span>3 · {l("校验并导出 project.json", "Verify and export project.json")}</span>
               </div>
-              <h2>Build a runnable OpenPyTEA project from a paper</h2>
+              <h2>{l("从论文构建可运行的 Tea Audit Agent 项目", "Build a runnable Tea Audit Agent project from a paper")}</h2>
               {backend && !backend.codex && (
-                <p role="alert">Codex was not found. Check CODEX_BIN in the backend environment.</p>
+                <p role="alert">{l("未检测到 Tea Audit Agent。请检查后端的 Tea Audit Agent 服务配置。", "Tea Audit Agent was not found. Check the Tea Audit Agent provider configuration in the backend.")}</p>
               )}
               <p>
                 {backend?.codex
-                  ? "Codex identifies complete technology routes, builds the OpenPyTEA project, fills missing inputs with documented assumptions, then runs OpenPyTEA for every route."
-                  : "Local preview · Explore BREX or open a file for manual review."}
+                  ? l("Tea Audit Agent 会识别完整技术路线、构建项目、依据有记录的假设补齐缺失输入，并对每条路线运行计算校验。", "Tea Audit Agent identifies complete technology routes, builds the Tea Audit Agent project, fills missing inputs with documented assumptions, then runs Tea Audit Agent for every route.")
+                  : l("本地预览 · 可查看 BREX 示例，或打开文件进行手动检查。", "Local preview · Explore BREX or open a file for manual review.")}
               </p>
               <div
                 className="paper-drop"
@@ -1234,15 +935,15 @@ export default function PaperPage({
                 >
                   <path d="M6 2h20l10 10v30H6z M26 2v11h10 M13 20h16M13 26h16M13 32h10" />
                 </svg>
-                <strong>{source?.name || "Drop your paper here"}</strong>
+                <strong>{source?.name || l("将论文拖放到此处", "Drop your paper here")}</strong>
                 <small>
                   {!source
-                    ? "PDF or Markdown · Up to 100 MB"
+                    ? l("PDF 或 Markdown · 最大 100 MB", "PDF or Markdown · Up to 100 MB")
                     : source.url === sampleUrl
-                      ? "Saved BREX extraction · 3 route families"
+                      ? l("已保存的 BREX 提取结果 · 3 个路线族", "Saved BREX extraction · 3 route families")
                       : live
-                        ? "Codex · Document analysis"
-                        : "Local file · No model call"}
+                        ? l("Tea Audit Agent · 文档分析", "Tea Audit Agent · Document analysis")
+                        : l("本地文件 · 不调用模型", "Local file · No model call")}
                 </small>
                 <div className="paper-actions">
                   <button
@@ -1250,7 +951,7 @@ export default function PaperPage({
                     disabled={busy}
                     onClick={() => picker.current?.click()}
                   >
-                    {source ? "Change file" : "Choose file"}
+                    {source ? l("更换文件", "Change file") : l("选择文件", "Choose file")}
                   </button>
                   {source?.url !== sampleUrl && (
                     <button
@@ -1260,18 +961,17 @@ export default function PaperPage({
                         warn("");
                         attach(example);
                       }}
-                    >
-                      View offline BREX example →
+                    >{l("查看 BREX 离线示例 →", "View offline BREX example →")}
                     </button>
                   )}
                 </div>
               </div>
               {source?.url !== sampleUrl && (
                 <details className="paper-advanced">
-                  <summary>Advanced extraction options</summary>
+                  <summary>{l("高级提取选项", "Advanced extraction options")}</summary>
                   {live && (
                     <label>
-                      Supplementary files (optional){" "}
+                      {l("补充文件（可选）", "Supplementary files (optional)")}
                       <input
                         type="file"
                         multiple
@@ -1281,23 +981,23 @@ export default function PaperPage({
                       />
                     </label>
                   )}
-                  <label htmlFor="paper-mode">Extraction mode</label>
+                  <label htmlFor="paper-mode">{l("提取模式", "Extraction mode")}</label>
                   <select
                     id="paper-mode"
                     disabled={busy}
                     value={mode}
                     onChange={(e) => setMode(e.target.value)}
                   >
-                    <option value="auto">Codex · Autonomous extraction</option>
-                    <option value="cooperative">Codex · Ask about important decisions</option>
-                    <option value="manual">Manual draft · Offline</option>
-                    <option value="strict">Codex · Paper values and conversions only</option>
+                    <option value="auto">{l("Tea Audit Agent · 自主提取", "Tea Audit Agent · Autonomous extraction")}</option>
+                    <option value="cooperative">{l("Tea Audit Agent · 关键决策时询问", "Tea Audit Agent · Ask about important decisions")}</option>
+                    <option value="manual">{l("手动草稿 · 离线", "Manual draft · Offline")}</option>
+                    <option value="strict">{l("Tea Audit Agent · 仅使用论文数据及换算", "Tea Audit Agent · Paper values and conversions only")}</option>
                   </select>
                   <div className="paper-row">
-                    <label htmlFor="paper-method">Extraction template</label>
+                    <label htmlFor="paper-method">{l("提取模板", "Extraction template")}</label>
                     <div className="paper-actions">
-                      <button className="paper-link" onClick={() => dialog("Prompt")}>View prompt</button>
-                      <button className="paper-link" onClick={() => dialog("JSON template")}>View JSON template</button>
+                      <button className="paper-link" onClick={() => dialog("Prompt")}>{l("查看提示词", "View prompt")}</button>
+                      <button className="paper-link" onClick={() => dialog("JSON template")}>{l("查看 JSON 模板", "View JSON template")}</button>
                     </div>
                   </div>
                   <select
@@ -1306,15 +1006,15 @@ export default function PaperPage({
                     disabled={busy}
                     onChange={(e) => choose(methods.find((m) => m.id === e.target.value) ?? backend?.template ?? platform)}
                   >
-                    <option value="default">OpenPyTEA default</option>
+                    <option value="default">{l("Tea Audit Agent 默认模板", "Tea Audit Agent default")}</option>
                     {methods.map((m) => <option key={m.id} value={m.id}>{m.kind} · {m.name}</option>)}
                   </select>
-                  <label htmlFor="paper-notes">Additional instructions <small>(optional)</small></label>
+                  <label htmlFor="paper-notes">{l("补充说明", "Additional instructions")} <small>{l("（可选）", "(optional)")}</small></label>
                   <textarea
                     id="paper-notes"
                     rows={3}
                     disabled={busy}
-                    placeholder="For example, preserve only complete routes reported in the paper."
+                    placeholder={l("例如，仅保留论文中报告的完整技术路线。", "For example, preserve only complete routes reported in the paper.")}
                     value={instructions}
                     onChange={(e) => describe(e.target.value)}
                   />
@@ -1323,17 +1023,17 @@ export default function PaperPage({
               <div className="paper-row">
                 <p>
                   {live
-                    ? "Codex can run commands, read and write files, and use web search under your local settings. Paper content and instructions go to your configured provider. Use trusted inputs only."
-                    : "Local preview · No model calls."}
+                    ? l("Tea Audit Agent 可根据本机设置运行命令、读写文件和使用网络搜索。论文内容与指令会发送至您配置的服务提供方，请仅使用可信输入。", "Tea Audit Agent can run commands, read and write files, and use web search under your local settings. Paper content and instructions go to your configured provider. Use trusted inputs only.")
+                    : l("本地预览 · 不调用模型。", "Local preview · No model calls.")}
                 </p>
                 <button className="btn-primary" disabled={!source || busy || (automated && !live)} onClick={start}>
                   {busy
                     ? "正在准备分析…"
                     : source?.url === sampleUrl
-                      ? "打开示例分析"
+                      ? l("打开示例分析", "Open example analysis")
                       : mode === "manual"
-                        ? "创建手动草稿"
-                        : "开始论文分析"}
+                        ? l("创建手动草稿", "Create manual draft")
+                        : l("开始论文分析", "Start paper analysis")}
                 </button>
               </div>
             </div>
@@ -1345,7 +1045,7 @@ export default function PaperPage({
             style={{ gridTemplateColumns: width + "% 14px minmax(0,1fr)" }}
           >
             <Assistant
-              editScenario={regionalEligible && !regionalSubmitting ? editScenario : undefined}
+              editScenario={regionalEligible ? editScenario : undefined}
               execute={execute}
               upload={() => picker.current?.click()}
               task={task}
@@ -1377,7 +1077,7 @@ export default function PaperPage({
             />
             {editing && scenarioBase ? editing.pending ? (
               <section className="card paper-results paper-head" role="status">
-                <span className="paper-loading-ring" /> 正在解析情景要求…
+                <span className="paper-loading-ring" /> {l("正在解析情景要求…", "Parsing scenario request…")}
                 <button className="paper-link" onClick={() => setEditor(undefined)}>取消修改</button>
               </section>
             ) : <ScenarioEditor
@@ -1394,7 +1094,7 @@ export default function PaperPage({
                 show("Cases");
               }}
             /> : <Results
-              editScenario={regionalEligible && !regionalSubmitting ? row => void editScenario("", row) : undefined}
+              editScenario={regionalEligible ? row => void editScenario("", row) : undefined}
               task={task}
               panel={panel}
               show={show}

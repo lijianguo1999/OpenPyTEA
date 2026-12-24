@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { tr, useLocale } from "../i18n";
 import "./regional.css";
 
 export type Catalog = { papers: string[]; regions: Record<string, string> };
@@ -91,6 +92,14 @@ export type Result = {
   profile: Profile;
 };
 export type Preview = { profile: Profile; result: Result | null };
+type SummaryItem = { kind?: string; text: string; evidence?: string[] };
+type RegionalSummary = {
+  headline: string;
+  key_findings?: SummaryItem[];
+  anomalies?: SummaryItem[];
+  cautions?: string[];
+  model_note?: string;
+};
 const api = "/api/regional-tea";
 const query = new URLSearchParams(location.search);
 
@@ -293,6 +302,12 @@ function Scope({ profile: p }: { profile: Profile }) {
   );
 }
 function Results({ data: d }: { data: Result }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
+  const [summary, setSummary] = useState<RegionalSummary>();
+  const [summaryBusy, setSummaryBusy] = useState(false);
+  const [summaryError, setSummaryError] = useState("");
+  const summaryRequest = useRef("");
   const [selected, select] = useState(0);
   const [exp, setExp] = useState("E4");
   const [area, setArea] = useState("");
@@ -325,6 +340,31 @@ function Results({ data: d }: { data: Result }) {
     ...(d.profile.grade ? { "economic_profile.json": "经济参数" } : {}),
     "results.json": "结果 JSON",
   };
+  async function generateSummary() {
+    setSummaryBusy(true);
+    setSummaryError("");
+    try {
+      const value = await get<RegionalSummary>(
+        `/analyses/${encodeURIComponent(d.run)}/summary?language=${locale}`,
+        { method: "POST" },
+      );
+      setSummary(value);
+    } catch (e) {
+      setSummaryError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSummaryBusy(false);
+    }
+  }
+  useEffect(() => {
+    const requestKey = `${d.run}:${locale}`;
+    if (summaryRequest.current === requestKey) return;
+    summaryRequest.current = requestKey;
+    // Generate the summary as soon as a completed result is loaded. The API
+    // itself falls back to the deterministic summary when model access fails.
+    void generateSummary();
+    // A new run is the only event that should trigger another request.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d.run, locale]);
   return (
     <>
       <section>
@@ -372,6 +412,27 @@ function Results({ data: d }: { data: Result }) {
           {d.profile.comparable === false ? "尚未确认" : "已通过当前规则检查"}。当前选中
           {region?.name} · {row?.id} 有 {currentRegionalQuotes}/{currentInputs.length} 项投入实际采用了兼容地区报价。
         </p>
+        <section className="rt-summary">
+          <div className="rt-summary-head">
+            <div>
+              <h3>{l("结果总结", "Result summary")}</h3>
+              <small>{l("程序计算事实优先，API 生成的解释仅供参考。", "Calculated facts are primary. API-generated explanations are advisory.")}</small>
+            </div>
+            <span className="rt-summary-status" role="status">
+              {summaryBusy ? l("正在生成…", "Generating…") : summary ? l("已自动生成", "Generated automatically") : l("等待结果", "Waiting for result")}
+            </span>
+          </div>
+          {summaryError && <p role="alert">{summaryError}</p>}
+          {summary && (
+            <>
+              <strong>{summary.headline}</strong>
+              {!!summary.key_findings?.length && <><h4>{l("关键结论", "Key findings")}</h4><ul>{summary.key_findings.map((item, i) => <li key={i}>{item.text}</li>)}</ul></>}
+              {!!summary.anomalies?.length && <div className="rt-warning"><h4>{l("建议复核", "Review recommended")}</h4><ul>{summary.anomalies.map((item, i) => <li key={i}>{item.text}</li>)}</ul></div>}
+              {!!summary.cautions?.length && <><h4>{l("注意事项", "Cautions")}</h4><ul>{summary.cautions.map((item, i) => <li key={i}>{item}</li>)}</ul></>}
+              {summary.model_note && <small>{summary.model_note}</small>}
+            </>
+          )}
+        </section>
         {noRegionalDifferences && (
           <p className="rt-warning">
             所有路线在所选地区的 E4 结果相同，当前模型输入没有产生地区间成本差异。该结果不能用于地区选址比较。
@@ -584,6 +645,8 @@ function Results({ data: d }: { data: Result }) {
   );
 }
 export default function RegionalPage() {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [catalog, setCatalog] = useState<Catalog>();
   const [paper, setPaper] = useState(query.get("regional") || "D09");
   const [year, setYear] = useState(Number(query.get("year")) || 2024);
@@ -662,7 +725,27 @@ export default function RegionalPage() {
         }
       }
     } catch (e) {
-      setError((e as Error).message);
+      const message = (e as Error).message;
+      // Job state is kept in memory. If the API process restarted while a
+      // calculation was running, recover the latest persisted result instead
+      // of leaving the page stuck on a 404 polling error.
+      if (message.includes("任务不存在或服务已重启")) {
+        try {
+          const recovered = await get<Preview>(
+            "/preview?" +
+              new URLSearchParams({ paper, year: String(year), full: "false" }),
+          );
+          if (recovered.result) {
+            setFull(false);
+            setPreview(recovered);
+            setError("任务状态已丢失，已恢复最近一次已保存结果。");
+            return;
+          }
+        } catch {
+          // Preserve the original polling error when no saved result exists.
+        }
+      }
+      setError(message);
     } finally {
       setTask(undefined);
     }
@@ -670,25 +753,29 @@ export default function RegionalPage() {
   return (
     <div className="regional">
       <header>
-        <div>
-          <a href="./">OpenPyTEA</a>
-          <span>论文情景试算</span>
+        <div className="rt-breadcrumb">
+          <a href="./">{l("项目", "Project")}</a>
+          <span aria-hidden="true">›</span>
+          <a href="?paperAnalysis=1">{l("论文分析", "Paper analysis")}</a>
+          <span aria-hidden="true">›</span>
+          <strong>{l("单年度试算", "Single-year run")}</strong>
           <a
+            className="rt-analysis"
             href={
               "?" + new URLSearchParams({ analysis: paper, year: String(year) })
             }
           >
-            全地区分析 ↗
+            {l("查看 LCOP 结果 ↗", "View LCOP results ↗")}
           </a>
         </div>
       </header>
       <main>
         <aside>
           <section>
-            <h2>情景配置</h2>
+            <h2>{l("情景配置", "Scenario setup")}</h2>
             <fieldset disabled={!!task}>
               <label>
-                论文数据包
+                {l("论文数据包", "Paper case")}
                 <select
                   value={paper}
                   onChange={(e) => {
@@ -702,7 +789,7 @@ export default function RegionalPage() {
                 </select>
               </label>
               <label>
-                情景年份
+                {l("情景年份", "Scenario year")}
                 <select
                   value={year}
                   onChange={(e) => {
@@ -716,7 +803,7 @@ export default function RegionalPage() {
                 </select>
               </label>
               <label>
-                每组抽样次数
+                {l("每组抽样次数", "Samples per group")}
                 <select
                   value={samples}
                   onChange={(e) => setSamples(+e.target.value)}
@@ -728,7 +815,7 @@ export default function RegionalPage() {
                   ))}
                 </select>
               </label>
-              <span>试算地区 · 已选 {regions.length}</span>
+              <span>{l("试算地区 · 已选", "Regions · selected")} {regions.length}</span>
               <div className="rt-preset">
                 {["全部", "中国", "欧洲", "清空"].map((label, i) => (
                   <button
@@ -768,7 +855,7 @@ export default function RegionalPage() {
                 disabled={!regions.length || !preview?.profile.ready}
                 onClick={start}
               >
-                {task ? task.message : "运行情景计算"}
+                {task ? task.message : l("运行情景计算", "Run scenario")}
               </button>
             </fieldset>
             {task ? (

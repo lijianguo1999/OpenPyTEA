@@ -19,6 +19,7 @@ import type {
 } from "./types";
 import "./App.css";
 import PaperPage from "./paper/PaperPage";
+import { tr, useLocale } from "./i18n";
 
 const TABS = ["Project", "Plant Config", "Equipment", "Results", "Analysis", "Monte Carlo", "Compare"] as const;
 const PROJECT_EXT = "openpytea";
@@ -51,8 +52,13 @@ const basename = (path: string | null): string => {
 };
 
 function App() {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
+  const entryQuery = new URLSearchParams(location.search);
   const [tab, setTab] = useState<(typeof TABS)[number]>("Project");
-  const [paperView, setPaperView] = useState<"paper" | null>(null);
+  const [paperView, setPaperView] = useState<"paper" | null>(() =>
+    entryQuery.has("paperTask") || entryQuery.has("paperAnalysis") ? "paper" : null,
+  );
   const paperOpen = paperView !== null;
   const setPaperOpen = (open: boolean) => {
     setPaperView(open ? "paper" : null);
@@ -111,7 +117,7 @@ function App() {
     const i = (project?.plants ?? []).findIndex((p) => `project:${p.id}` === id);
     return i >= 0 ? i : fallback;
   };
-  const [showWelcome, setShowWelcome] = useState(() => !paperOpen);
+  const [showWelcome, setShowWelcome] = useState(() => !entryQuery.has("paperTask") && !entryQuery.has("paperAnalysis"));
   const [inTauri, setInTauri] = useState(false);
 
   // Project file state. dirty = user edited inputs (equipment / plant
@@ -254,7 +260,7 @@ function App() {
   // Window title reflects current project + dirty state.
   useEffect(() => {
     const name = currentPath ? basename(currentPath) : project?.meta.name || "Untitled";
-    const title = `OpenPyTEA — ${name}${dirty ? " •" : ""}`;
+    const title = `Tea Audit Agent — ${name}${dirty ? " •" : ""}`;
     document.title = title;
     (async () => {
       if (!(await detectTauri())) return;
@@ -367,7 +373,7 @@ function App() {
         const { open } = await import("@tauri-apps/plugin-dialog");
         const selected = await open({
           multiple: false,
-          filters: [{ name: "OpenPyTEA Project", extensions: [PROJECT_EXT, "json"] }],
+          filters: [{ name: "Tea Audit Agent Project", extensions: [PROJECT_EXT, "json"] }],
         });
         if (!selected || typeof selected !== "string") return; // user cancelled
         await loadFromPath(selected);
@@ -406,7 +412,7 @@ function App() {
 
   /** Serialize the full project to JSON: the backend's project plus the
       project's analysis block (each analysis' plants by name), so opening
-      the file (in the app, or with openpytea run) runs them again.
+      the file (in the app, or with Tea Audit Agent run) runs them again.
       Shared by the Tauri file write and the browser blob download so both
       produce identical files. */
   const buildProjectText = async (): Promise<string> => {
@@ -443,7 +449,7 @@ function App() {
         const { save } = await import("@tauri-apps/plugin-dialog");
         const path = await save({
           defaultPath: currentPath ?? `${defaultFileStem()}.${PROJECT_EXT}`,
-          filters: [{ name: "OpenPyTEA Project", extensions: [PROJECT_EXT] }],
+          filters: [{ name: "Tea Audit Agent Project", extensions: [PROJECT_EXT] }],
         });
         if (!path) return false; // user cancelled
         await writeProjectTo(path);
@@ -487,7 +493,7 @@ function App() {
 
   /** Save as JSON Files: write the run_tea result files
       (<plant>_equipment/plant/analysis_results.json) so the results can be
-      picked up from Python with openpytea.io.load_results / json.load.
+      picked up from Python with Tea Audit Agent.io.load_results / json.load.
       This is an export — it doesn't change the project's saved state. */
   const handleExportJson = useCallback(async () => {
     setError(null);
@@ -591,7 +597,7 @@ function App() {
   }, [showWelcome]);
 
   // OS file-open events (Tauri only): fires when the user double-clicks a
-  // .openpytea file in Finder or chooses Open With → OpenPyTEA. The Rust
+  // .Tea Audit Agent file in Finder or chooses Open With → Tea Audit Agent. The Rust
   // shell forwards the file path via the `open-file` event.
   useEffect(() => {
     let active = true; // see the menu-listener effect for why
@@ -761,15 +767,15 @@ function App() {
         <nav className="tabs">
           {TABS.map((t) => (
             <button key={t} className={tab === t ? "tab active" : "tab"} onClick={() => { setPaperOpen(false); setTab(t); }}>
-              {t}
+              {l(({ Project: "项目", "Plant Config": "工厂配置", Equipment: "设备", Results: "工厂结果", Analysis: "敏感性分析", "Monte Carlo": "蒙特卡洛", Compare: "工厂对比" } as const)[t], ({ Results: "Plant results", Analysis: "Sensitivity", Compare: "Plant comparison" } as Partial<Record<typeof t, string>>)[t] || t)}
             </button>
           ))}
         </nav>
         <div className="header-actions">
           {/* Hidden on the tabs that have their own picker */}
           {project && project.plants.length > 1 && !PAGES_WITH_PICKER.has(tab) && (
-            <label className="plant-switcher" title="Plant that Plant Config, Equipment and Results work on">
-              Plant
+            <label className="plant-switcher" title={l("工厂配置、设备和结果页当前操作的工厂", "Plant that Plant Config, Equipment and Results work on")}>
+              {l("工厂", "Plant")}
               <select value={project.active_plant_id} onChange={(e) => handleSwitchPlant(e.target.value)}>
                 {project.plants.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
@@ -777,7 +783,7 @@ function App() {
           )}
           <div className="examples-dropdown">
             <button className="btn-examples" onClick={() => setExamplesOpen(!examplesOpen)}>
-              Examples
+              {l("示例", "Examples")}
             </button>
             {examplesOpen && (
               <>
@@ -798,14 +804,14 @@ function App() {
               so we show inline buttons + keyboard shortcuts. */}
           {!inTauri && (
             <>
-              <button className="btn-secondary" onClick={handleNew} title={`New project (${cmdKey}N)`}>New</button>
-              <button className="btn-secondary" onClick={handleOpen} title={`Open (${cmdKey}O)`}>Open</button>
-              <button className="btn-secondary" onClick={handleSave} title={`Save (${cmdKey}S)`}>Save</button>
-              <button className="btn-secondary" onClick={handleExportJson} title="Save the run_tea result files (equipment, plant, analysis) as JSON">Save JSON</button>
+              <button className="btn-secondary" onClick={handleNew} title={l(`新建项目 (${cmdKey}N)`, `New project (${cmdKey}N)`)}>{l("新建", "New")}</button>
+              <button className="btn-secondary" onClick={handleOpen} title={l(`打开 (${cmdKey}O)`, `Open (${cmdKey}O)`)}>{l("打开", "Open")}</button>
+              <button className="btn-secondary" onClick={handleSave} title={l(`保存 (${cmdKey}S)`, `Save (${cmdKey}S)`)}>{l("保存", "Save")}</button>
+              <button className="btn-secondary" onClick={handleExportJson} title={l("将 run_tea 结果文件（设备、工厂、分析）保存为 JSON", "Save the run_tea result files (equipment, plant, analysis) as JSON")}>{l("保存 JSON", "Save JSON")}</button>
               <input ref={fileRef} type="file" accept=".openpytea,.json" hidden onChange={handleBrowserLoad} />
             </>
           )}
-          <button className="btn-theme" onClick={() => setDark((d) => !d)} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+          <button className="btn-theme" onClick={() => setDark((d) => !d)} title={dark ? l("切换到浅色模式", "Switch to light mode") : l("切换到深色模式", "Switch to dark mode")}>
             {dark ? "☀️" : "🌙"}
           </button>
         </div>
@@ -816,7 +822,10 @@ function App() {
         {tab === "Project" && paperOpen && (
           <PaperPage
             key={paperView}
-            onBack={() => setPaperOpen(false)}
+            onBack={() => {
+              setPaperOpen(false);
+              history.replaceState(null, "", location.pathname);
+            }}
             onImported={(overview) => {
               applyProject(overview, true);
               markDirty();

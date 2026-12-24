@@ -71,6 +71,22 @@
   flex: 1;
   min-width: 135px;
 }
+.scenario-summary {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  background: var(--surface-alt, #f8f9fa);
+}
+.scenario-summary-head { align-items: flex-start; }
+.scenario-summary h3 { margin: 0 0 4px; }
+.scenario-summary-headline { font-size: 15px; font-weight: 650; margin: 10px 0; }
+.scenario-summary-note { color: var(--text-muted, #6c757d); font-size: 12px; margin: 2px 0 8px; }
+.scenario-summary-list { margin: 6px 0 12px; padding-left: 20px; }
+.scenario-summary-list li { margin: 5px 0; }
+.scenario-summary-list small { color: var(--text-muted, #6c757d); }
+.scenario-summary-warning { border-left: 3px solid #e67700; padding-left: 10px; margin: 10px 0; }
+.scenario-summary-error { color: #c92a2a; margin: 8px 0; }
 @media (max-width: 800px) {
   .scenario-grid {
     grid-template-columns: 1fr;

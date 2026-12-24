@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import BatchPath from "./BatchPath";
+import BatchProgress from "./BatchProgress";
+import { parseYears, progressUrl, resultUrl, savedResults, setupUrl, sourceVersion } from "./workflow";
 import {
   api,
   num,
@@ -14,6 +17,7 @@ import {
 import { Waterfall, Risk, Stack, Geo, Distribution } from "./Charts";
 import "./dashboard.css";
 import "../regional/analysis.css";
+import { tr, useLocale } from "../i18n";
 
 const offline = document.getElementById("batch-data")?.textContent;
 const attachments = JSON.parse(
@@ -86,49 +90,13 @@ type Run = {
   regions: number;
   samples: number;
 };
-type RegionalBatchProgress = {
-  status: "running" | "complete" | "failed";
-  paper: string;
-  years: number[];
-  year?: number;
-  done: number;
-  total: number;
-  message: string;
-  results: Record<string, { run: string; analysis_id: string }>;
+type AnalysisSummary = {
+  headline: string;
+  key_findings?: { text: string }[];
+  anomalies?: { text: string }[];
+  cautions?: string[];
+  model_note?: string;
 };
-function RegionalProgressRing({ progress }: { progress?: RegionalBatchProgress }) {
-  const total = progress?.total ?? 0;
-  const done = progress?.done ?? 0;
-  const complete = progress?.status === "complete";
-  const percent = complete ? 100 : total ? Math.min(100, Math.round((done / total) * 100)) : 0;
-  return (
-    <span
-      className={"regional-title-progress " + (complete ? "is-complete" : total ? "" : "is-loading")}
-      role="progressbar"
-      aria-label="LCOP 计算进度"
-      aria-valuemin={0}
-      aria-valuemax={total || 1}
-      aria-valuenow={complete && !total ? 1 : done}
-      aria-valuetext={complete ? `${percent}% · 计算完成` : total ? `${percent}% · ${done} / ${total} 个地区完成` : "正在获取计算进度"}
-    >
-      <svg viewBox="0 0 56 56" aria-hidden="true">
-        <circle className="regional-title-ring-track" cx="28" cy="28" r="23" />
-        {total || complete ? (
-          <circle
-            className="regional-title-ring-value"
-            cx="28"
-            cy="28"
-            r="23"
-            style={{ strokeDashoffset: 144.5 * (1 - percent / 100) }}
-          />
-        ) : (
-          <circle className="regional-title-ring-loading" cx="28" cy="28" r="23" />
-        )}
-        <text x="28" y="32">{total || complete ? percent + "%" : "…"}</text>
-      </svg>
-    </span>
-  );
-}
 const params = new URLSearchParams(location.search);
 const sourceNames: Record<string, string> = {
   annual: "年度",
@@ -178,6 +146,18 @@ function normalize(d: Data) {
   return d;
 }
 export default function Dashboard() {
+  const paper = params.get("analysis") || params.get("batch") || "D01";
+  const id = params.get("job");
+  if (id && !offline && !params.get("id")) {
+    const years = parseYears(params.get("years") || params.get("year"));
+    return <BatchProgress batch={{ id, paper, years }} />;
+  }
+  return <ResultsWorkspace />;
+}
+
+function ResultsWorkspace() {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [data, setData] = useState<Data | null>(() =>
     offline ? normalize(JSON.parse(offline)) : null,
   );
@@ -189,10 +169,11 @@ export default function Dashboard() {
   const [id, setId] = useState(params.get("id") || "");
   const [run, setRun] = useState(params.get("run") || "");
   const [err, error] = useState("");
-  const [jobId] = useState(params.get("job") || "");
-  const [jobProgress, setJobProgress] = useState<RegionalBatchProgress>();
-  const [jobError, setJobError] = useState("");
-  const jobResultsCount = useRef(0);
+  const [loaded, setLoaded] = useState(false);
+  const [originJob, setOriginJob] = useState(params.get("fromJob") || params.get("job"));
+  const years = parseYears(params.get("years"));
+  const batch = originJob ? { id: originJob, paper, years: years.length ? years : [year] } : undefined;
+  const saved = batch && savedResults(batch);
   useEffect(() => {
     if (offline) return;
     const c = new AbortController();
@@ -201,50 +182,12 @@ export default function Dashboard() {
         if (!r.ok) throw Error("读取批次失败");
         return r.json();
       })
-      .then(setRuns)
+      .then(list => { if (!c.signal.aborted) { setRuns(list); setLoaded(true); } })
       .catch((e) => {
         if (!c.signal.aborted) error(String(e));
       });
     return () => c.abort();
   }, []);
-  useEffect(() => {
-    if (!jobId) return;
-    let active = true;
-    let timer: number | undefined;
-    const poll = async () => {
-      if (!active) return;
-      try {
-        const response = await fetch("/api/regional-tea/jobs/" + encodeURIComponent(jobId), {
-          cache: "no-store",
-        });
-        if (!response.ok) throw Error("无法读取全地区分析任务状态");
-        const status = (await response.json()) as RegionalBatchProgress;
-        if (!active) return;
-        setJobProgress(status);
-        setJobError("");
-        const resultsCount = Object.keys(status.results || {}).length;
-        const refreshRuns = resultsCount > jobResultsCount.current || status.status !== "running";
-        jobResultsCount.current = Math.max(jobResultsCount.current, resultsCount);
-        if (refreshRuns) {
-          const completed = await fetch(api, { cache: "no-store" });
-          if (!completed.ok) throw Error("无法刷新区域分析记录");
-          if (active) setRuns((await completed.json()) as Run[]);
-        }
-        if (status.status !== "running") {
-          return;
-        }
-      } catch (e: unknown) {
-        if (!active) return;
-        setJobError(e instanceof Error ? e.message : String(e));
-      }
-      if (active) timer = window.setTimeout(poll, 1200);
-    };
-    void poll();
-    return () => {
-      active = false;
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
-  }, [jobId]);
   const choices = runs.filter((r) => r.paper === paper && r.year === year);
   const full = choices.filter((x) => x.regions === 82);
   const current = id
@@ -261,11 +204,6 @@ export default function Dashboard() {
           full[0] ||
           choices[0];
   const active = current?.analysis_id;
-  const jobResultForYear = jobProgress?.results?.[String(year)];
-  const showJobRing = !!jobId && jobProgress?.status !== "failed";
-  useEffect(() => {
-    if (jobResultForYear?.analysis_id) setId(jobResultForYear.analysis_id);
-  }, [jobResultForYear?.analysis_id]);
   useEffect(() => {
     if (offline || !active) return;
     const c = new AbortController();
@@ -278,28 +216,23 @@ export default function Dashboard() {
         if (c.signal.aborted) return;
         if (d.analysis_id !== active || d.year !== year || paper !== d.paper)
           throw Error("批次不匹配");
-        document.title = (paper.startsWith("paper-") ? d.name : paper) + " · 区域生产成本分析 | OpenPyTEA";
-        history.replaceState(
-          null,
-          "",
-          "?" +
-            new URLSearchParams({
-              analysis: paper,
-              year: String(year),
-              id: active,
-              ...(jobId
-                ? { job: jobId, years: params.get("years") || String(year) }
-                : {}),
-            }),
-        );
         setData(normalize(d));
       })
       .catch((e) => {
         if (!c.signal.aborted) error(String(e));
       });
     return () => c.abort();
-  }, [active, paper, year, jobId]);
+  }, [active, paper, year]);
+  useEffect(() => {
+    if (offline) return;
+    document.title = (data?.name || "Tea Audit Agent") + (locale === "en" ? " · Paper LCOP results" : " · 论文 LCOP 结果");
+    if (active) history.replaceState(null, "", resultUrl(paper, year, active, batch));
+  }, [active, paper, year, data, locale, batch?.id]);
+
   const change = (p: string, y: number, next = "") => {
+    const fromBatch = p === paper && saved?.results[y]?.analysis_id;
+    if (fromBatch && !next) next = fromBatch;
+    if (!fromBatch || next !== fromBatch) setOriginJob(null);
     setData(null);
     error("");
     setId(next);
@@ -307,27 +240,28 @@ export default function Dashboard() {
     setPaper(p);
     setYear(y);
     const nextQuery = new URLSearchParams({ analysis: p, year: String(y) });
-    if (jobId) {
-      nextQuery.set("job", jobId);
-      nextQuery.set("years", params.get("years") || String(y));
-    }
+    if (next) nextQuery.set("id", next);
     history.replaceState(
       null,
       "",
       "?" + nextQuery,
     );
   };
-  const trial =
-    "?" + new URLSearchParams({ regional: paper, year: String(year) });
+  const setup = sourceVersion(paper) && setupUrl(paper, batch?.years ?? [year]);
+  const header = !offline && <header><div className="b-wrap">
+    <BatchPath paper={paper} years={batch?.years ?? [year]} step="results" />
+    {batch && <a href={progressUrl(batch)}>{l("查看批次进度", "Batch progress")}</a>}
+    {setup && <a className="b-primary" href={setup}>{l("重新配置", "Reconfigure")}</a>}
+  </div></header>;
   const controls = !offline && (
     <div className="b-year">
       {select(
-        "论文",
+        l("论文", "Paper"),
         paper,
         Object.fromEntries(
           [...new Set([paper, ...runs.map((v) => v.paper)])]
             .sort()
-            .map((k) => [k, k.startsWith("paper-") ? "论文版本 · " + k.slice(-8) : k]),
+            .map((k) => [k, k.startsWith("paper-") ? l("论文版本 · ", "Version · ") + k.slice(-8) : k]),
         ),
         (v) => change(v, year),
       )}
@@ -345,17 +279,17 @@ export default function Dashboard() {
       </div>
       {choices.length > 0 &&
         select(
-          "批次",
+          l("批次", "Run"),
           active || "",
           Object.fromEntries(
             choices.map((v) => [
               v.analysis_id,
-              sourceNames[v.source] +
+              (locale === "en" ? v.source : sourceNames[v.source]) +
                 " · " +
                 v.regions +
-                " 地区 · " +
+                l(" 地区 · ", " regions · ") +
                 num(v.samples, 0) +
-                " 次 · " +
+                l(" 次 · ", " samples · ") +
                 v.analysis_id.slice(0, 6),
             ]),
           ),
@@ -365,30 +299,25 @@ export default function Dashboard() {
   );
   return (
     <div className="batch-app regional-analysis">
-      {jobProgress?.status === "failed" && (
-        <div className="b-wrap regional-job-error" role="alert">
-          {jobError || jobProgress.message || "区域 LCOP 计算失败。"}
-        </div>
-      )}
+      {header}
       {data && (offline || data.analysis_id === active) ? (
         <Board
           key={data.analysis_id}
           data={data}
           controls={controls}
-          trial={trial}
-          progress={showJobRing ? jobProgress : undefined}
         />
       ) : (
         <div className="b-wrap">
           <div className="b-title">
             <div className="regional-analysis-heading">
-              <h1>区域生产成本分析</h1>
-              {showJobRing && <RegionalProgressRing progress={jobProgress} />}
+              <h1>{l("论文 LCOP 结果", "Paper LCOP results")}</h1>
+
             </div>
             {controls}
           </div>
-          {err && <section role="alert">{err} <a href={trial}>进入论文情景试算</a></section>}
-          {!err && !jobId && <section>{active ? "读取分析结果…" : year + " 年暂无匹配的计算结果。"} <a href={trial}>进入论文情景试算</a></section>}
+          {err ? <section role="alert">{err}</section> :
+            <section role="status">{active || !loaded ? l("读取分析结果…", "Loading analysis results…") :
+              l("该年份没有匹配的结果，请选择其他年份或批次。", "No matching results. Select another year or run.")}</section>}
         </div>
       )}
     </div>
@@ -397,14 +326,41 @@ export default function Dashboard() {
 function Board({
   data,
   controls,
-  trial,
-  progress,
 }: {
   data: Data;
   controls: React.ReactNode;
-  trial: string;
-  progress?: RegionalBatchProgress;
 }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
+  const [summary, setSummary] = useState<AnalysisSummary>();
+  const [summaryStatus, setSummaryStatus] = useState("正在生成结果总结…");
+  useEffect(() => {
+    if (offline) {
+      setSummaryStatus(l("离线结果暂不支持自动总结", "Automatic summaries are unavailable for offline results"));
+      return;
+    }
+    let active = true;
+    setSummary(undefined);
+    setSummaryStatus(l("正在生成结果总结…", "Generating result summary…"));
+    const timer = window.setTimeout(() => {
+    fetch(`/api/regional-tea/analyses/${encodeURIComponent(data.analysis_id)}/summary?language=${locale}`, { method: "POST" })
+      .then(async (response) => {
+        const value = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(typeof value.detail === "string" ? value.detail : l("总结暂时不可用", "Summary is temporarily unavailable"));
+        return value as AnalysisSummary;
+      })
+      .then((value) => {
+        if (!active) return;
+        setSummary(value);
+        setSummaryStatus(l("已自动生成", "Generated automatically"));
+      })
+      .catch((error: unknown) => {
+        if (!active) return;
+        setSummaryStatus(error instanceof Error ? error.message : l("总结暂时不可用", "Summary is temporarily unavailable"));
+      });
+    }, 0);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [data.analysis_id, locale]);
   const first = data.routes[0].id,
     rank = data.rank;
   const options =
@@ -413,6 +369,9 @@ function Board({
   const [warnings, onlyWarnings] = useState(false);
   const pair = options[+pairIndex];
   const pairLabel = pair ? pair.a + " 较 " + pair.b + " 低的概率" : "";
+  const tabLabels = locale === "zh-CN"
+    ? tabs
+    : ["Overview", "Technology comparison", "Cost breakdown", "Uncertainty", "Data quality", "Scenario details", "Reports & exports"];
   const initial = data.source === "regional" ? "all" : "primary";
   const [tab, setTab] = useState(0);
   const [land, area] = useState("");
@@ -692,52 +651,43 @@ function Board({
   );
   return (
     <>
-      <header>
-        <div className="b-wrap">
-          <strong>
-            <i>O</i>OpenPyTEA
-          </strong>
-          <span>研究工作台</span>
-          <div className="b-spacer" />
-          {offline ? (
-            <small>离线数据</small>
-          ) : (
-            <>
-              <a href="./">返回项目</a>
-              <a href={trial}>论文情景试算</a>
-            </>
-          )}
-          <button onClick={() => go(1)}>对比清单 {selected.length}</button>
-          <button
-            className="b-primary"
-            disabled={!rows.length}
-            onClick={() => csv(rows, exp, data, pairLabel)}
-          >
-            ↓ 导出筛选结果
-          </button>
-        </div>
-      </header>
+      {offline && <header><div className="b-wrap"><strong>Tea Audit Agent</strong><small>离线数据</small></div></header>}
       <div className="b-wrap b-body">
         <div className="b-title">
           <div className="regional-analysis-title-info">
             <small>
-              {!data.paper.startsWith("paper-") && data.paper + " / "}{data.name} / {data.year}
+              <span>{!data.paper.startsWith("paper-") && data.paper + " / "}{data.name} / {data.year}</span>
             </small>
             <div className="regional-analysis-heading">
-              <h1>区域生产成本分析</h1>
-              {progress && <RegionalProgressRing progress={progress} />}
+              <h1>{l("论文 LCOP 结果", "Paper LCOP results")}</h1>
+              <button onClick={() => go(1)}>{l("对比清单", "Compare list")} {selected.length}</button>
             </div>
             <small>
-              {num(data.samples, 0)} 次抽样 · {data.unit} · 证据等级{" "}
-              {data.grade} {data.historical ? " · 历史快照" : ""}
+                {locale === "zh-CN" ? `${num(data.samples, 0)} 次抽样` : `${num(data.samples, 0)} samples`} · {data.unit} · {l("证据等级", "Evidence grade")} {data.grade} {data.historical ? l(" · 历史快照", " · Historical snapshot") : ""}
             </small>
           </div>
           {controls}
         </div>
+        <section className="b-result-summary" aria-label="LCOP 结果总结" aria-live="polite">
+          <div className="b-result-summary-head">
+            <div>
+              <h2>{l("结果总结", "Result summary")}</h2>
+              <small>{l("总结随分析结果自动生成。异常提示用于复核，不会更改计算结果。", "Generated with the analysis. Anomaly notes support review and do not change calculated results.")}</small>
+            </div>
+            <span role="status">{summaryStatus}</span>
+          </div>
+          {summary && <>
+            <strong className="b-result-summary-title">{summary.headline}</strong>
+            {!!summary.key_findings?.length && <div><h3>{l("关键结论", "Key findings")}</h3><ul>{summary.key_findings.map((item, i) => <li key={i}>{item.text}</li>)}</ul></div>}
+            {!!summary.anomalies?.length && <div className="b-result-summary-warning"><h3>{l("建议复核", "Review recommended")}</h3><ul>{summary.anomalies.map((item, i) => <li key={i}>{item.text}</li>)}</ul></div>}
+            {!!summary.cautions?.length && <div><h3>{l("注意事项", "Cautions")}</h3><ul>{summary.cautions.map((item, i) => <li key={i}>{item}</li>)}</ul></div>}
+            {summary.model_note && <small>{summary.model_note}</small>}
+          </>}
+        </section>
         <div>
-          <nav aria-label="LCOP 分析视图">
-            {tabs.map((t, i) => (
-              <button key={t} data-active={i === tab} aria-current={i === tab ? "page" : undefined} onClick={() => go(i)}>
+          <nav aria-label={l("LCOP 分析视图", "LCOP analysis views")}>
+            {tabLabels.map((t, i) => (
+              <button key={tabs[i]} data-active={i === tab} aria-current={i === tab ? "page" : undefined} onClick={() => go(i)}>
                 {t}
               </button>
             ))}
@@ -1032,7 +982,12 @@ function Board({
           )}
           {tab === 6 ? (
             <section>
-              <h2>研究报告与全量数据</h2>
+              <div className="b-head">
+                <h2>{l("研究报告与全量数据", "Reports and complete data")}</h2>
+                <button className="lcop-primary" disabled={!rows.length} onClick={() => csv(rows, exp, data, pairLabel)}>
+                  ↓ {l("导出筛选结果", "Export filtered results")} · {rows.length}
+                </button>
+              </div>
               <p>
                 {data.paper} {data.year} 年 · {data.regions.length} 个地区 ·
                 种子 {data.seed} · {data.run}
@@ -1183,7 +1138,7 @@ function Board({
             </>
           )}
           <footer>
-            OpenPyTEA / {data.paper} ·
+            Tea Audit Agent / {data.paper} ·
             当前仅完成部分地区化，技术消耗固定，结果待复核。
           </footer>
         </div>

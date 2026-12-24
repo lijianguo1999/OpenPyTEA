@@ -7,6 +7,7 @@ from zipfile import ZipFile
 from io import BytesIO
 from app.scenarios.catalog import band, catalog
 from app.scenarios.engine import execute, resolve, artifacts, quote_price
+from app.scenarios.summary import deterministic_summary
 from app.scenarios.service import prepare
 from app.routers.scenarios import Batch
 from examples.input_configs.case_study_1_cn_regions.run_scenarios import expected_delta
@@ -19,6 +20,29 @@ def load(p):
 
 
 class Scenarios(unittest.TestCase):
+    def test_deterministic_summary(self):
+        run = {
+            "status": "completed",
+            "rows": [
+                {
+                    "status": "completed", "route": "A",
+                    "scenario": {"region": "CN", "year": 2024},
+                    "unit": "USD/kg", "gaps": [],
+                    "result": {"lcop": 1.0, "capex": 10, "fixed_opex": 2, "variable_opex": 3},
+                },
+                {
+                    "status": "completed", "route": "B",
+                    "scenario": {"region": "EU", "year": 2024},
+                    "unit": "USD/kg", "gaps": [],
+                    "result": {"lcop": 3.0, "capex": 20, "fixed_opex": 4, "variable_opex": 8},
+                },
+            ],
+        }
+        summary = deterministic_summary(run)
+        self.assertIn("2 / 2", summary["headline"])
+        self.assertTrue(summary["key_findings"])
+        self.assertTrue(summary["anomalies"])
+
     def test_workbooks(self):
         meta, prices = catalog()
         self.assertEqual(sum(s["library"] == "CN" for s in meta.values()), 124)
@@ -78,7 +102,7 @@ class Scenarios(unittest.TestCase):
             [r["status"] for r in rows], ["blocked", "blocked", "failed"] + ["completed"] * 3
         )
 
-    def test_failed_reference_is_excluded(self):
+    def test_reference_mismatch_is_review_only(self):
         base = load(D01 / "base.json")
         profile = load(D01 / "settings.json")
         del base["plants"][0]["plant"]["fixed_opex_components"]["supervision_costs"]
@@ -88,11 +112,13 @@ class Scenarios(unittest.TestCase):
         _, rows, _ = prepare(Batch(project=base, **profile).model_dump(exclude_none=True), None)
         execute(base, rows[:2])
         for r, key in zip(rows, ["fixed_opex", "conversion_electricity"]):
-            self.assertEqual(r["status"], "failed")
-            self.assertIn(key, r["error"])
-            self.assertNotIn("result", r)
+            self.assertEqual(r["status"], "completed")
+            self.assertTrue(r["reference_review"])
+            expected_metric = key if key in ("fixed_opex", "capex", "annual_production") else "base cost " + key
+            self.assertIn(expected_metric, {c["metric"] for c in r["reference_checks"]})
+            self.assertIn("result", r)
         with ZipFile(BytesIO(artifacts(base, rows[:2]))) as z:
-            self.assertFalse(any(n.endswith("project.json") for n in z.namelist()))
+            self.assertTrue(any(n.endswith("project.json") for n in z.namelist()))
 
     def test_case_study_and_zero_override(self):
         base = load("examples/input_configs/case_study_1/project.json")

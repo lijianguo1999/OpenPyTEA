@@ -256,6 +256,7 @@ def assistant_context(jobs, task, question):
 
 class AssistantMessage(BaseModel):
     text: str
+    language: Literal["zh-CN", "en"] = "zh-CN"
 
 
 @router.get("/{key}/assistant/messages")
@@ -278,7 +279,7 @@ async def post_assistant_message(key: str, body: AssistantMessage, request: Requ
         context = await asyncio.to_thread(assistant_context, jobs, task, question)
         try:
             result = await asyncio.to_thread(
-                paper_assistant.answer, question, compact_history(messages), context,
+                paper_assistant.answer, question, compact_history(messages), context, body.language,
             )
         except Exception as exc:
             raise HTTPException(502, str(exc)[:800]) from exc

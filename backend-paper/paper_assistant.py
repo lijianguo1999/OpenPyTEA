@@ -66,9 +66,13 @@ def inline_citations(text, allowed):
     return citations
 
 
-def answer(question, history, context):
-    prompt = INSTRUCTIONS + "\n\nCONTEXT\n" + json.dumps(
-        {"history": history[-12:], "question": question, "context": context},
+def answer(question, history, context, language="zh-CN"):
+    language_instruction = (
+        "Answer in English." if language == "en"
+        else "请使用简体中文回答。保留必要的技术术语、单位、路线名称和来源标识。"
+    )
+    prompt = INSTRUCTIONS + "\n\nRESPONSE LANGUAGE\n" + language_instruction + "\n\nCONTEXT\n" + json.dumps(
+        {"history": history[-12:], "question": question, "context": context, "response_language": language},
         ensure_ascii=False,
     )
     raw, payload, model = request_text(prompt)
@@ -81,7 +85,7 @@ def answer(question, history, context):
                 response_id=payload.get("id"), usage=payload.get("usage"))
 
 
-def request_text(prompt):
+def request_text(prompt, timeout=None):
     cfg = responses_api.settings()
     body = dict(model=cfg["model"], input=prompt, reasoning={"effort": cfg["effort"]},
                 max_output_tokens=3000, stream=False)
@@ -90,7 +94,7 @@ def request_text(prompt):
         headers={"Authorization": f"Bearer {cfg['key']}", "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=cfg["timeout"]) as response:
+        with urllib.request.urlopen(request, timeout=timeout or cfg["timeout"]) as response:
             response_body = response.read()
             try:
                 payload = json.loads(response_body)

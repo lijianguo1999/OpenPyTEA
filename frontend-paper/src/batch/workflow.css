@@ -1,0 +1,141 @@
+.lcop-path, .batch-app nav.lcop-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font-size: 17px;
+  color: #b9cfdb;
+}
+.lcop-path .breadcrumb-mark {
+  display: inline-block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 6px solid #5bdcc6;
+  border-top-color: #eefaf9;
+  transform: rotate(30deg);
+  border-radius: 55% 55% 55% 15%;
+  margin: 5px;
+  flex-shrink: 0;
+}
+.lcop-path span, .batch-app header .lcop-path span {
+  padding: 0;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+}
+.lcop-path a, .batch-app header .lcop-path a {
+  padding: 5px 0;
+  color: #dcebf4;
+  font-weight: 500;
+  text-decoration: none;
+}
+.lcop-path a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lcop-path strong, .batch-app header .lcop-path strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
+}
+.batch-app header .b-wrap:has(.lcop-path) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 14px;
+  min-height: 72px;
+  padding-block: 12px;
+  height: auto;
+}
+.batch-app header .lcop-path :is(span,a) { display: inline; }
+.batch-app .lcop-path {
+  flex: initial;
+  min-width: 0;
+}
+.batch-app header .b-wrap:has(.lcop-path) > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+}
+@media (max-width: 900px) {
+  .batch-app header .b-wrap:has(.lcop-path) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .batch-app header .b-wrap:has(.lcop-path) > .lcop-path {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .batch-app header .b-wrap:has(.lcop-path) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .batch-app header .b-wrap:has(.lcop-path) > .lcop-path {
+    grid-column: auto;
+  }
+}
+.batch-app .lcop-actions, .paper .lcop-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lcop-stage, .paper .lcop-stage {
+  width: min(94%, 1040px);
+  margin: 30px auto 76px;
+}
+.lcop-stage .lcop-caption { color: #087771; font-size: 13px; font-weight: 600; }
+.lcop-stage .lcop-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.lcop-stage .lcop-heading h1 { margin: 4px 0; font-size: 26px; line-height: 1.35; }
+.lcop-stage .lcop-heading p { margin: 4px 0; font-size: 14px; color: #526a7e; }
+.lcop-stage .lcop-actions {
+  padding-top: 16px;
+  margin-top: 18px;
+  border-top: 1px solid #dde6eb;
+  justify-content: flex-end;
+}
+.lcop-actions a, .paper .lcop-stage a { color: #087771; text-decoration: underline; text-underline-offset: 3px; }
+.batch-app a.lcop-primary, .batch-app button.lcop-primary, .paper .lcop-stage button.lcop-primary {
+  display: inline-block;
+  padding: 9px 16px;
+  color: white;
+  background: #00746b;
+  border-radius: 7px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.batch-app a.lcop-primary:hover, .batch-app button.lcop-primary:hover, .paper .lcop-stage button.lcop-primary:hover:not(:disabled) { background: #005f59; }
+.batch-app button.lcop-primary:disabled, .paper .lcop-stage button.lcop-primary:disabled { opacity: .55; cursor: not-allowed; }
+.batch-app :is(a, button).lcop-primary:focus-visible, .paper .lcop-stage button.lcop-primary:focus-visible { outline: 2px solid #51c9bd; outline-offset: 2px; }
+.lcop-stage [role="alert"] { color: #944115; }
+.lcop-year-row {
+  display: grid;
+  grid-template-columns: 70px minmax(0,1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  border-bottom: 1px solid #e4ebf1;
+}
+.lcop-year-row:last-child { border-bottom: none; }
+.lcop-year-row[data-complete="true"] span { color: #00746b; }
+@media (max-width: 650px) {
+  .lcop-stage, .paper .lcop-stage { width: 100%; margin-top: 18px; }
+  .batch-app .lcop-stage { width: 94%; }
+  .lcop-year-row { grid-template-columns: 48px minmax(0,1fr) auto; gap: 4px; }
+}
+.lcop-stage progress {
+  width: 100%;
+  height: 10px;
+  margin: 14px 0;
+  accent-color: #087771;
+}

@@ -12,6 +12,7 @@ import HelpTip from "../components/HelpTip";
 import ComparePlants from "../components/ComparePlants";
 import AnalysisFileBar from "../components/AnalysisFileBar";
 import { usePlantSelection } from "../plantSources";
+import { tr, useLocale } from "../i18n";
 
 /** Name and unit of an MC output metric — the same wording and units as
     the library's matplotlib figures (helpers._default_metric_label). */
@@ -189,6 +190,8 @@ const DEFAULT_PCTS = ["10", "50", "90"];
 const validPct = (t: string) => t.trim() !== "" && Number.isFinite(Number(t)) && +t >= 0 && +t <= 100;
 
 export default function MonteCarloPage({ setError, setNotice, project, autoRun, onRan }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [numSamples, setNumSamples] = useState(50000);
   // Fitted-normal overlay on the metric histograms (screen and downloads);
   // off by default, as in the library; remembered across sessions
@@ -322,14 +325,14 @@ export default function MonteCarloPage({ setError, setNotice, project, autoRun, 
       <AnalysisFileBar setError={setError} setNotice={setNotice} onImported={applyImport} />
 
       <div className="card">
-        <h2>Monte Carlo Uncertainty Analysis</h2>
+        <h2>{l("蒙特卡洛不确定性分析", "Monte Carlo Uncertainty Analysis")}</h2>
         <div className="form-grid" style={{ marginBottom: 16 }}>
           <div className="form-group">
-            <label>Number of Samples<HelpTip id="mc.num_samples" /></label>
+            <label>{l("抽样次数", "Number of Samples")}<HelpTip id="mc.num_samples" /></label>
             <input type="number" value={numSamples} onChange={(e) => setNumSamples(+e.target.value)} />
           </div>
           <div className="form-group">
-            <label>Batch Size<HelpTip id="mc.batch_size" /></label>
+            <label>{l("批次大小", "Batch Size")}<HelpTip id="mc.batch_size" /></label>
             <input type="number" value={batchSize} onChange={(e) => setBatchSize(+e.target.value)} />
           </div>
         </div>
@@ -412,8 +415,8 @@ export default function MonteCarloPage({ setError, setNotice, project, autoRun, 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 8 }}>
                   <h2>{metric} Distribution</h2>
                   <div className="seg-toggle" role="group" aria-label="Histogram or cumulative distribution">
-                    <button className={cumulative ? "" : "active"} onClick={() => setViewOf({ ...viewOf, [metric]: "histogram" })}>Histogram</button>
-                    <button className={cumulative ? "active" : ""} onClick={() => setViewOf({ ...viewOf, [metric]: "cumulative" })}>Cumulative</button>
+                    <button className={cumulative ? "" : "active"} onClick={() => setViewOf({ ...viewOf, [metric]: "histogram" })}>{l("直方图", "Histogram")}</button>
+                    <button className={cumulative ? "active" : ""} onClick={() => setViewOf({ ...viewOf, [metric]: "cumulative" })}>{l("累积分布", "Cumulative")}</button>
                   </div>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 18, fontSize: 13, color: "var(--text-secondary)", marginBottom: 8 }}>

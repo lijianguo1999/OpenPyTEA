@@ -11,6 +11,7 @@ import { asShare, fmtPct } from "../format";
 import type { EquipmentItem, EquipmentInput, CostDBEntry, ProjectOverview } from "../types";
 import PlantPicker from "../components/PlantPicker";
 import HelpTip from "../components/HelpTip";
+import { tr, useLocale } from "../i18n";
 import { openJsonFile, saveJsonFile, saveResultsFile } from "../jsonFiles";
 
 const defaultInput: EquipmentInput = {
@@ -118,6 +119,8 @@ function EquipmentFields({ draft, setDraft, categories, processTypes, materials,
   materials: string[];
   showTargetYear: boolean;
 }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const { form } = draft;
   const setForm = (f: EquipmentInput) => setDraft({ ...draft, form: f });
   const selectedTypes = form.category ? (categories[form.category] || []) : [];
@@ -130,18 +133,18 @@ function EquipmentFields({ draft, setDraft, categories, processTypes, materials,
     <>
       <div className="form-grid">
         <div className="form-group">
-          <label>Name<HelpTip id="equipment.name" /></label>
+          <label>{l("名称", "Name")}<HelpTip id="equipment.name" /></label>
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         </div>
         <div className="form-group">
-          <label>Category<HelpTip id="equipment.category" /></label>
+          <label>{l("类别", "Category")}<HelpTip id="equipment.category" /></label>
           <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value, type: null, cost_func: null })}>
             <option value="">-- Select --</option>
             {Object.keys(categories).sort().map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div className="form-group">
-          <label>Type<HelpTip id="equipment.type" /></label>
+          <label>{l("类型", "Type")}<HelpTip id="equipment.type" /></label>
           <select
             value={selectedEntry?.key || ""}
             onChange={(e) => {
@@ -162,13 +165,13 @@ function EquipmentFields({ draft, setDraft, categories, processTypes, materials,
           </select>
         </div>
         <div className="form-group">
-          <label>Process Type<HelpTip id="equipment.process_type" /></label>
+          <label>{l("流程类型", "Process Type")}<HelpTip id="equipment.process_type" /></label>
           <select value={form.process_type} onChange={(e) => setForm({ ...form, process_type: e.target.value })}>
             {processTypes.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
         </div>
         <div className="form-group">
-          <label>Material<HelpTip id="equipment.material" /></label>
+          <label>{l("材料", "Material")}<HelpTip id="equipment.material" /></label>
           <select value={form.material ?? ""} onChange={(e) => setForm({ ...form, material: e.target.value || null })}>
             <option value="">
               Auto{selectedEntry?.default_material ? ` — ${selectedEntry.default_material}` : " (correlation default)"}
@@ -178,12 +181,12 @@ function EquipmentFields({ draft, setDraft, categories, processTypes, materials,
         </div>
         {showTargetYear && (
           <div className="form-group">
-            <label>Target Year<HelpTip id="equipment.target_year" /></label>
+            <label>{l("目标年份", "Target Year")}<HelpTip id="equipment.target_year" /></label>
             <input type="number" value={form.target_year} onChange={(e) => setForm({ ...form, target_year: +e.target.value })} />
           </div>
         )}
         <div className="form-group">
-          <label>Number of Units<HelpTip id="equipment.num_units" /></label>
+          <label>{l("设备数量", "Number of Units")}<HelpTip id="equipment.num_units" /></label>
           <input
             type="number" min={1} placeholder="auto"
             value={form.num_units ?? ""}
@@ -202,11 +205,11 @@ function EquipmentFields({ draft, setDraft, categories, processTypes, materials,
       {draft.useDirectCost ? (
         <div className="form-grid">
           <div className="form-group">
-            <label>Purchased Cost ($)<HelpTip id="equipment.purchased_cost" /></label>
+            <label>{l("购置成本（$）", "Purchased Cost ($)")}<HelpTip id="equipment.purchased_cost" /></label>
             <input type="number" value={form.purchased_cost ?? ""} onChange={(e) => setForm({ ...form, purchased_cost: e.target.value ? +e.target.value : null })} />
           </div>
           <div className="form-group">
-            <label>Cost Year<HelpTip id="equipment.cost_year" /></label>
+            <label>{l("成本年份", "Cost Year")}<HelpTip id="equipment.cost_year" /></label>
             <input type="number" value={form.cost_year ?? ""} onChange={(e) => setForm({ ...form, cost_year: e.target.value ? +e.target.value : null })} />
           </div>
         </div>
@@ -251,6 +254,8 @@ interface Props {
 }
 
 export default function EquipmentPage({ setError, setNotice, markDirty, project, onSwitchPlant }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [items, setItems] = useState<EquipmentItem[]>([]);
   // Direct cost chart as % of the total
   const [pctOn, setPctOn] = useState<Record<string, boolean>>({});
@@ -472,16 +477,16 @@ export default function EquipmentPage({ setError, setNotice, markDirty, project,
       <PlantPicker project={project} onSwitch={onSwitchPlant} hint="the equipment list below belongs to the selected plant" />
       <div className="card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2>Equipment List</h2>
+          <h2>{l("设备清单", "Equipment List")}</h2>
           <div className="json-actions">
-            <button className="btn-secondary" onClick={startImport} title="Read an equipment input file (the format openpytea.io.load_equipment_config reads)">Import JSON…</button>
-            <button className="btn-secondary" onClick={exportInput} disabled={items.length === 0} title="Write this equipment list as a file load_equipment_config reads back">Save input JSON…</button>
-            <button className="btn-secondary" onClick={exportResults} disabled={items.length === 0} title="Write <plant>_equipment_results.json, as run_tea does">Save results JSON…</button>
-            <button className="btn-primary" onClick={openAdd}>+ Add Equipment</button>
+            <button className="btn-secondary" onClick={startImport} title={l("读取 Tea Audit Agent 设备配置格式 格式的设备输入文件", "Read an equipment input file (the format Tea Audit Agent 设备配置格式 reads)")}>{l("导入 JSON…", "Import JSON…")}</button>
+            <button className="btn-secondary" onClick={exportInput} disabled={items.length === 0} title={l("将设备清单保存为 load_equipment_config 可读取的文件", "Write this equipment list as a file load_equipment_config reads back")}>{l("保存输入 JSON…", "Save input JSON…")}</button>
+            <button className="btn-secondary" onClick={exportResults} disabled={items.length === 0} title={l("写出与 run_tea 相同的设备结果 JSON 文件", "Write <plant>_equipment_results.json, as run_tea does")}>{l("保存结果 JSON…", "Save results JSON…")}</button>
+            <button className="btn-primary" onClick={openAdd}>{l("+ 添加设备", "+ Add Equipment")}</button>
           </div>
         </div>
         {items.length === 0 ? (
-          <p style={{ color: "#868e96" }}>No equipment added yet. Click "Add Equipment" to begin.</p>
+          <p style={{ color: "#868e96" }}>{l("尚未添加设备。点击“添加设备”开始。", "No equipment added yet. Click \"Add Equipment\" to begin.")}</p>
         ) : (
           <table>
             <thead>
@@ -531,7 +536,7 @@ export default function EquipmentPage({ setError, setNotice, markDirty, project,
       {directData.length > 0 && (
         <div className="card">
           <div className="card-head">
-            <h2>Direct Cost Breakdown ($)</h2>
+            <h2>{l("直接成本构成", "Direct Cost Breakdown")} ($)</h2>
             <div style={{ display: "flex", gap: 8 }}>
               {hasComposite && (
                 <div className="seg-toggle" role="group" aria-label="Show composites whole or split into components">

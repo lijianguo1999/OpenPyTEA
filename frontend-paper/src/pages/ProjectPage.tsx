@@ -6,6 +6,7 @@ import {
 import type { ProjectMeta, ProjectOverview } from "../types";
 import HelpTip from "../components/HelpTip";
 import PfdWindow from "../components/PfdWindow";
+import { tr, useLocale } from "../i18n";
 
 interface Props {
   project: ProjectOverview | null;
@@ -48,6 +49,8 @@ async function askConfirm(message: string, title: string): Promise<boolean> {
 export default function ProjectPage({
   project, onProjectChange, onOpenPlant, setError, markDirty, onPaper,
 }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [meta, setMeta] = useState<ProjectMeta | null>(project?.meta ?? null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
@@ -73,20 +76,20 @@ export default function ProjectPage({
   const entry = (
     <div className="project-plants-header paper-entry">
       <div>
-        <h2>Paper analysis</h2>
-        <p className="project-hint">Extract complete technology routes, document assumptions, and compare regional LCOP with the local economic scenarios.</p>
+        <h2>{l("论文分析", "Paper analysis")}</h2>
+        <p className="project-hint">{l("提取完整技术路线、记录假设，并结合本地经济情景比较区域 LCOP。", "Extract complete technology routes, document assumptions, and compare regional LCOP with the local economic scenarios.")}</p>
       </div>
       <div className="paper-actions">
         <button className="btn-primary paper-entry-action" onClick={onPaper}>
           <span className="paper-entry-icon" aria-hidden="true">↗</span>
-          <span><strong>开始论文分析</strong><small>提取技术路线并计算地区 LCOP</small></span>
+          <span><strong>{l("开始论文分析", "Start paper analysis")}</strong><small>{l("提取技术路线并计算地区 LCOP", "Extract routes and calculate regional LCOP")}</small></span>
         </button>
       </div>
     </div>
   );
   if (!project || !meta) return <div className="project-page">
     <div className="card">{entry}</div>
-    <p className="project-hint">Waiting for the project service. Local paper drafts are available.</p>
+    <p className="project-hint">{l("正在等待项目服务。可使用本地论文草稿。", "Waiting for the project service. Local paper drafts are available.")}</p>
   </div>;
 
   const run = async (action: () => Promise<ProjectOverview>, opts: { switched?: boolean; dirty?: boolean } = {}) => {
@@ -143,19 +146,19 @@ export default function ProjectPage({
   return (
     <div className="project-page">
       <div className="card">
-        <h2>Project Details</h2>
+        <h2>{l("项目详情", "Project Details")}</h2>
         <div className="form-grid">
           <div className="form-group">
-            <label>Project Name<HelpTip id="project.name" /></label>
+            <label>{l("项目名称", "Project Name")}<HelpTip id="project.name" /></label>
             <input
               value={meta.name}
-              placeholder="Untitled project"
+              placeholder={l("未命名项目", "Untitled project")}
               onChange={(e) => setMeta({ ...meta, name: e.target.value })}
               onBlur={saveMeta}
             />
           </div>
           <div className="form-group">
-            <label>User Name<HelpTip id="project.user" /></label>
+            <label>{l("用户名", "User Name")}<HelpTip id="project.user" /></label>
             <input
               value={meta.user}
               onChange={(e) => setMeta({ ...meta, user: e.target.value })}
@@ -163,18 +166,18 @@ export default function ProjectPage({
             />
           </div>
           <div className="form-group">
-            <label>Date Created<HelpTip id="project.created" /></label>
+            <label>{l("创建日期", "Date Created")}<HelpTip id="project.created" /></label>
             <input value={meta.created} readOnly disabled />
           </div>
         </div>
         <div className="form-group" style={{ marginTop: 12 }}>
-          <label>Project Description<HelpTip id="project.description" /></label>
+          <label>{l("项目说明", "Project Description")}<HelpTip id="project.description" /></label>
           <textarea
             ref={descRef}
             rows={3}
             style={{ resize: "vertical", overflow: "hidden" }}
             value={meta.description}
-            placeholder="Scope, assumptions, data sources…"
+            placeholder={l("范围、假设、数据来源…", "Scope, assumptions, data sources…")}
             onChange={(e) => setMeta({ ...meta, description: e.target.value })}
             onBlur={saveMeta}
           />
@@ -187,25 +190,23 @@ export default function ProjectPage({
 
       <div className="card">
         <div className="project-plants-header">
-          <h2>Plants<HelpTip id="project.plants" /></h2>
+          <h2>{l("工厂", "Plants")}<HelpTip id="project.plants" /></h2>
           <div className="project-plants-actions">
             <button className="btn-primary" disabled={busy} onClick={() => run(() => addPlant(), { switched: true })}>
-              + Add Plant
+              {l("+ 添加工厂", "+ Add Plant")}
             </button>
           </div>
         </div>
         <p className="project-hint">
-          Plant Config, Equipment, Results, Analysis and Monte Carlo work on the open plant (●).
-          An example opens a whole case study as a new project, with its analyses already run.
-          Double-click a plant to open it and show its process flow diagram below.
+          {l("工厂配置、设备、结果、分析和蒙特卡洛页面均针对当前工厂（●）操作。示例会作为新项目打开完整案例，并附带已运行的分析。双击工厂可将其打开，并在下方显示流程图。", "Plant Config, Equipment, Results, Analysis and Monte Carlo work on the open plant (●). An example opens a whole case study as a new project, with its analyses already run. Double-click a plant to open it and show its process flow diagram below.")}
         </p>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
               <tr>
                 <th style={{ width: 24 }}></th>
-                <th>Plant</th><th>Currency</th><th>Equipment</th>
-                <th>LCOP</th><th>NPV</th><th>IRR</th><th>Payback (yr)</th><th></th>
+                <th>{l("工厂", "Plant")}</th><th>{l("币种", "Currency")}</th><th>{l("设备", "Equipment")}</th>
+                <th>LCOP</th><th>NPV</th><th>IRR</th><th>{l("回收期（年）", "Payback (yr)")}</th><th></th>
               </tr>
             </thead>
             <tbody>
@@ -239,29 +240,29 @@ export default function ProjectPage({
                     <td className="number">{fmt(p.metrics?.payback_time)}</td>
                     <td className="project-row-actions">
                       <button className="btn-primary btn-small" disabled={busy} onClick={() => handleOpen(p.id)}>
-                        Open
+                        {l("打开", "Open")}
                       </button>
                       <button
                         className="btn-secondary btn-small"
                         disabled={busy}
                         onClick={() => { setRenamingId(p.id); setRenameValue(p.name); }}
                       >
-                        Rename
+                        {l("重命名", "Rename")}
                       </button>
                       <button
                         className="btn-secondary btn-small"
                         disabled={busy}
                         onClick={() => run(() => duplicatePlant(p.id), { switched: true })}
                       >
-                        Duplicate
+                        {l("复制", "Duplicate")}
                       </button>
                       <button
                         className="btn-danger"
                         disabled={busy || project.plants.length <= 1}
-                        title={project.plants.length <= 1 ? "A project needs at least one plant" : undefined}
+                        title={project.plants.length <= 1 ? l("项目至少需要一个工厂", "A project needs at least one plant") : undefined}
                         onClick={() => handleDelete(p.id, p.name)}
                       >
-                        Delete
+                        {l("删除", "Delete")}
                       </button>
                     </td>
                   </tr>
@@ -274,7 +275,7 @@ export default function ProjectPage({
 
       {pfdPlant && (
         <div className="card">
-          <h2>Process Flow Diagram<HelpTip id="project.pfd" /></h2>
+          <h2>{l("工艺流程图", "Process Flow Diagram")}<HelpTip id="project.pfd" /></h2>
           <PfdWindow
             key={pfdPlant.id}
             title={pfdPlant.name}

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { request } from "../paper/api";
 import { getBase } from "../api/client";
 import { download, latest, pretty, type Task, type Project } from "../paper/model";
+import { tr, useLocale } from "../i18n";
 import "./scenarios.css";
 import brexProject from "./brex/base.json";
 import brexSettings from "./brex/settings.json";
@@ -57,6 +58,16 @@ type Row = {
   gaps: string[];
   notes: string[];
   reference?: Record<string, unknown>;
+  reference_checks?: {
+    metric: string;
+    expected: number;
+    actual: number | null;
+    absolute_error: number | null;
+    relative_error: number | null;
+    configured_tolerance?: number;
+    status: string;
+  }[];
+  reference_review?: boolean;
   estimated?: boolean;
   coverage?: {
     database_share_of_known: number | null;
@@ -73,7 +84,17 @@ type Row = {
     target_unit?: string;
   }[];
 };
-type Run = { id: string; status: string; progress: string; rows: Row[] };
+type SummaryItem = { kind?: string; text: string; evidence?: string[] };
+type RunSummary = {
+  headline: string;
+  key_findings?: SummaryItem[];
+  anomalies?: SummaryItem[];
+  cautions?: string[];
+  model_status?: "completed" | "unavailable";
+  model_note?: string;
+  deterministic?: boolean;
+};
+type Run = { id: string; status: string; progress: string; rows: Row[]; summary?: RunSummary };
 type RecordInfo = { id: string; paper_id?: string; created: number; count: number; status: string };
 
 function settings(project: Project): Settings {
@@ -96,6 +117,39 @@ function settings(project: Project): Settings {
 }
 
 function Results({ run, base }: { run: Run; base: string }) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
+  const [summary, setSummary] = useState<RunSummary | undefined>(run.summary);
+  const [summaryBusy, setSummaryBusy] = useState(false);
+  const [summaryError, setSummaryError] = useState("");
+  const summaryRequest = useRef("");
+  useEffect(() => {
+    setSummary(run.summary);
+    setSummaryError("");
+  }, [run.id, run.summary]);
+  async function generateSummary() {
+    if (!run.id) return;
+    setSummaryBusy(true);
+    setSummaryError("");
+    try {
+      const response = await request<{ summary: RunSummary }>(`/scenario-runs/${run.id}/summary`, { language: locale });
+      setSummary(response.summary);
+    } catch (e) {
+      setSummaryError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSummaryBusy(false);
+    }
+  }
+  useEffect(() => {
+    if (run.id && !["running", "preview"].includes(run.status)) {
+      const requestKey = `${run.id}:${locale}`;
+      if (summaryRequest.current === requestKey) return;
+      summaryRequest.current = requestKey;
+      void generateSummary();
+    }
+    // Generate once when this result run becomes available.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run.id, run.status, locale]);
   const rows = run.rows;
   const blocked = rows.filter((r) => r.gaps.length > 0);
   const reasons = new Set(blocked.flatMap((r) => r.gaps));
@@ -128,6 +182,45 @@ function Results({ run, base }: { run: Run; base: string }) {
           : [run.status, run.progress].filter(Boolean).join(" · ")}{" "}
         · Capital, wages and land retain the base conditions.
       </p>
+      {!noRuns && run.id && !["running", "preview"].includes(run.status) && (
+        <section className="scenario-summary" aria-label="LCOP result summary">
+          <div className="paper-row scenario-summary-head">
+            <div>
+              <h3>{l("结果总结", "Result summary")}</h3>
+              <p className="scenario-summary-note">{l("程序计算事实优先。API 生成的解释仅供参考。", "Program facts are shown first. API-generated explanations are advisory.")}</p>
+            </div>
+            <span className="scenario-summary-status" role="status">
+              {summaryBusy ? l("正在生成…", "Generating…") : summary ? l("已自动生成", "Generated automatically") : l("等待结果", "Waiting for result")}
+            </span>
+          </div>
+          {summaryError && <p className="scenario-summary-error" role="alert">{summaryError}</p>}
+          {summary && (
+            <>
+              <p className="scenario-summary-headline">{summary.headline}</p>
+              {!!summary.key_findings?.length && (
+                <div>
+                  <strong>{l("关键结论", "Key findings")}</strong>
+                  <ul className="scenario-summary-list">
+                    {summary.key_findings.map((item, i) => <li key={i}>{item.text} {item.evidence?.length ? <small>({item.evidence.join(", ")})</small> : null}</li>)}
+                  </ul>
+                </div>
+              )}
+              {!!summary.anomalies?.length && (
+                <div className="scenario-summary-warning">
+                  <strong>{l("建议复核", "Review recommended")}</strong>
+                  <ul className="scenario-summary-list">
+                    {summary.anomalies.map((item, i) => <li key={i}>{item.text} {item.evidence?.length ? <small>({item.evidence.join(", ")})</small> : null}</li>)}
+                  </ul>
+                </div>
+              )}
+              {!!summary.cautions?.length && (
+                <div><strong>{l("注意事项", "Cautions")}</strong><ul className="scenario-summary-list">{summary.cautions.map((item, i) => <li key={i}>{item}</li>)}</ul></div>
+              )}
+              {summary.model_note && <p className="scenario-summary-note">{summary.model_note}</p>}
+            </>
+          )}
+        </section>
+      )}
       {blocked.length > 0 && (
         <div role="alert">
           <strong>
@@ -232,9 +325,18 @@ function Results({ run, base }: { run: Run; base: string }) {
           {r.reference && (
             <details>
               <summary>
-                Paper reference checks · {r.status === "completed" ? "passed" : "check at calculation"}
+                Paper reference checks · {r.reference_review ? "review recommended" : r.status === "completed" ? "calculated" : "check at calculation"}
               </summary>
               <pre>{pretty(r.reference)}</pre>
+              {r.reference_checks && (
+                <>
+                  <p>
+                    Reference values are informational. They do not block LCOP when Tea Audit Agent has
+                    completed the calculation.
+                  </p>
+                  <pre>{pretty(r.reference_checks)}</pre>
+                </>
+              )}
             </details>
           )}
           {r.notes.map((n) => (

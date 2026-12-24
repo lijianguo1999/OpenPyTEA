@@ -11,3 +11,30 @@ body {
 #root {
   min-height: 100vh;
 }
+.global-language-switch {
+  position: fixed;
+  z-index: 10000;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 9px;
+  background: var(--surface, #fff);
+  box-shadow: 0 2px 12px #102a431f;
+}
+.global-language-switch button {
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 9px;
+  color: var(--sub, #526273);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.global-language-switch button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--teal, #087771);
+}

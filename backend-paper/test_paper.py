@@ -319,8 +319,11 @@ print('{"type":"turn.completed"}')
         task = (await self.client.get(key)).json()
         run_id = task["run_id"]
         reply = dict(answer="The evidence record lists this parameter.", citations=["e0"])
-        with patch("main.paper_assistant.answer", return_value=reply):
-            response = await self.client.post(key + "/assistant/messages", json={"text": "Where is this value sourced?"})
+        with patch("main.paper_assistant.answer", return_value=reply) as answer:
+            response = await self.client.post(key + "/assistant/messages", json={
+                "text": "Where is this value sourced?", "language": "en",
+            })
+            self.assertEqual(answer.call_args.args[-1], "en")
         self.assertEqual(response.status_code, 200, response.text)
         result = response.json()
         self.assertEqual(result["assistant"]["citations"][0]["id"], "e0")

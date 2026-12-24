@@ -13,6 +13,7 @@ import HelpTip from "../components/HelpTip";
 import { asShare, fixedOpexLabel, fmtFactor, fmtPct, nameLabel } from "../format";
 import PctToggle from "../components/PctToggle";
 import { saveResultsFile } from "../jsonFiles";
+import { tr, useLocale } from "../i18n";
 
 /** Where a factor is stored: a plant setting (fc, fp) or a factor dict */
 type FactorGroup = "plant" | "fixed_capital_factors" | "fixed_opex_factors"
@@ -69,6 +70,8 @@ interface Props {
 }
 
 export default function ResultsPage({ results, setResults, setError, setNotice, markDirty, project, onSwitchPlant }: Props) {
+  const { locale } = useLocale();
+  const l = (zh: string, en: string) => tr(locale, zh, en);
   const [loading, setLoading] = useState(false);
   const [plantConfig, setPlantConfig] = useState<PlantConfig | null>(null);
   // Breakdown charts shown as % of their total, by chart
@@ -374,16 +377,16 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
               setError(e instanceof Error ? e.message : "Save failed");
             }
           }}
-        >Save results JSON…</button>
+        >{l("保存结果 JSON…", "Save results JSON…")}</button>
         <button className="btn-primary" onClick={calculate} disabled={loading}>
-          {loading && <span className="spinner" />}Recalculate
+          {loading && <span className="spinner" />}{l("重新计算", "Recalculate")}
         </button>
       </div>
 
       {/* Key metrics */}
       <div className="metrics-row">
         <div className="metric-card">
-          <div className="label">Levelized Cost (in {lcUnit})</div>
+          <div className="label">{l("平准化成本", "Levelized Cost")} ({lcUnit})</div>
           <div className="value">{fmt(m.levelized_cost)}</div>
         </div>
         <div className="metric-card">
@@ -399,7 +402,7 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
           <div className="value">{m.roi != null ? m.roi.toFixed(2) + "%" : "-"}</div>
         </div>
         <div className="metric-card">
-          <div className="label">Payback Time</div>
+          <div className="label">{l("回收期", "Payback Time")}</div>
           <div className="value">{fmt(m.payback_time)} yr</div>
         </div>
       </div>
@@ -407,7 +410,7 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
       {/* CAPEX */}
       <div className="card">
         <div className="card-head">
-          <h2>Capital Costs (in {currency})</h2>
+          <h2>{l("资本成本", "Capital Costs")} ({currency})</h2>
           <PctToggle pct={!!pctOn.capital} onChange={pctSet("capital")} />
         </div>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 0 }}>
@@ -470,7 +473,7 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
       {/* Fixed OPEX */}
       <div className="card">
         <div className="card-head">
-          <h2>Annual fixed OPEX (in {currency})</h2>
+          <h2>{l("年度固定 OPEX", "Annual fixed OPEX")} ({currency})</h2>
           <PctToggle pct={!!pctOn.fixed_opex} onChange={pctSet("fixed_opex")} />
         </div>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 0 }}>
@@ -516,7 +519,7 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
       {varOpexData.length > 0 && (
         <div className="card">
           <div className="card-head">
-            <h2>Annual variable OPEX (in {currency}){eqNote("= 365 × consumption × unit price × plant utilization")}</h2>
+            <h2>{l("年度变动 OPEX", "Annual variable OPEX")} ({currency}){eqNote("= 365 × consumption × unit price × plant utilization")}</h2>
             <PctToggle pct={!!pctOn.variable_opex} onChange={pctSet("variable_opex")} />
           </div>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 0 }}>
@@ -547,7 +550,7 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
       {results.revenue.total > 0 && (
         <div className="card">
           <div className="card-head">
-            <h2>Annual revenue (in {currency}){eqNote("= 365 × production × unit price × plant utilization")}</h2>
+            <h2>{l("年度收入", "Annual revenue")} ({currency}){eqNote("= 365 × production × unit price × plant utilization")}</h2>
             <PctToggle pct={!!pctOn.revenue} onChange={pctSet("revenue")} />
           </div>
           <div style={{ display: "flex", alignItems: "flex-start", gap: 0 }}>
@@ -579,7 +582,7 @@ export default function ResultsPage({ results, setResults, setError, setNotice, 
       {/* Cash Flow Table */}
       {results.cash_flow.cash_flow && results.cash_flow.cash_flow.length > 0 && (
         <div className="card">
-          <h2>Cash Flow (in {currency})</h2>
+          <h2>{l("现金流", "Cash Flow")} ({currency})</h2>
           <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
             {plantConfig && (
               <div style={{ flex: "1 1 520px", minWidth: 0 }}>
